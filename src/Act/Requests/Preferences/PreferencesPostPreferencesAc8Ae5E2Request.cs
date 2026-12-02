@@ -1,0 +1,24 @@
+namespace Act.Requests.Preferences;
+
+/// <summary>
+/// The inputs of the PreferencesPostPreferencesAc8Ae5E2 operation.
+/// </summary>
+public sealed record PreferencesPostPreferencesAc8Ae5E2Request
+{
+    /// <summary>
+    /// A base64 representation of the unique identifier (name).
+    /// </summary>
+    public string? Id { get; init; }
+
+    /// <summary>
+    /// A unique identifier (key) for this preference.
+    /// </summary>
+    public string? Name { get; init; }
+
+    /// <summary>
+    /// The preference setting.
+    /// </summary>
+    public object? Value { get; init; }
+
+    public bool? IsAdmin { get; init; }
+}
