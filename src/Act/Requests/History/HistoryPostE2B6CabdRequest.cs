@@ -85,5 +85,5 @@ public sealed record HistoryPostE2B6CabdRequest
     /// <summary>
     /// Gets the attachment referenced by this history item.
     /// </summary>
-    public ActWebApiModelsAttachmentsAttachment1? Attachment { get; init; }
+    public ActWebApiModelsAttachmentsAttachmentVariantCzfkdr? Attachment { get; init; }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class SupplementalFiles
     /// Delete an existing activity attachment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesDeleteByActivity6E842025Error"/> when the server returns an error response.</exception>
-    public Task<object> SupplementalFilesDeleteByActivity6E842025(SupplementalFilesDeleteByActivity6E842025Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> SupplementalFilesDeleteByActivity6E842025(SupplementalFilesDeleteByActivity6E842025Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class SupplementalFiles
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             SupplementalFilesDeleteByActivity6E842025Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -54,11 +55,11 @@ public sealed class SupplementalFiles
     /// Delete an existing document attachment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesDeleteByDocumentD3D6Ec90Error"/> when the server returns an error response.</exception>
-    public Task<object> SupplementalFilesDeleteByDocumentD3D6Ec90(SupplementalFilesDeleteByDocumentD3D6Ec90Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> SupplementalFilesDeleteByDocumentD3D6Ec90(SupplementalFilesDeleteByDocumentD3D6Ec90Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -68,7 +69,7 @@ public sealed class SupplementalFiles
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             SupplementalFilesDeleteByDocumentD3D6Ec90Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -78,11 +79,11 @@ public sealed class SupplementalFiles
     /// Delete an existing history attachment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesDeleteByHistoryA660565DError"/> when the server returns an error response.</exception>
-    public Task<object> SupplementalFilesDeleteByHistoryA660565D(SupplementalFilesDeleteByHistoryA660565DRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> SupplementalFilesDeleteByHistoryA660565D(SupplementalFilesDeleteByHistoryA660565DRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -92,7 +93,7 @@ public sealed class SupplementalFiles
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             SupplementalFilesDeleteByHistoryA660565DError.Response,
             AuthScheme.None,
             requestOptions,
@@ -102,11 +103,11 @@ public sealed class SupplementalFiles
     /// Delete an existing note attachment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesDeleteByNote6C96060FError"/> when the server returns an error response.</exception>
-    public Task<object> SupplementalFilesDeleteByNote6C96060F(SupplementalFilesDeleteByNote6C96060FRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> SupplementalFilesDeleteByNote6C96060F(SupplementalFilesDeleteByNote6C96060FRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -116,7 +117,7 @@ public sealed class SupplementalFiles
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             SupplementalFilesDeleteByNote6C96060FError.Response,
             AuthScheme.None,
             requestOptions,
@@ -126,11 +127,11 @@ public sealed class SupplementalFiles
     /// Get a specific activity attachment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesGetByActivityCf24B225Error"/> when the server returns an error response.</exception>
-    public Task<object> SupplementalFilesGetByActivityCf24B225(SupplementalFilesGetByActivityCf24B225Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> SupplementalFilesGetByActivityCf24B225(SupplementalFilesGetByActivityCf24B225Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -140,7 +141,7 @@ public sealed class SupplementalFiles
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             SupplementalFilesGetByActivityCf24B225Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -150,11 +151,11 @@ public sealed class SupplementalFiles
     /// Get a specific document attachment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesGetByDocument969374C4Error"/> when the server returns an error response.</exception>
-    public Task<object> SupplementalFilesGetByDocument969374C4(SupplementalFilesGetByDocument969374C4Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> SupplementalFilesGetByDocument969374C4(SupplementalFilesGetByDocument969374C4Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -164,7 +165,7 @@ public sealed class SupplementalFiles
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             SupplementalFilesGetByDocument969374C4Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -174,11 +175,11 @@ public sealed class SupplementalFiles
     /// Get a specific history attachment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesGetByHistoryC6Fd6D97Error"/> when the server returns an error response.</exception>
-    public Task<object> SupplementalFilesGetByHistoryC6Fd6D97(SupplementalFilesGetByHistoryC6Fd6D97Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> SupplementalFilesGetByHistoryC6Fd6D97(SupplementalFilesGetByHistoryC6Fd6D97Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -188,7 +189,7 @@ public sealed class SupplementalFiles
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             SupplementalFilesGetByHistoryC6Fd6D97Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -198,11 +199,11 @@ public sealed class SupplementalFiles
     /// Get a specific note attachment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesGetByNoteE6495E1BError"/> when the server returns an error response.</exception>
-    public Task<object> SupplementalFilesGetByNoteE6495E1B(SupplementalFilesGetByNoteE6495E1BRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> SupplementalFilesGetByNoteE6495E1B(SupplementalFilesGetByNoteE6495E1BRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -212,7 +213,7 @@ public sealed class SupplementalFiles
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             SupplementalFilesGetByNoteE6495E1BError.Response,
             AuthScheme.None,
             requestOptions,
@@ -222,11 +223,11 @@ public sealed class SupplementalFiles
     /// Get a layout definitions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesGetLayoutDefinitionB202Bfc9Error"/> when the server returns an error response.</exception>
-    public Task<object> SupplementalFilesGetLayoutDefinitionB202Bfc9(SupplementalFilesGetLayoutDefinitionB202Bfc9Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> SupplementalFilesGetLayoutDefinitionB202Bfc9(SupplementalFilesGetLayoutDefinitionB202Bfc9Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -236,7 +237,7 @@ public sealed class SupplementalFiles
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             SupplementalFilesGetLayoutDefinitionB202Bfc9Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -245,7 +246,7 @@ public sealed class SupplementalFiles
     /// <summary>
     /// Get a list of layout definitions
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsSupplementalFilesLayout"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesGetLayoutDefinitionsA76A2FacError"/> when the server returns an error response.</exception>
@@ -268,11 +269,11 @@ public sealed class SupplementalFiles
     /// Returns the upload status for the given entity, allowing clients to disable…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesGetUploadStatusA24Af9D4Error"/> when the server returns an error response.</exception>
-    public Task<object> SupplementalFilesGetUploadStatusA24Af9D4(SupplementalFilesGetUploadStatusA24Af9D4Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> SupplementalFilesGetUploadStatusA24Af9D4(SupplementalFilesGetUploadStatusA24Af9D4Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -282,7 +283,7 @@ public sealed class SupplementalFiles
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             SupplementalFilesGetUploadStatusA24Af9D4Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -292,7 +293,7 @@ public sealed class SupplementalFiles
     /// Create a new activity attachment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsAttachmentsAttachment"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesPostActivityAttachment1E201089Error"/> when the server returns an error response.</exception>
@@ -316,7 +317,7 @@ public sealed class SupplementalFiles
     /// Create a new document attachment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsAttachmentsAttachment"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesPostDocumentAttachments32Fdfb20Error"/> when the server returns an error response.</exception>
@@ -340,7 +341,7 @@ public sealed class SupplementalFiles
     /// Create a new history attachment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsAttachmentsAttachment"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesPostHistoryAttachmentsB509Af9DError"/> when the server returns an error response.</exception>
@@ -364,7 +365,7 @@ public sealed class SupplementalFiles
     /// Create a new note attachment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsAttachmentsAttachment"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesPostNoteAttachmentsAcc89468Error"/> when the server returns an error response.</exception>
@@ -387,7 +388,7 @@ public sealed class SupplementalFiles
     /// <summary>
     /// Upload a template
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsAttachmentsAttachment"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SupplementalFilesPostTemplatesE92Ab914Error"/> when the server returns an error response.</exception>

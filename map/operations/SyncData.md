@@ -9,7 +9,7 @@ Accessor: `client.SyncData` · Source: `src/Act/Api/SyncData.cs` · 4 operations
 ### SyncDataPostRefreshEmailIntegarionCache480299E9
 
 - **Signature**: `SyncDataPostRefreshEmailIntegarionCache480299E9(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<SyncDataPostRefreshEmailIntegarionCache480299E9Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

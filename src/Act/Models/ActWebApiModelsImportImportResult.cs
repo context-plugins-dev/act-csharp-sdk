@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -50,4 +52,36 @@ public record ActWebApiModelsImportImportResult
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsImportImportResult? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return IsReady.ValueEquals(other.IsReady)
+            && Success.ValueEquals(other.Success)
+            && ErrorMessage.ValueEquals(other.ErrorMessage)
+            && SuccessCount.ValueEquals(other.SuccessCount)
+            && FailedCount.ValueEquals(other.FailedCount)
+            && FailedErrors.ValueEquals(other.FailedErrors)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(IsReady);
+        hash.AddValue(Success);
+        hash.AddValue(ErrorMessage);
+        hash.AddValue(SuccessCount);
+        hash.AddValue(FailedCount);
+        hash.AddValue(FailedErrors);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

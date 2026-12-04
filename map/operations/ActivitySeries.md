@@ -10,7 +10,7 @@ Accessor: `client.ActivitySeries` · Source: `src/Act/Api/ActivitySeries.cs` · 
 
 - **Signature**: `ActivitySeriesDeleteDeprecatedFbe2Ffcb(ActivitySeriesDeleteDeprecatedFbe2FfcbRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ActivitySeriesDeleteDeprecatedFbe2FfcbError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,8 +64,8 @@ Accessor: `client.ActivitySeries` · Source: `src/Act/Api/ActivitySeries.cs` · 
 | --- | --- |
 | `ActivitySeriesPatchDeprecated70F1Ee46Request` | `src/Act/Requests/ActivitySeries/ActivitySeriesPatchDeprecated70F1Ee46Request.cs` |
 | `Format` | `src/Act/Models/Enums/Format.cs` |
-| `ActWebApiModelsAttachmentsAttachment2` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment2.cs` |
-| `ActWebApiModelsActivitiesRecurSpec2` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpec2.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantEvjgva` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantEvjgva.cs` |
+| `ActWebApiModelsActivitiesRecurSpecVariantVdwzqe` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpecVariantVdwzqe.cs` |
 | `ActWebApiModelsCompaniesEmbeddedCompany` | `src/Act/Models/ActWebApiModelsCompaniesEmbeddedCompany.cs` |
 | `ActWebApiModelsActivitiesEmbededActivityContact` | `src/Act/Models/ActWebApiModelsActivitiesEmbededActivityContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
@@ -85,8 +85,8 @@ Accessor: `client.ActivitySeries` · Source: `src/Act/Api/ActivitySeries.cs` · 
 | --- | --- |
 | `ActivitySeriesPostDeprecated3028Aef2Request` | `src/Act/Requests/ActivitySeries/ActivitySeriesPostDeprecated3028Aef2Request.cs` |
 | `Format` | `src/Act/Models/Enums/Format.cs` |
-| `ActWebApiModelsAttachmentsAttachment2` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment2.cs` |
-| `ActWebApiModelsActivitiesRecurSpec2` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpec2.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantEvjgva` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantEvjgva.cs` |
+| `ActWebApiModelsActivitiesRecurSpecVariantVdwzqe` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpecVariantVdwzqe.cs` |
 | `ActWebApiModelsCompaniesEmbeddedCompany` | `src/Act/Models/ActWebApiModelsCompaniesEmbeddedCompany.cs` |
 | `ActWebApiModelsActivitiesEmbededActivityContact` | `src/Act/Models/ActWebApiModelsActivitiesEmbededActivityContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
@@ -107,8 +107,8 @@ Accessor: `client.ActivitySeries` · Source: `src/Act/Api/ActivitySeries.cs` · 
 | --- | --- |
 | `ActivitySeriesPutDeprecatedCda0E3CcRequest` | `src/Act/Requests/ActivitySeries/ActivitySeriesPutDeprecatedCda0E3CcRequest.cs` |
 | `Format` | `src/Act/Models/Enums/Format.cs` |
-| `ActWebApiModelsAttachmentsAttachment2` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment2.cs` |
-| `ActWebApiModelsActivitiesRecurSpec2` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpec2.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantEvjgva` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantEvjgva.cs` |
+| `ActWebApiModelsActivitiesRecurSpecVariantVdwzqe` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpecVariantVdwzqe.cs` |
 | `ActWebApiModelsCompaniesEmbeddedCompany` | `src/Act/Models/ActWebApiModelsCompaniesEmbeddedCompany.cs` |
 | `ActWebApiModelsActivitiesEmbededActivityContact` | `src/Act/Models/ActWebApiModelsActivitiesEmbededActivityContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |

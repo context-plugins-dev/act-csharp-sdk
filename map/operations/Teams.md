@@ -10,7 +10,7 @@ Accessor: `client.Teams` · Source: `src/Act/Api/Teams.cs` · 7 operations
 
 - **Signature**: `TeamsDelete271736Ca(TeamsDelete271736CaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<TeamsDelete271736CaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

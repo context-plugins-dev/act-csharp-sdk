@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// Describing the TypedDay (Day, WeekDay or Weekend Day) for the recurrence pattern when DayType is "Typed".
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TypedDay>))]
-public sealed record TypedDay : OpenStringEnum<TypedDay>
+public sealed class TypedDay : OpenStringEnum<TypedDay>
 {
     private TypedDay(string value) : base(value)
     {

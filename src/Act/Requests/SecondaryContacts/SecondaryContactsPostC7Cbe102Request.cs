@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using Act.Models;
 using Act.Models.Enums;
 
@@ -175,7 +176,7 @@ public sealed record SecondaryContactsPostC7Cbe102Request
     /// <summary>
     /// The contact's business address.
     /// </summary>
-    public ActWebApiModelsAddress1ActWebApiSecondaryContactsApi? BusinessAddress { get; init; }
+    public ActWebApiModelsAddressVariantHnjfvw? BusinessAddress { get; init; }
 
     /// <summary>
     /// The contact's business phone number.
@@ -240,7 +241,7 @@ public sealed record SecondaryContactsPostC7Cbe102Request
     /// <summary>
     /// The contact's home address.
     /// </summary>
-    public ActWebApiModelsAddress2ActWebApiSecondaryContactsApi? HomeAddress { get; init; }
+    public ActWebApiModelsAddressVariantBhwthg? HomeAddress { get; init; }
 
     /// <summary>
     /// The contact's home phone number.
@@ -321,7 +322,7 @@ public sealed record SecondaryContactsPostC7Cbe102Request
     /// </summary>
     public string? NylasContactId { get; init; }
 
-    public IReadOnlyDictionary<string, object>? CustomFields { get; init; }
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, JsonElement>>? CustomFields { get; init; }
 
     public DateTimeOffset? Created { get; init; }
 

@@ -10,7 +10,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 
 - **Signature**: `TasksDeleteAssociatedTasksFromContactB922C336(TasksDeleteAssociatedTasksFromContactB922C336Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`, `TaskId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<TasksDeleteAssociatedTasksFromContactB922C336Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -23,7 +23,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 
 - **Signature**: `TasksDeleteClearTask3Dc85A04(TasksDeleteClearTask3Dc85A04Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TaskId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<TasksDeleteClearTask3Dc85A04Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,7 +35,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 ### TasksDeleteClearTaskE382B558
 
 - **Signature**: `TasksDeleteClearTaskE382B558(TasksDeleteClearTaskE382B558Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<TasksDeleteClearTaskE382B558Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -48,7 +48,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 
 - **Signature**: `TasksDeleteRecurringTasks82Deae6F(TasksDeleteRecurringTasks82Deae6FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RecurringId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<TasksDeleteRecurringTasks82Deae6FError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,7 +61,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 
 - **Signature**: `TasksDeleteTask79C0B39F(TasksDeleteTask79C0B39FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TaskId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<TasksDeleteTask79C0B39FError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,7 +73,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 ### TasksDeleteTasks1Fef77B8
 
 - **Signature**: `TasksDeleteTasks1Fef77B8(TasksDeleteTasks1Fef77B8Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<TasksDeleteTasks1Fef77B8Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -151,7 +151,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 
 - **Signature**: `TasksGetRecurringTasks662Bb41B(TasksGetRecurringTasks662Bb41BRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `format` ← `Format`, `restriction` ← `Restriction`, `filterBy` ← `FilterBy`
-- **Returns**: `IReadOnlyList<ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi>`
+- **Returns**: `IReadOnlyList<ActWebApiModelsActivitiesActivitySeries>`
 - **Error**: `ApiException<TasksGetRecurringTasks662Bb41BError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -161,7 +161,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 | `Format` | `src/Act/Models/Enums/Format.cs` |
 | `Restriction` | `src/Act/Models/Enums/Restriction.cs` |
 | `FilterBy` | `src/Act/Models/Enums/FilterBy.cs` |
-| `ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi` | `src/Act/Models/ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi.cs` |
+| `ActWebApiModelsActivitiesActivitySeries` | `src/Act/Models/ActWebApiModelsActivitiesActivitySeries.cs` |
 | `TasksGetRecurringTasks662Bb41BError` | `src/Act/Errors/TasksGetRecurringTasks662Bb41BError.cs` |
 
 ### TasksGetRecurringTasks6D8Fb44E
@@ -169,7 +169,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 - **Signature**: `TasksGetRecurringTasks6D8Fb44E(TasksGetRecurringTasks6D8Fb44ERequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RecurringId`
 - **Query params (wire ← C#)**: `format` ← `Format`
-- **Returns**: `ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi`
+- **Returns**: `ActWebApiModelsActivitiesActivitySeries`
 - **Error**: `ApiException<TasksGetRecurringTasks6D8Fb44EError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -177,7 +177,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 | --- | --- |
 | `TasksGetRecurringTasks6D8Fb44ERequest` | `src/Act/Requests/Tasks/TasksGetRecurringTasks6D8Fb44ERequest.cs` |
 | `Format` | `src/Act/Models/Enums/Format.cs` |
-| `ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi` | `src/Act/Models/ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi.cs` |
+| `ActWebApiModelsActivitiesActivitySeries` | `src/Act/Models/ActWebApiModelsActivitiesActivitySeries.cs` |
 | `TasksGetRecurringTasks6D8Fb44EError` | `src/Act/Errors/TasksGetRecurringTasks6D8Fb44EError.cs` |
 
 ### TasksGetTaskAlarmUpdates31784C81
@@ -271,7 +271,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 - **Signature**: `TasksPatchRecurringTasksAe95Dd6C(TasksPatchRecurringTasksAe95Dd6CRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RecurringId`
 - **Query params (wire ← C#)**: `format` ← `Format`
-- **Returns**: `ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi`
+- **Returns**: `ActWebApiModelsActivitiesActivitySeries`
 - **Error**: `ApiException<TasksPatchRecurringTasksAe95Dd6CError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -279,13 +279,13 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 | --- | --- |
 | `TasksPatchRecurringTasksAe95Dd6CRequest` | `src/Act/Requests/Tasks/TasksPatchRecurringTasksAe95Dd6CRequest.cs` |
 | `Format` | `src/Act/Models/Enums/Format.cs` |
-| `ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi.cs` |
-| `ActWebApiModelsActivitiesRecurSpec2` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpec2.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantEvjgva` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantEvjgva.cs` |
+| `ActWebApiModelsActivitiesRecurSpecVariantVdwzqe` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpecVariantVdwzqe.cs` |
 | `ActWebApiModelsCompaniesEmbeddedCompany` | `src/Act/Models/ActWebApiModelsCompaniesEmbeddedCompany.cs` |
 | `ActWebApiModelsActivitiesEmbededActivityContact` | `src/Act/Models/ActWebApiModelsActivitiesEmbededActivityContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
 | `ActWebApiModelsOpportunitiesEmbeddedOpportunity` | `src/Act/Models/ActWebApiModelsOpportunitiesEmbeddedOpportunity.cs` |
-| `ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi` | `src/Act/Models/ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi.cs` |
+| `ActWebApiModelsActivitiesActivitySeries` | `src/Act/Models/ActWebApiModelsActivitiesActivitySeries.cs` |
 | `TasksPatchRecurringTasksAe95Dd6CError` | `src/Act/Errors/TasksPatchRecurringTasksAe95Dd6CError.cs` |
 
 ### TasksPatchTasks419Eca90
@@ -301,8 +301,8 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 | --- | --- |
 | `TasksPatchTasks419Eca90Request` | `src/Act/Requests/Tasks/TasksPatchTasks419Eca90Request.cs` |
 | `Format` | `src/Act/Models/Enums/Format.cs` |
-| `ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi.cs` |
-| `ActWebApiModelsActivitiesRecurSpec2` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpec2.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantEvjgva` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantEvjgva.cs` |
+| `ActWebApiModelsActivitiesRecurSpecVariantVdwzqe` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpecVariantVdwzqe.cs` |
 | `ActWebApiModelsCompaniesEmbeddedCompany` | `src/Act/Models/ActWebApiModelsCompaniesEmbeddedCompany.cs` |
 | `ActWebApiModelsActivitiesEmbededActivityContact` | `src/Act/Models/ActWebApiModelsActivitiesEmbededActivityContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
@@ -314,7 +314,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 
 - **Signature**: `TasksPostRecurringTask6D08C5A4(TasksPostRecurringTask6D08C5A4Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `format` ← `Format`
-- **Returns**: `ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi`
+- **Returns**: `ActWebApiModelsActivitiesActivitySeries`
 - **Error**: `ApiException<TasksPostRecurringTask6D08C5A4Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -322,13 +322,13 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 | --- | --- |
 | `TasksPostRecurringTask6D08C5A4Request` | `src/Act/Requests/Tasks/TasksPostRecurringTask6D08C5A4Request.cs` |
 | `Format` | `src/Act/Models/Enums/Format.cs` |
-| `ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi.cs` |
-| `ActWebApiModelsActivitiesRecurSpec2` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpec2.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantEvjgva` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantEvjgva.cs` |
+| `ActWebApiModelsActivitiesRecurSpecVariantVdwzqe` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpecVariantVdwzqe.cs` |
 | `ActWebApiModelsCompaniesEmbeddedCompany` | `src/Act/Models/ActWebApiModelsCompaniesEmbeddedCompany.cs` |
 | `ActWebApiModelsActivitiesEmbededActivityContact` | `src/Act/Models/ActWebApiModelsActivitiesEmbededActivityContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
 | `ActWebApiModelsOpportunitiesEmbeddedOpportunity` | `src/Act/Models/ActWebApiModelsOpportunitiesEmbeddedOpportunity.cs` |
-| `ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi` | `src/Act/Models/ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi.cs` |
+| `ActWebApiModelsActivitiesActivitySeries` | `src/Act/Models/ActWebApiModelsActivitiesActivitySeries.cs` |
 | `TasksPostRecurringTask6D08C5A4Error` | `src/Act/Errors/TasksPostRecurringTask6D08C5A4Error.cs` |
 
 ### TasksPostScheduledForActivity8C8B84E3
@@ -344,8 +344,8 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 | --- | --- |
 | `TasksPostScheduledForActivity8C8B84E3Request` | `src/Act/Requests/Tasks/TasksPostScheduledForActivity8C8B84E3Request.cs` |
 | `Format` | `src/Act/Models/Enums/Format.cs` |
-| `ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi.cs` |
-| `ActWebApiModelsActivitiesRecurSpec2` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpec2.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantEvjgva` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantEvjgva.cs` |
+| `ActWebApiModelsActivitiesRecurSpecVariantVdwzqe` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpecVariantVdwzqe.cs` |
 | `ActWebApiModelsCompaniesEmbeddedCompany` | `src/Act/Models/ActWebApiModelsCompaniesEmbeddedCompany.cs` |
 | `ActWebApiModelsActivitiesEmbededActivityContact` | `src/Act/Models/ActWebApiModelsActivitiesEmbededActivityContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
@@ -365,8 +365,8 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 | --- | --- |
 | `TasksPostTasks87E31868Request` | `src/Act/Requests/Tasks/TasksPostTasks87E31868Request.cs` |
 | `Format` | `src/Act/Models/Enums/Format.cs` |
-| `ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi.cs` |
-| `ActWebApiModelsActivitiesRecurSpec2` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpec2.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantEvjgva` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantEvjgva.cs` |
+| `ActWebApiModelsActivitiesRecurSpecVariantVdwzqe` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpecVariantVdwzqe.cs` |
 | `ActWebApiModelsCompaniesEmbeddedCompany` | `src/Act/Models/ActWebApiModelsCompaniesEmbeddedCompany.cs` |
 | `ActWebApiModelsActivitiesEmbededActivityContact` | `src/Act/Models/ActWebApiModelsActivitiesEmbededActivityContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
@@ -391,7 +391,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 ### TasksPutClearAllTaskAlarmsBfab9D20
 
 - **Signature**: `TasksPutClearAllTaskAlarmsBfab9D20(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<TasksPutClearAllTaskAlarmsBfab9D20Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -447,7 +447,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 ### TasksPutClearTaskAlarmsMulti6D1600Dd
 
 - **Signature**: `TasksPutClearTaskAlarmsMulti6D1600Dd(TasksPutClearTaskAlarmsMulti6D1600DdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<TasksPutClearTaskAlarmsMulti6D1600DdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -486,7 +486,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 ### TasksPutMarkAllTaskSnoozeAlarmsRead25Db106B
 
 - **Signature**: `TasksPutMarkAllTaskSnoozeAlarmsRead25Db106B(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<TasksPutMarkAllTaskSnoozeAlarmsRead25Db106BError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -497,7 +497,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 ### TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86
 
 - **Signature**: `TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86(TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -511,7 +511,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 - **Signature**: `TasksPutRecurringTask0777Aa11(TasksPutRecurringTask0777Aa11Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RecurringId`
 - **Query params (wire ← C#)**: `format` ← `Format`
-- **Returns**: `ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi`
+- **Returns**: `ActWebApiModelsActivitiesActivitySeries`
 - **Error**: `ApiException<TasksPutRecurringTask0777Aa11Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -519,20 +519,20 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 | --- | --- |
 | `TasksPutRecurringTask0777Aa11Request` | `src/Act/Requests/Tasks/TasksPutRecurringTask0777Aa11Request.cs` |
 | `Format` | `src/Act/Models/Enums/Format.cs` |
-| `ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi.cs` |
-| `ActWebApiModelsActivitiesRecurSpec2` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpec2.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantEvjgva` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantEvjgva.cs` |
+| `ActWebApiModelsActivitiesRecurSpecVariantVdwzqe` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpecVariantVdwzqe.cs` |
 | `ActWebApiModelsCompaniesEmbeddedCompany` | `src/Act/Models/ActWebApiModelsCompaniesEmbeddedCompany.cs` |
 | `ActWebApiModelsActivitiesEmbededActivityContact` | `src/Act/Models/ActWebApiModelsActivitiesEmbededActivityContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
 | `ActWebApiModelsOpportunitiesEmbeddedOpportunity` | `src/Act/Models/ActWebApiModelsOpportunitiesEmbeddedOpportunity.cs` |
-| `ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi` | `src/Act/Models/ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi.cs` |
+| `ActWebApiModelsActivitiesActivitySeries` | `src/Act/Models/ActWebApiModelsActivitiesActivitySeries.cs` |
 | `TasksPutRecurringTask0777Aa11Error` | `src/Act/Errors/TasksPutRecurringTask0777Aa11Error.cs` |
 
 ### TasksPutScheduledForActivity625Fbbdc
 
 - **Signature**: `TasksPutScheduledForActivity625Fbbdc(TasksPutScheduledForActivity625FbbdcRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TaskId`, `UserId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<TasksPutScheduledForActivity625FbbdcError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -544,7 +544,7 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 ### TasksPutSnoozeTaskAlarms0Badf053
 
 - **Signature**: `TasksPutSnoozeTaskAlarms0Badf053(TasksPutSnoozeTaskAlarms0Badf053Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<TasksPutSnoozeTaskAlarms0Badf053Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -566,8 +566,8 @@ Accessor: `client.Tasks` · Source: `src/Act/Api/Tasks.cs` · 37 operations
 | --- | --- |
 | `TasksPutTasksF1B2C288Request` | `src/Act/Requests/Tasks/TasksPutTasksF1B2C288Request.cs` |
 | `Format` | `src/Act/Models/Enums/Format.cs` |
-| `ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi.cs` |
-| `ActWebApiModelsActivitiesRecurSpec2` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpec2.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantEvjgva` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantEvjgva.cs` |
+| `ActWebApiModelsActivitiesRecurSpecVariantVdwzqe` | `src/Act/Models/ActWebApiModelsActivitiesRecurSpecVariantVdwzqe.cs` |
 | `ActWebApiModelsCompaniesEmbeddedCompany` | `src/Act/Models/ActWebApiModelsCompaniesEmbeddedCompany.cs` |
 | `ActWebApiModelsActivitiesEmbededActivityContact` | `src/Act/Models/ActWebApiModelsActivitiesEmbededActivityContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |

@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// The entity the webhook will monitor.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<MonitorEnum>))]
-public sealed record MonitorEnum : OpenStringEnum<MonitorEnum>
+public sealed class MonitorEnum : OpenStringEnum<MonitorEnum>
 {
     private MonitorEnum(string value) : base(value)
     {

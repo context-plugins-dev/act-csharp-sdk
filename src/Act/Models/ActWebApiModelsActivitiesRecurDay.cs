@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 using Act.Models.Enums;
 
@@ -47,4 +49,34 @@ public record ActWebApiModelsActivitiesRecurDay
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsActivitiesRecurDay? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return DayAsInt.ValueEquals(other.DayAsInt)
+            && DaysOfWeek.ValueEquals(other.DaysOfWeek)
+            && TypedDay.ValueEquals(other.TypedDay)
+            && DayType.ValueEquals(other.DayType)
+            && Ordinal.ValueEquals(other.Ordinal)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(DayAsInt);
+        hash.AddValue(DaysOfWeek);
+        hash.AddValue(TypedDay);
+        hash.AddValue(DayType);
+        hash.AddValue(Ordinal);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Text.Json;
+
 namespace Act.Requests.Preferences;
 
 /// <summary>
@@ -20,7 +23,7 @@ public sealed record PreferencesPutPreferences6Dbb04E0Request
     /// <summary>
     /// The preference setting.
     /// </summary>
-    public object? Value { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Value { get; init; }
 
     public bool? IsAdmin { get; init; }
 }

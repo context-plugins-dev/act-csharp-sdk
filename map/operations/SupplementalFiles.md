@@ -10,7 +10,7 @@ Accessor: `client.SupplementalFiles` · Source: `src/Act/Api/SupplementalFiles.c
 
 - **Signature**: `SupplementalFilesDeleteByActivity6E842025(SupplementalFilesDeleteByActivity6E842025Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<SupplementalFilesDeleteByActivity6E842025Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 423, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -23,7 +23,7 @@ Accessor: `client.SupplementalFiles` · Source: `src/Act/Api/SupplementalFiles.c
 
 - **Signature**: `SupplementalFilesDeleteByDocumentD3D6Ec90(SupplementalFilesDeleteByDocumentD3D6Ec90Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<SupplementalFilesDeleteByDocumentD3D6Ec90Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 423, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -36,7 +36,7 @@ Accessor: `client.SupplementalFiles` · Source: `src/Act/Api/SupplementalFiles.c
 
 - **Signature**: `SupplementalFilesDeleteByHistoryA660565D(SupplementalFilesDeleteByHistoryA660565DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<SupplementalFilesDeleteByHistoryA660565DError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,7 +49,7 @@ Accessor: `client.SupplementalFiles` · Source: `src/Act/Api/SupplementalFiles.c
 
 - **Signature**: `SupplementalFilesDeleteByNote6C96060F(SupplementalFilesDeleteByNote6C96060FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<SupplementalFilesDeleteByNote6C96060FError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 423, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,7 +62,7 @@ Accessor: `client.SupplementalFiles` · Source: `src/Act/Api/SupplementalFiles.c
 
 - **Signature**: `SupplementalFilesGetByActivityCf24B225(SupplementalFilesGetByActivityCf24B225Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<SupplementalFilesGetByActivityCf24B225Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,7 +75,7 @@ Accessor: `client.SupplementalFiles` · Source: `src/Act/Api/SupplementalFiles.c
 
 - **Signature**: `SupplementalFilesGetByDocument969374C4(SupplementalFilesGetByDocument969374C4Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<SupplementalFilesGetByDocument969374C4Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -88,7 +88,7 @@ Accessor: `client.SupplementalFiles` · Source: `src/Act/Api/SupplementalFiles.c
 
 - **Signature**: `SupplementalFilesGetByHistoryC6Fd6D97(SupplementalFilesGetByHistoryC6Fd6D97Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<SupplementalFilesGetByHistoryC6Fd6D97Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -101,7 +101,7 @@ Accessor: `client.SupplementalFiles` · Source: `src/Act/Api/SupplementalFiles.c
 
 - **Signature**: `SupplementalFilesGetByNoteE6495E1B(SupplementalFilesGetByNoteE6495E1BRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<SupplementalFilesGetByNoteE6495E1BError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -114,7 +114,7 @@ Accessor: `client.SupplementalFiles` · Source: `src/Act/Api/SupplementalFiles.c
 
 - **Signature**: `SupplementalFilesGetLayoutDefinitionB202Bfc9(SupplementalFilesGetLayoutDefinitionB202Bfc9Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Filename`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<SupplementalFilesGetLayoutDefinitionB202Bfc9Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -139,7 +139,7 @@ Accessor: `client.SupplementalFiles` · Source: `src/Act/Api/SupplementalFiles.c
 
 - **Signature**: `SupplementalFilesGetUploadStatusA24Af9D4(SupplementalFilesGetUploadStatusA24Af9D4Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<SupplementalFilesGetUploadStatusA24Af9D4Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

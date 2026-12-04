@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -28,11 +30,11 @@ public sealed class Cors
     /// Remove a cors entry from the cors customer config (web.customer.config)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CorsDeleteAllowedCorsOriginC0A842D5Error"/> when the server returns an error response.</exception>
-    public Task<object> CorsDeleteAllowedCorsOriginC0A842D5(CorsDeleteAllowedCorsOriginC0A842D5Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> CorsDeleteAllowedCorsOriginC0A842D5(CorsDeleteAllowedCorsOriginC0A842D5Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -42,7 +44,7 @@ public sealed class Cors
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             CorsDeleteAllowedCorsOriginC0A842D5Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -51,7 +53,7 @@ public sealed class Cors
     /// <summary>
     /// Cors get allowed cors 656 A6DCA
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="string"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CorsGetAllowedCors656A6DcaError"/> when the server returns an error response.</exception>
@@ -74,7 +76,7 @@ public sealed class Cors
     /// Cors get allowed cors 949584 D1
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="string"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CorsGetAllowedCors949584D1Error"/> when the server returns an error response.</exception>
@@ -98,7 +100,7 @@ public sealed class Cors
     /// Add a cors entry to the cors customer config (web.customer.config)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="string"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CorsPutAllowedCorsOriginFd355C2FError"/> when the server returns an error response.</exception>

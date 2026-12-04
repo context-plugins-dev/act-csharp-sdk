@@ -53,7 +53,7 @@ public record ActWebApiModelsUsersFeature
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("category")]
-    public ActWebApiModelsUsersFeatureSet2? Category { get; init; }
+    public ActWebApiModelsUsersFeatureSetActWebApiModelsUsersFeature? Category { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

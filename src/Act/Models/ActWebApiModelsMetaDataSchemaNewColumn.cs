@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Act.Core.Models;
 using Act.Models.Enums;
@@ -10,13 +11,21 @@ public record ActWebApiModelsMetaDataSchemaNewColumn
     /// The database column alias or display name.
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The Act! field data type.
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type1ActWebApiMetadataInfoApi Type { get; init; }
+    public required TypeYesNo Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The size of the data type
@@ -100,14 +109,14 @@ public record ActWebApiModelsMetaDataSchemaNewColumn
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("picklist")]
-    public ActWebApiModelsMetaDataSchemaAssignPicklist1? Picklist { get; init; }
+    public ActWebApiModelsMetaDataSchemaAssignPicklistVariantAtrbdf? Picklist { get; init; }
 
     /// <summary>
     /// Calculated Field
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("calculated")]
-    public ActWebApiModelsMetaDataSchemaFieldBehavior2? Calculated { get; init; }
+    public ActWebApiModelsMetaDataSchemaFieldBehaviorVariantQglvkw? Calculated { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

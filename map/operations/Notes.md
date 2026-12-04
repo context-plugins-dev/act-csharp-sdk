@@ -10,7 +10,7 @@ Accessor: `client.Notes` · Source: `src/Act/Api/Notes.cs` · 16 operations
 
 - **Signature**: `NotesDelete158A8476(NotesDelete158A8476Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<NotesDelete158A8476Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -23,7 +23,7 @@ Accessor: `client.Notes` · Source: `src/Act/Api/Notes.cs` · 16 operations
 
 - **Signature**: `NotesDeleteNoteFromContact285Bfdc0(NotesDeleteNoteFromContact285Bfdc0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `ContactId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<NotesDeleteNoteFromContact285Bfdc0Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -36,7 +36,7 @@ Accessor: `client.Notes` · Source: `src/Act/Api/Notes.cs` · 16 operations
 
 - **Signature**: `NotesDeprecateDisassociateNoteFromContactA08A29Ee(NotesDeprecateDisassociateNoteFromContactA08A29EeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `ContactId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<NotesDeprecateDisassociateNoteFromContactA08A29EeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,7 +49,7 @@ Accessor: `client.Notes` · Source: `src/Act/Api/Notes.cs` · 16 operations
 
 - **Signature**: `NotesDisassociateNoteFromContact8Feb308D(NotesDisassociateNoteFromContact8Feb308DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `ContactId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<NotesDisassociateNoteFromContact8Feb308DError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -134,7 +134,7 @@ Accessor: `client.Notes` · Source: `src/Act/Api/Notes.cs` · 16 operations
 | Type | Source |
 | --- | --- |
 | `NotesGetByGroup032215FfRequest` | `src/Act/Requests/Notes/NotesGetByGroup032215FfRequest.cs` |
-| `ShowFor1` | `src/Act/Models/Enums/ShowFor1.cs` |
+| `ShowForNotesGetByGroup032215Ff` | `src/Act/Models/Enums/ShowForNotesGetByGroup032215Ff.cs` |
 | `Format` | `src/Act/Models/Enums/Format.cs` |
 | `ActWebApiModelsNotesNote` | `src/Act/Models/ActWebApiModelsNotesNote.cs` |
 | `NotesGetByGroup032215FfError` | `src/Act/Errors/NotesGetByGroup032215FfError.cs` |
@@ -204,7 +204,7 @@ Accessor: `client.Notes` · Source: `src/Act/Api/Notes.cs` · 16 operations
 | `ActWebApiModelsContactsEmbeddedContact` | `src/Act/Models/ActWebApiModelsContactsEmbeddedContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
 | `ActWebApiModelsOpportunitiesEmbeddedOpportunity` | `src/Act/Models/ActWebApiModelsOpportunitiesEmbeddedOpportunity.cs` |
-| `ActWebApiModelsAttachmentsAttachment2` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment2.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantEvjgva` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantEvjgva.cs` |
 | `ActWebApiModelsNotesNote` | `src/Act/Models/ActWebApiModelsNotesNote.cs` |
 | `NotesPatch5F3A0F8FError` | `src/Act/Errors/NotesPatch5F3A0F8FError.cs` |
 
@@ -224,7 +224,7 @@ Accessor: `client.Notes` · Source: `src/Act/Api/Notes.cs` · 16 operations
 | `ActWebApiModelsContactsEmbeddedContact` | `src/Act/Models/ActWebApiModelsContactsEmbeddedContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
 | `ActWebApiModelsOpportunitiesEmbeddedOpportunity` | `src/Act/Models/ActWebApiModelsOpportunitiesEmbeddedOpportunity.cs` |
-| `ActWebApiModelsAttachmentsAttachment2` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment2.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantEvjgva` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantEvjgva.cs` |
 | `ActWebApiModelsNotesNote` | `src/Act/Models/ActWebApiModelsNotesNote.cs` |
 | `NotesPostDe6D7616Error` | `src/Act/Errors/NotesPostDe6D7616Error.cs` |
 
@@ -245,7 +245,7 @@ Accessor: `client.Notes` · Source: `src/Act/Api/Notes.cs` · 16 operations
 | `ActWebApiModelsContactsEmbeddedContact` | `src/Act/Models/ActWebApiModelsContactsEmbeddedContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
 | `ActWebApiModelsOpportunitiesEmbeddedOpportunity` | `src/Act/Models/ActWebApiModelsOpportunitiesEmbeddedOpportunity.cs` |
-| `ActWebApiModelsAttachmentsAttachment2` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment2.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantEvjgva` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantEvjgva.cs` |
 | `ActWebApiModelsNotesNote` | `src/Act/Models/ActWebApiModelsNotesNote.cs` |
 | `NotesPut3281Df1BError` | `src/Act/Errors/NotesPut3281Df1BError.cs` |
 

@@ -30,7 +30,7 @@ public sealed class MarketingAutomations
     /// Get all Campaign Results matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMarketingAutomationCampaignResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MarketingAutomationsGetCampaignResults2Dd93C76Error"/> when the server returns an error response.</exception>
@@ -54,7 +54,7 @@ public sealed class MarketingAutomations
     /// Get all Campaign matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMarketingAutomationCampaign"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MarketingAutomationsGetCampaign29De6BdcError"/> when the server returns an error response.</exception>
@@ -78,7 +78,7 @@ public sealed class MarketingAutomations
     /// Create a new Marketing Automation Email
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsMarketingAutomationMarketingAutomationEmail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MarketingAutomationsPostEmail60Dbc5D7Error"/> when the server returns an error response.</exception>

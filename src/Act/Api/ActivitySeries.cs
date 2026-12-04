@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,14 +31,14 @@ public sealed class ActivitySeries
     /// Delete an existing series activity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ActivitySeriesDeleteDeprecatedFbe2FfcbError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This will not remove activities that were part of the series and were rescheduled.
     /// </remarks>
-    public Task<object> ActivitySeriesDeleteDeprecatedFbe2Ffcb(ActivitySeriesDeleteDeprecatedFbe2FfcbRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> ActivitySeriesDeleteDeprecatedFbe2Ffcb(ActivitySeriesDeleteDeprecatedFbe2FfcbRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -47,7 +48,7 @@ public sealed class ActivitySeries
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             ActivitySeriesDeleteDeprecatedFbe2FfcbError.Response,
             AuthScheme.None,
             requestOptions,
@@ -57,7 +58,7 @@ public sealed class ActivitySeries
     /// Get a specific series activity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivitySeries"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ActivitySeriesGetDeprecated1026Bb09Error"/> when the server returns an error response.</exception>
@@ -81,7 +82,7 @@ public sealed class ActivitySeries
     /// Get all series activities matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsActivitiesActivitySeries"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ActivitySeriesGetDeprecatedFe2F02D8Error"/> when the server returns an error response.</exception>
@@ -105,7 +106,7 @@ public sealed class ActivitySeries
     /// Partially update an already existing series activity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivitySeries"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ActivitySeriesPatchDeprecated70F1Ee46Error"/> when the server returns an error response.</exception>
@@ -170,7 +171,7 @@ public sealed class ActivitySeries
     /// Create a new series activity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivitySeries"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ActivitySeriesPostDeprecated3028Aef2Error"/> when the server returns an error response.</exception>
@@ -235,7 +236,7 @@ public sealed class ActivitySeries
     /// Update an already existing series activity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivitySeries"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ActivitySeriesPutDeprecatedCda0E3CcError"/> when the server returns an error response.</exception>

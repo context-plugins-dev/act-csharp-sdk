@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -21,19 +22,31 @@ public record ActWebApiModelsMarketingAutomationMarketingAutomationEmail
     /// The unique identifier (id) for this email.
     /// </summary>
     [JsonPropertyName("emailId")]
-    public required string EmailId { get; init; }
+    public required string EmailId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The unique identifier (id) for this campaign.
     /// </summary>
     [JsonPropertyName("campaignId")]
-    public required string CampaignId { get; init; }
+    public required string CampaignId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The friendly name of the campaign.
     /// </summary>
     [JsonPropertyName("campaignName")]
-    public required string CampaignName { get; init; }
+    public required string CampaignName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("contacts")]
@@ -106,4 +119,62 @@ public record ActWebApiModelsMarketingAutomationMarketingAutomationEmail
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsMarketingAutomationMarketingAutomationEmail? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && EmailId.ValueEquals(other.EmailId)
+            && CampaignId.ValueEquals(other.CampaignId)
+            && CampaignName.ValueEquals(other.CampaignName)
+            && Contacts.ValueEquals(other.Contacts)
+            && ReceiverEmail.ValueEquals(other.ReceiverEmail)
+            && SenderEmail.ValueEquals(other.SenderEmail)
+            && SendDate.ValueEquals(other.SendDate)
+            && Subject.ValueEquals(other.Subject)
+            && Url.ValueEquals(other.Url)
+            && JumpUrl.ValueEquals(other.JumpUrl)
+            && Clicks.ValueEquals(other.Clicks)
+            && ClickDate.ValueEquals(other.ClickDate)
+            && Opens.ValueEquals(other.Opens)
+            && OpenDate.ValueEquals(other.OpenDate)
+            && Bounced.ValueEquals(other.Bounced)
+            && Unsubscribed.ValueEquals(other.Unsubscribed)
+            && Complained.ValueEquals(other.Complained)
+            && IsPrivate.ValueEquals(other.IsPrivate)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(EmailId);
+        hash.AddValue(CampaignId);
+        hash.AddValue(CampaignName);
+        hash.AddValue(Contacts);
+        hash.AddValue(ReceiverEmail);
+        hash.AddValue(SenderEmail);
+        hash.AddValue(SendDate);
+        hash.AddValue(Subject);
+        hash.AddValue(Url);
+        hash.AddValue(JumpUrl);
+        hash.AddValue(Clicks);
+        hash.AddValue(ClickDate);
+        hash.AddValue(Opens);
+        hash.AddValue(OpenDate);
+        hash.AddValue(Bounced);
+        hash.AddValue(Unsubscribed);
+        hash.AddValue(Complained);
+        hash.AddValue(IsPrivate);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

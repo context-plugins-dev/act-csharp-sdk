@@ -10,7 +10,7 @@ Accessor: `client.Contacts` · Source: `src/Act/Api/Contacts.cs` · 33 operation
 
 - **Signature**: `ContactsDeleteAssociatedContactsFromCompany01636144(ContactsDeleteAssociatedContactsFromCompany01636144Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CompanyId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ContactsDeleteAssociatedContactsFromCompany01636144Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -23,7 +23,7 @@ Accessor: `client.Contacts` · Source: `src/Act/Api/Contacts.cs` · 33 operation
 
 - **Signature**: `ContactsDeleteAssociatedContactsFromCompanyBf82Bc0F(ContactsDeleteAssociatedContactsFromCompanyBf82Bc0FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CompanyId`, `ContactId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ContactsDeleteAssociatedContactsFromCompanyBf82Bc0FError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -36,7 +36,7 @@ Accessor: `client.Contacts` · Source: `src/Act/Api/Contacts.cs` · 33 operation
 
 - **Signature**: `ContactsDeleteAssociatedContactsFromGroup62F8F0Fa(ContactsDeleteAssociatedContactsFromGroup62F8F0FaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`, `ContactId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ContactsDeleteAssociatedContactsFromGroup62F8F0FaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,7 +49,7 @@ Accessor: `client.Contacts` · Source: `src/Act/Api/Contacts.cs` · 33 operation
 
 - **Signature**: `ContactsDeleteAssociatedContactsFromGroupAcb6D180(ContactsDeleteAssociatedContactsFromGroupAcb6D180Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ContactsDeleteAssociatedContactsFromGroupAcb6D180Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -90,7 +90,7 @@ Accessor: `client.Contacts` · Source: `src/Act/Api/Contacts.cs` · 33 operation
 
 - **Signature**: `ContactsDeleteContact59870332(ContactsDeleteContact59870332Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ContactsDeleteContact59870332Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -295,8 +295,8 @@ Accessor: `client.Contacts` · Source: `src/Act/Api/Contacts.cs` · 33 operation
 | --- | --- |
 | `ContactsPatchContact7296Ff7DRequest` | `src/Act/Requests/Contacts/ContactsPatchContact7296Ff7DRequest.cs` |
 | `PhoneFormat` | `src/Act/Models/Enums/PhoneFormat.cs` |
-| `ActWebApiModelsAddress3ActWebApiContactsApi` | `src/Act/Models/ActWebApiModelsAddress3ActWebApiContactsApi.cs` |
-| `ActWebApiModelsAddress1` | `src/Act/Models/ActWebApiModelsAddress1.cs` |
+| `ActWebApiModelsAddressVariantHnjfvw` | `src/Act/Models/ActWebApiModelsAddressVariantHnjfvw.cs` |
+| `ActWebApiModelsAddressVariantBhwthg` | `src/Act/Models/ActWebApiModelsAddressVariantBhwthg.cs` |
 | `ActWebApiModelsContactsContactActWebApiContactsApi` | `src/Act/Models/ActWebApiModelsContactsContactActWebApiContactsApi.cs` |
 | `ContactsPatchContact7296Ff7DError` | `src/Act/Errors/ContactsPatchContact7296Ff7DError.cs` |
 
@@ -312,8 +312,8 @@ Accessor: `client.Contacts` · Source: `src/Act/Api/Contacts.cs` · 33 operation
 | --- | --- |
 | `ContactsPostContact03914590Request` | `src/Act/Requests/Contacts/ContactsPostContact03914590Request.cs` |
 | `PhoneFormat` | `src/Act/Models/Enums/PhoneFormat.cs` |
-| `ActWebApiModelsAddress3ActWebApiContactsApi` | `src/Act/Models/ActWebApiModelsAddress3ActWebApiContactsApi.cs` |
-| `ActWebApiModelsAddress1` | `src/Act/Models/ActWebApiModelsAddress1.cs` |
+| `ActWebApiModelsAddressVariantHnjfvw` | `src/Act/Models/ActWebApiModelsAddressVariantHnjfvw.cs` |
+| `ActWebApiModelsAddressVariantBhwthg` | `src/Act/Models/ActWebApiModelsAddressVariantBhwthg.cs` |
 | `ActWebApiModelsContactsContactActWebApiContactsApi` | `src/Act/Models/ActWebApiModelsContactsContactActWebApiContactsApi.cs` |
 | `ContactsPostContact03914590Error` | `src/Act/Errors/ContactsPostContact03914590Error.cs` |
 
@@ -418,8 +418,8 @@ Accessor: `client.Contacts` · Source: `src/Act/Api/Contacts.cs` · 33 operation
 | --- | --- |
 | `ContactsPutContact9B5285C5Request` | `src/Act/Requests/Contacts/ContactsPutContact9B5285C5Request.cs` |
 | `PhoneFormat` | `src/Act/Models/Enums/PhoneFormat.cs` |
-| `ActWebApiModelsAddress3ActWebApiContactsApi` | `src/Act/Models/ActWebApiModelsAddress3ActWebApiContactsApi.cs` |
-| `ActWebApiModelsAddress1` | `src/Act/Models/ActWebApiModelsAddress1.cs` |
+| `ActWebApiModelsAddressVariantHnjfvw` | `src/Act/Models/ActWebApiModelsAddressVariantHnjfvw.cs` |
+| `ActWebApiModelsAddressVariantBhwthg` | `src/Act/Models/ActWebApiModelsAddressVariantBhwthg.cs` |
 | `ActWebApiModelsContactsContactActWebApiContactsApi` | `src/Act/Models/ActWebApiModelsContactsContactActWebApiContactsApi.cs` |
 | `ContactsPutContact9B5285C5Error` | `src/Act/Errors/ContactsPutContact9B5285C5Error.cs` |
 

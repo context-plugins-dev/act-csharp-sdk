@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -29,11 +30,11 @@ public sealed class SyncData
     /// <summary>
     /// Refresh email integration cache for current user
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SyncDataPostRefreshEmailIntegarionCache480299E9Error"/> when the server returns an error response.</exception>
-    public Task<object> SyncDataPostRefreshEmailIntegarionCache480299E9(RequestOptions? requestOptions = null,
+    public Task<IReadOnlyDictionary<string, JsonElement>> SyncDataPostRefreshEmailIntegarionCache480299E9(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/api/email-integration-cache-refresh"),
@@ -42,7 +43,7 @@ public sealed class SyncData
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             SyncDataPostRefreshEmailIntegarionCache480299E9Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -52,7 +53,7 @@ public sealed class SyncData
     /// Get contacts identifiers by business emails
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="string"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SyncDataPostSearchContactsByBusinessEmail094Fd90DError"/> when the server returns an error response.</exception>
@@ -76,7 +77,7 @@ public sealed class SyncData
     /// Find existed calendar identifiers with related external ids
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsSyncDataActivitySyncInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SyncDataPostSearchSyncedCalendarUidsAc7119F4Error"/> when the server returns an error response.</exception>
@@ -100,7 +101,7 @@ public sealed class SyncData
     /// Find existed identifiers
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="string"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SyncDataPostSearchSyncedExternalId8F2C702DError"/> when the server returns an error response.</exception>

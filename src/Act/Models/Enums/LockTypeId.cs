@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// An identifier for the type of lock being applied.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<LockTypeId>))]
-public sealed record LockTypeId : OpenStringEnum<LockTypeId>
+public sealed class LockTypeId : OpenStringEnum<LockTypeId>
 {
     private LockTypeId(string value) : base(value)
     {

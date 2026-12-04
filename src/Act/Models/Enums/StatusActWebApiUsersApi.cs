@@ -5,7 +5,7 @@ using Act.Core.Enum;
 namespace Act.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<StatusActWebApiUsersApi>))]
-public sealed record StatusActWebApiUsersApi : OpenStringEnum<StatusActWebApiUsersApi>
+public sealed class StatusActWebApiUsersApi : OpenStringEnum<StatusActWebApiUsersApi>
 {
     private StatusActWebApiUsersApi(string value) : base(value)
     {

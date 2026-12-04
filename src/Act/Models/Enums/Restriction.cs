@@ -5,7 +5,7 @@ using Act.Core.Enum;
 namespace Act.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Restriction>))]
-public sealed record Restriction : OpenStringEnum<Restriction>
+public sealed class Restriction : OpenStringEnum<Restriction>
 {
     private Restriction(string value) : base(value)
     {

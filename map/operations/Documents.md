@@ -10,7 +10,7 @@ Accessor: `client.Documents` · Source: `src/Act/Api/Documents.cs` · 9 operatio
 
 - **Signature**: `DocumentsDelete279427F5(DocumentsDelete279427F5Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DocumentsDelete279427F5Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 423, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,7 +95,7 @@ Accessor: `client.Documents` · Source: `src/Act/Api/Documents.cs` · 9 operatio
 | Type | Source |
 | --- | --- |
 | `DocumentsGetByGroupEe07Fd6ERequest` | `src/Act/Requests/Documents/DocumentsGetByGroupEe07Fd6ERequest.cs` |
-| `ShowFor1` | `src/Act/Models/Enums/ShowFor1.cs` |
+| `ShowForDocumentsGetByGroupEe07Fd6E` | `src/Act/Models/Enums/ShowForDocumentsGetByGroupEe07Fd6E.cs` |
 | `Format` | `src/Act/Models/Enums/Format.cs` |
 | `ActWebApiModelsHistoriesHistory` | `src/Act/Models/ActWebApiModelsHistoriesHistory.cs` |
 | `DocumentsGetByGroupEe07Fd6EError` | `src/Act/Errors/DocumentsGetByGroupEe07Fd6EError.cs` |
@@ -133,7 +133,7 @@ Accessor: `client.Documents` · Source: `src/Act/Api/Documents.cs` · 9 operatio
 | `ActWebApiModelsContactsEmbeddedContact` | `src/Act/Models/ActWebApiModelsContactsEmbeddedContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
 | `ActWebApiModelsOpportunitiesEmbeddedOpportunity` | `src/Act/Models/ActWebApiModelsOpportunitiesEmbeddedOpportunity.cs` |
-| `ActWebApiModelsAttachmentsAttachment1` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment1.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantCzfkdr` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantCzfkdr.cs` |
 | `ActWebApiModelsHistoriesHistory` | `src/Act/Models/ActWebApiModelsHistoriesHistory.cs` |
 | `DocumentsPostEff22Da1Error` | `src/Act/Errors/DocumentsPostEff22Da1Error.cs` |
 
@@ -155,7 +155,7 @@ Accessor: `client.Documents` · Source: `src/Act/Api/Documents.cs` · 9 operatio
 | `ActWebApiModelsContactsEmbeddedContact` | `src/Act/Models/ActWebApiModelsContactsEmbeddedContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
 | `ActWebApiModelsOpportunitiesEmbeddedOpportunity` | `src/Act/Models/ActWebApiModelsOpportunitiesEmbeddedOpportunity.cs` |
-| `ActWebApiModelsAttachmentsAttachment1` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment1.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantCzfkdr` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantCzfkdr.cs` |
 | `ActWebApiModelsHistoriesHistory` | `src/Act/Models/ActWebApiModelsHistoriesHistory.cs` |
 | `DocumentsPut33A1Cd5BError` | `src/Act/Errors/DocumentsPut33A1Cd5BError.cs` |
 

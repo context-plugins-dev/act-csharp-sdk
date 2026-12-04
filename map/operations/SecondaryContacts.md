@@ -10,7 +10,7 @@ Accessor: `client.SecondaryContacts` · Source: `src/Act/Api/SecondaryContacts.c
 
 - **Signature**: `SecondaryContactsDelete33369209(SecondaryContactsDelete33369209Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`, `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<SecondaryContactsDelete33369209Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -24,7 +24,7 @@ Accessor: `client.SecondaryContacts` · Source: `src/Act/Api/SecondaryContacts.c
 - **Signature**: `SecondaryContactsGet5Ae7C09D(SecondaryContactsGet5Ae7C09DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`, `Id`
 - **Query params (wire ← C#)**: `phoneFormat` ← `PhoneFormat`
-- **Returns**: `ActWebApiModelsContactsContactActWebApiSecondaryContactsApi`
+- **Returns**: `ActWebApiModelsContactsContactActWebApiContactsApi`
 - **Error**: `ApiException<SecondaryContactsGet5Ae7C09DError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,7 +32,7 @@ Accessor: `client.SecondaryContacts` · Source: `src/Act/Api/SecondaryContacts.c
 | --- | --- |
 | `SecondaryContactsGet5Ae7C09DRequest` | `src/Act/Requests/SecondaryContacts/SecondaryContactsGet5Ae7C09DRequest.cs` |
 | `PhoneFormat` | `src/Act/Models/Enums/PhoneFormat.cs` |
-| `ActWebApiModelsContactsContactActWebApiSecondaryContactsApi` | `src/Act/Models/ActWebApiModelsContactsContactActWebApiSecondaryContactsApi.cs` |
+| `ActWebApiModelsContactsContactActWebApiContactsApi` | `src/Act/Models/ActWebApiModelsContactsContactActWebApiContactsApi.cs` |
 | `SecondaryContactsGet5Ae7C09DError` | `src/Act/Errors/SecondaryContactsGet5Ae7C09DError.cs` |
 
 ### SecondaryContactsGetCd9Bb980
@@ -40,7 +40,7 @@ Accessor: `client.SecondaryContacts` · Source: `src/Act/Api/SecondaryContacts.c
 - **Signature**: `SecondaryContactsGetCd9Bb980(SecondaryContactsGetCd9Bb980Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`
 - **Query params (wire ← C#)**: `phoneFormat` ← `PhoneFormat`
-- **Returns**: `IReadOnlyList<ActWebApiModelsContactsContactActWebApiSecondaryContactsApi>`
+- **Returns**: `IReadOnlyList<ActWebApiModelsContactsContactActWebApiContactsApi>`
 - **Error**: `ApiException<SecondaryContactsGetCd9Bb980Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -48,7 +48,7 @@ Accessor: `client.SecondaryContacts` · Source: `src/Act/Api/SecondaryContacts.c
 | --- | --- |
 | `SecondaryContactsGetCd9Bb980Request` | `src/Act/Requests/SecondaryContacts/SecondaryContactsGetCd9Bb980Request.cs` |
 | `PhoneFormat` | `src/Act/Models/Enums/PhoneFormat.cs` |
-| `ActWebApiModelsContactsContactActWebApiSecondaryContactsApi` | `src/Act/Models/ActWebApiModelsContactsContactActWebApiSecondaryContactsApi.cs` |
+| `ActWebApiModelsContactsContactActWebApiContactsApi` | `src/Act/Models/ActWebApiModelsContactsContactActWebApiContactsApi.cs` |
 | `SecondaryContactsGetCd9Bb980Error` | `src/Act/Errors/SecondaryContactsGetCd9Bb980Error.cs` |
 
 ### SecondaryContactsPatch29Cc2E85
@@ -56,7 +56,7 @@ Accessor: `client.SecondaryContacts` · Source: `src/Act/Api/SecondaryContacts.c
 - **Signature**: `SecondaryContactsPatch29Cc2E85(SecondaryContactsPatch29Cc2E85Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`, `IdTemplate`
 - **Query params (wire ← C#)**: `phoneFormat` ← `PhoneFormat`
-- **Returns**: `ActWebApiModelsContactsContactActWebApiSecondaryContactsApi`
+- **Returns**: `ActWebApiModelsContactsContactActWebApiContactsApi`
 - **Error**: `ApiException<SecondaryContactsPatch29Cc2E85Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,9 +64,9 @@ Accessor: `client.SecondaryContacts` · Source: `src/Act/Api/SecondaryContacts.c
 | --- | --- |
 | `SecondaryContactsPatch29Cc2E85Request` | `src/Act/Requests/SecondaryContacts/SecondaryContactsPatch29Cc2E85Request.cs` |
 | `PhoneFormat` | `src/Act/Models/Enums/PhoneFormat.cs` |
-| `ActWebApiModelsAddress1ActWebApiSecondaryContactsApi` | `src/Act/Models/ActWebApiModelsAddress1ActWebApiSecondaryContactsApi.cs` |
-| `ActWebApiModelsAddress2ActWebApiSecondaryContactsApi` | `src/Act/Models/ActWebApiModelsAddress2ActWebApiSecondaryContactsApi.cs` |
-| `ActWebApiModelsContactsContactActWebApiSecondaryContactsApi` | `src/Act/Models/ActWebApiModelsContactsContactActWebApiSecondaryContactsApi.cs` |
+| `ActWebApiModelsAddressVariantHnjfvw` | `src/Act/Models/ActWebApiModelsAddressVariantHnjfvw.cs` |
+| `ActWebApiModelsAddressVariantBhwthg` | `src/Act/Models/ActWebApiModelsAddressVariantBhwthg.cs` |
+| `ActWebApiModelsContactsContactActWebApiContactsApi` | `src/Act/Models/ActWebApiModelsContactsContactActWebApiContactsApi.cs` |
 | `SecondaryContactsPatch29Cc2E85Error` | `src/Act/Errors/SecondaryContactsPatch29Cc2E85Error.cs` |
 
 ### SecondaryContactsPostC7Cbe102
@@ -74,7 +74,7 @@ Accessor: `client.SecondaryContacts` · Source: `src/Act/Api/SecondaryContacts.c
 - **Signature**: `SecondaryContactsPostC7Cbe102(SecondaryContactsPostC7Cbe102Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`
 - **Query params (wire ← C#)**: `phoneFormat` ← `PhoneFormat`
-- **Returns**: `ActWebApiModelsContactsContactActWebApiSecondaryContactsApi`
+- **Returns**: `ActWebApiModelsContactsContactActWebApiContactsApi`
 - **Error**: `ApiException<SecondaryContactsPostC7Cbe102Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -82,9 +82,9 @@ Accessor: `client.SecondaryContacts` · Source: `src/Act/Api/SecondaryContacts.c
 | --- | --- |
 | `SecondaryContactsPostC7Cbe102Request` | `src/Act/Requests/SecondaryContacts/SecondaryContactsPostC7Cbe102Request.cs` |
 | `PhoneFormat` | `src/Act/Models/Enums/PhoneFormat.cs` |
-| `ActWebApiModelsAddress1ActWebApiSecondaryContactsApi` | `src/Act/Models/ActWebApiModelsAddress1ActWebApiSecondaryContactsApi.cs` |
-| `ActWebApiModelsAddress2ActWebApiSecondaryContactsApi` | `src/Act/Models/ActWebApiModelsAddress2ActWebApiSecondaryContactsApi.cs` |
-| `ActWebApiModelsContactsContactActWebApiSecondaryContactsApi` | `src/Act/Models/ActWebApiModelsContactsContactActWebApiSecondaryContactsApi.cs` |
+| `ActWebApiModelsAddressVariantHnjfvw` | `src/Act/Models/ActWebApiModelsAddressVariantHnjfvw.cs` |
+| `ActWebApiModelsAddressVariantBhwthg` | `src/Act/Models/ActWebApiModelsAddressVariantBhwthg.cs` |
+| `ActWebApiModelsContactsContactActWebApiContactsApi` | `src/Act/Models/ActWebApiModelsContactsContactActWebApiContactsApi.cs` |
 | `SecondaryContactsPostC7Cbe102Error` | `src/Act/Errors/SecondaryContactsPostC7Cbe102Error.cs` |
 
 ### SecondaryContactsPut5975Aaf3
@@ -92,7 +92,7 @@ Accessor: `client.SecondaryContacts` · Source: `src/Act/Api/SecondaryContacts.c
 - **Signature**: `SecondaryContactsPut5975Aaf3(SecondaryContactsPut5975Aaf3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`, `IdTemplate`
 - **Query params (wire ← C#)**: `phoneFormat` ← `PhoneFormat`
-- **Returns**: `ActWebApiModelsContactsContactActWebApiSecondaryContactsApi`
+- **Returns**: `ActWebApiModelsContactsContactActWebApiContactsApi`
 - **Error**: `ApiException<SecondaryContactsPut5975Aaf3Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -100,16 +100,16 @@ Accessor: `client.SecondaryContacts` · Source: `src/Act/Api/SecondaryContacts.c
 | --- | --- |
 | `SecondaryContactsPut5975Aaf3Request` | `src/Act/Requests/SecondaryContacts/SecondaryContactsPut5975Aaf3Request.cs` |
 | `PhoneFormat` | `src/Act/Models/Enums/PhoneFormat.cs` |
-| `ActWebApiModelsAddress1ActWebApiSecondaryContactsApi` | `src/Act/Models/ActWebApiModelsAddress1ActWebApiSecondaryContactsApi.cs` |
-| `ActWebApiModelsAddress2ActWebApiSecondaryContactsApi` | `src/Act/Models/ActWebApiModelsAddress2ActWebApiSecondaryContactsApi.cs` |
-| `ActWebApiModelsContactsContactActWebApiSecondaryContactsApi` | `src/Act/Models/ActWebApiModelsContactsContactActWebApiSecondaryContactsApi.cs` |
+| `ActWebApiModelsAddressVariantHnjfvw` | `src/Act/Models/ActWebApiModelsAddressVariantHnjfvw.cs` |
+| `ActWebApiModelsAddressVariantBhwthg` | `src/Act/Models/ActWebApiModelsAddressVariantBhwthg.cs` |
+| `ActWebApiModelsContactsContactActWebApiContactsApi` | `src/Act/Models/ActWebApiModelsContactsContactActWebApiContactsApi.cs` |
 | `SecondaryContactsPut5975Aaf3Error` | `src/Act/Errors/SecondaryContactsPut5975Aaf3Error.cs` |
 
 ### SecondaryContactsPutPromoteBaf24408
 
 - **Signature**: `SecondaryContactsPutPromoteBaf24408(SecondaryContactsPutPromoteBaf24408Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`, `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<SecondaryContactsPutPromoteBaf24408Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

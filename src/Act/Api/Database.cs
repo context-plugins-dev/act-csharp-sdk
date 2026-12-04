@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -29,11 +31,11 @@ public sealed class Database
     /// Delete an existing database backup file
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DatabaseDeleteDatabaseBackup13928FfbError"/> when the server returns an error response.</exception>
-    public Task<object> DatabaseDeleteDatabaseBackup13928Ffb(DatabaseDeleteDatabaseBackup13928FfbRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DatabaseDeleteDatabaseBackup13928Ffb(DatabaseDeleteDatabaseBackup13928FfbRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -43,7 +45,7 @@ public sealed class Database
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DatabaseDeleteDatabaseBackup13928FfbError.Response,
             AuthScheme.None,
             requestOptions,
@@ -52,11 +54,11 @@ public sealed class Database
     /// <summary>
     /// Delete demo data
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DatabaseDeleteDemoDataE0546Cc6Error"/> when the server returns an error response.</exception>
-    public Task<object> DatabaseDeleteDemoDataE0546Cc6(RequestOptions? requestOptions = null,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DatabaseDeleteDemoDataE0546Cc6(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/api/database/demo-data"),
@@ -65,7 +67,7 @@ public sealed class Database
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DatabaseDeleteDemoDataE0546Cc6Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -75,7 +77,7 @@ public sealed class Database
     /// Get a specific database backup file
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsDatabaseDatabaseBackupInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DatabaseGetDatabaseBackupA1F60887Error"/> when the server returns an error response.</exception>
@@ -98,7 +100,7 @@ public sealed class Database
     /// <summary>
     /// Get all database backup file
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsDatabaseDatabaseBackupInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DatabaseGetDatabaseBackups202Fe0BbError"/> when the server returns an error response.</exception>
@@ -120,11 +122,11 @@ public sealed class Database
     /// <summary>
     /// Database get demo data status D1CD9D1F
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DatabaseGetDemoDataStatusD1Cd9D1FError"/> when the server returns an error response.</exception>
-    public Task<object> DatabaseGetDemoDataStatusD1Cd9D1F(RequestOptions? requestOptions = null,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DatabaseGetDemoDataStatusD1Cd9D1F(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/api/database/demo-data-status"),
@@ -133,7 +135,7 @@ public sealed class Database
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DatabaseGetDemoDataStatusD1Cd9D1FError.Response,
             AuthScheme.None,
             requestOptions,
@@ -142,11 +144,11 @@ public sealed class Database
     /// <summary>
     /// Get the database's lock state
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DatabaseGetLock1B68F9F3Error"/> when the server returns an error response.</exception>
-    public Task<object> DatabaseGetLock1B68F9F3(RequestOptions? requestOptions = null,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DatabaseGetLock1B68F9F3(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/api/database/maintenance/lock"),
@@ -155,7 +157,7 @@ public sealed class Database
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DatabaseGetLock1B68F9F3Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -164,11 +166,11 @@ public sealed class Database
     /// <summary>
     /// Get all open connections to the database
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DatabaseGetOpenSessionsE10D6976Error"/> when the server returns an error response.</exception>
-    public Task<object> DatabaseGetOpenSessionsE10D6976(RequestOptions? requestOptions = null,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DatabaseGetOpenSessionsE10D6976(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/api/opened/sessions"),
@@ -177,7 +179,7 @@ public sealed class Database
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DatabaseGetOpenSessionsE10D6976Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -187,7 +189,7 @@ public sealed class Database
     /// Create a new database backup file
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsDatabaseDatabaseBackupUser"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DatabasePostDatabaseBackupC5Ec02BeError"/> when the server returns an error response.</exception>
@@ -213,7 +215,7 @@ public sealed class Database
     /// Create a new database
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DatabasePostDatabase2Ebcd826Error"/> when the server returns an error response.</exception>
@@ -241,11 +243,11 @@ public sealed class Database
     /// <summary>
     /// Create demo data
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DatabasePostDemoData8Bc3A811Error"/> when the server returns an error response.</exception>
-    public Task<object> DatabasePostDemoData8Bc3A811(RequestOptions? requestOptions = null,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DatabasePostDemoData8Bc3A811(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/api/database/demo-data"),
@@ -254,7 +256,7 @@ public sealed class Database
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DatabasePostDemoData8Bc3A811Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -264,7 +266,7 @@ public sealed class Database
     /// Lock or apply pending lock to the database
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsDatabaseLockResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DatabasePostLock59B1C239Error"/> when the server returns an error response.</exception>
@@ -290,11 +292,11 @@ public sealed class Database
     /// <summary>
     /// Unlock the database
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DatabasePostUnlock2Cd3Dc88Error"/> when the server returns an error response.</exception>
-    public Task<object> DatabasePostUnlock2Cd3Dc88(RequestOptions? requestOptions = null,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DatabasePostUnlock2Cd3Dc88(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/api/database/maintenance/unlock"),
@@ -303,7 +305,7 @@ public sealed class Database
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DatabasePostUnlock2Cd3Dc88Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -312,7 +314,7 @@ public sealed class Database
     /// <summary>
     /// Upload a database backup file
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsDatabaseDatabaseBackupUser"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DatabasePutDatabaseBackup7E76A423Error"/> when the server returns an error response.</exception>

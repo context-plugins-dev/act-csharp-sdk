@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// When clearing tasks.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ClearingTasks>))]
-public sealed record ClearingTasks : OpenStringEnum<ClearingTasks>
+public sealed class ClearingTasks : OpenStringEnum<ClearingTasks>
 {
     private ClearingTasks(string value) : base(value)
     {

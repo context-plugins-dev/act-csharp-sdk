@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -65,4 +66,52 @@ public record ActWebApiControllersAnalyticsPipeline
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiControllersAnalyticsPipeline? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Start.ValueEquals(other.Start)
+            && End.ValueEquals(other.End)
+            && DateType.ValueEquals(other.DateType)
+            && ValueType.ValueEquals(other.ValueType)
+            && ProbabilityValue.ValueEquals(other.ProbabilityValue)
+            && ProbabilityOperation.ValueEquals(other.ProbabilityOperation)
+            && AmountValue.ValueEquals(other.AmountValue)
+            && AmountOperation.ValueEquals(other.AmountOperation)
+            && OmitPrivate.ValueEquals(other.OmitPrivate)
+            && TypeIds.ValueEquals(other.TypeIds)
+            && UserIds.ValueEquals(other.UserIds)
+            && StageIds.ValueEquals(other.StageIds)
+            && PickListItemIds.ValueEquals(other.PickListItemIds)
+            && Statuses.ValueEquals(other.Statuses)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Start);
+        hash.AddValue(End);
+        hash.AddValue(DateType);
+        hash.AddValue(ValueType);
+        hash.AddValue(ProbabilityValue);
+        hash.AddValue(ProbabilityOperation);
+        hash.AddValue(AmountValue);
+        hash.AddValue(AmountOperation);
+        hash.AddValue(OmitPrivate);
+        hash.AddValue(TypeIds);
+        hash.AddValue(UserIds);
+        hash.AddValue(StageIds);
+        hash.AddValue(PickListItemIds);
+        hash.AddValue(Statuses);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

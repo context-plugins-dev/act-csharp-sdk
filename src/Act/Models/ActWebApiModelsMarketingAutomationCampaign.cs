@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -146,4 +147,82 @@ public record ActWebApiModelsMarketingAutomationCampaign
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsMarketingAutomationCampaign? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && EmailId.ValueEquals(other.EmailId)
+            && CampaignId.ValueEquals(other.CampaignId)
+            && CampaignName.ValueEquals(other.CampaignName)
+            && Contacts.ValueEquals(other.Contacts)
+            && ReceiverEmail.ValueEquals(other.ReceiverEmail)
+            && SenderEmail.ValueEquals(other.SenderEmail)
+            && SendDate.ValueEquals(other.SendDate)
+            && Subject.ValueEquals(other.Subject)
+            && Url.ValueEquals(other.Url)
+            && JumpUrl.ValueEquals(other.JumpUrl)
+            && Clicks.ValueEquals(other.Clicks)
+            && ClickDate.ValueEquals(other.ClickDate)
+            && Opens.ValueEquals(other.Opens)
+            && OpenDate.ValueEquals(other.OpenDate)
+            && Bounced.ValueEquals(other.Bounced)
+            && Unsubscribed.ValueEquals(other.Unsubscribed)
+            && Complained.ValueEquals(other.Complained)
+            && IsPrivate.ValueEquals(other.IsPrivate)
+            && CreateDate.ValueEquals(other.CreateDate)
+            && CreateUserId.ValueEquals(other.CreateUserId)
+            && CreatorName.ValueEquals(other.CreatorName)
+            && EditDate.ValueEquals(other.EditDate)
+            && EditUserId.ValueEquals(other.EditUserId)
+            && EditorName.ValueEquals(other.EditorName)
+            && ManageUserId.ValueEquals(other.ManageUserId)
+            && ManagerName.ValueEquals(other.ManagerName)
+            && RecipientEmail.ValueEquals(other.RecipientEmail)
+            && TypeEnum.ValueEquals(other.TypeEnum)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(EmailId);
+        hash.AddValue(CampaignId);
+        hash.AddValue(CampaignName);
+        hash.AddValue(Contacts);
+        hash.AddValue(ReceiverEmail);
+        hash.AddValue(SenderEmail);
+        hash.AddValue(SendDate);
+        hash.AddValue(Subject);
+        hash.AddValue(Url);
+        hash.AddValue(JumpUrl);
+        hash.AddValue(Clicks);
+        hash.AddValue(ClickDate);
+        hash.AddValue(Opens);
+        hash.AddValue(OpenDate);
+        hash.AddValue(Bounced);
+        hash.AddValue(Unsubscribed);
+        hash.AddValue(Complained);
+        hash.AddValue(IsPrivate);
+        hash.AddValue(CreateDate);
+        hash.AddValue(CreateUserId);
+        hash.AddValue(CreatorName);
+        hash.AddValue(EditDate);
+        hash.AddValue(EditUserId);
+        hash.AddValue(EditorName);
+        hash.AddValue(ManageUserId);
+        hash.AddValue(ManagerName);
+        hash.AddValue(RecipientEmail);
+        hash.AddValue(TypeEnum);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

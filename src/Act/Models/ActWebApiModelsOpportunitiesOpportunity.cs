@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 using Act.Models.Enums;
 
@@ -177,14 +179,14 @@ public record ActWebApiModelsOpportunitiesOpportunity
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("stage")]
-    public ActWebApiModelsOpportunitiesStage2? Stage { get; init; }
+    public ActWebApiModelsOpportunitiesStageActWebApiModelsOpportunitiesOpportunity? Stage { get; init; }
 
     /// <summary>
     /// This gets/sets the opportunity status (0 = Open, 1 = Won, 2 = Lost, or 3 = inactive).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status1? Status { get; init; }
+    public StatusActWebApiModelsOpportunitiesOpportunity? Status { get; init; }
 
     /// <summary>
     /// This displays the opportunity status name (Open, Won, Lost, or inactive).
@@ -251,7 +253,11 @@ public record ActWebApiModelsOpportunitiesOpportunity
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("customFields")]
-    public IReadOnlyDictionary<string, object>? CustomFields { get; init; }
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, JsonElement>>? CustomFields
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("created")]
@@ -271,4 +277,102 @@ public record ActWebApiModelsOpportunitiesOpportunity
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsOpportunitiesOpportunity? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && ActualCloseDate.ValueEquals(other.ActualCloseDate)
+            && Companies.ValueEquals(other.Companies)
+            && Competitor.ValueEquals(other.Competitor)
+            && ContactNames.ValueEquals(other.ContactNames)
+            && Contacts.ValueEquals(other.Contacts)
+            && Creator.ValueEquals(other.Creator)
+            && DaysOpen.ValueEquals(other.DaysOpen)
+            && DaysInStage.ValueEquals(other.DaysInStage)
+            && EstimatedCloseDate.ValueEquals(other.EstimatedCloseDate)
+            && StageStartDate.ValueEquals(other.StageStartDate)
+            && GrossMargin.ValueEquals(other.GrossMargin)
+            && Groups.ValueEquals(other.Groups)
+            && IsPrivate.ValueEquals(other.IsPrivate)
+            && Acl.ValueEquals(other.Acl)
+            && OpenDate.ValueEquals(other.OpenDate)
+            && Probability.ValueEquals(other.Probability)
+            && ProductTotal.ValueEquals(other.ProductTotal)
+            && Product.ValueEquals(other.Product)
+            && Reason.ValueEquals(other.Reason)
+            && Source.ValueEquals(other.Source)
+            && SourceId.ValueEquals(other.SourceId)
+            && Stage.ValueEquals(other.Stage)
+            && Status.ValueEquals(other.Status)
+            && StatusName.ValueEquals(other.StatusName)
+            && ImportDate.ValueEquals(other.ImportDate)
+            && TotalPerCompany.ValueEquals(other.TotalPerCompany)
+            && TotalPerContact.ValueEquals(other.TotalPerContact)
+            && TotalPerGroup.ValueEquals(other.TotalPerGroup)
+            && WeightedTotal.ValueEquals(other.WeightedTotal)
+            && QuickbooksInvoiceId.ValueEquals(other.QuickbooksInvoiceId)
+            && RelatedEntitiesResolver.ValueEquals(other.RelatedEntitiesResolver)
+            && RecordManagerId.ValueEquals(other.RecordManagerId)
+            && CustomFields.ValueEquals(other.CustomFields)
+            && Created.ValueEquals(other.Created)
+            && Edited.ValueEquals(other.Edited)
+            && EditedBy.ValueEquals(other.EditedBy)
+            && RecordManager.ValueEquals(other.RecordManager)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(ActualCloseDate);
+        hash.AddValue(Companies);
+        hash.AddValue(Competitor);
+        hash.AddValue(ContactNames);
+        hash.AddValue(Contacts);
+        hash.AddValue(Creator);
+        hash.AddValue(DaysOpen);
+        hash.AddValue(DaysInStage);
+        hash.AddValue(EstimatedCloseDate);
+        hash.AddValue(StageStartDate);
+        hash.AddValue(GrossMargin);
+        hash.AddValue(Groups);
+        hash.AddValue(IsPrivate);
+        hash.AddValue(Acl);
+        hash.AddValue(OpenDate);
+        hash.AddValue(Probability);
+        hash.AddValue(ProductTotal);
+        hash.AddValue(Product);
+        hash.AddValue(Reason);
+        hash.AddValue(Source);
+        hash.AddValue(SourceId);
+        hash.AddValue(Stage);
+        hash.AddValue(Status);
+        hash.AddValue(StatusName);
+        hash.AddValue(ImportDate);
+        hash.AddValue(TotalPerCompany);
+        hash.AddValue(TotalPerContact);
+        hash.AddValue(TotalPerGroup);
+        hash.AddValue(WeightedTotal);
+        hash.AddValue(QuickbooksInvoiceId);
+        hash.AddValue(RelatedEntitiesResolver);
+        hash.AddValue(RecordManagerId);
+        hash.AddValue(CustomFields);
+        hash.AddValue(Created);
+        hash.AddValue(Edited);
+        hash.AddValue(EditedBy);
+        hash.AddValue(RecordManager);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

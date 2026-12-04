@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class Contacts
     /// Dissociate a list of contact from a specific company
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsDeleteAssociatedContactsFromCompany01636144Error"/> when the server returns an error response.</exception>
-    public Task<object> ContactsDeleteAssociatedContactsFromCompany01636144(ContactsDeleteAssociatedContactsFromCompany01636144Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> ContactsDeleteAssociatedContactsFromCompany01636144(ContactsDeleteAssociatedContactsFromCompany01636144Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class Contacts
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             FormUrlEncodedRequest.Create(new Param("contacts", request.Contacts)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             ContactsDeleteAssociatedContactsFromCompany01636144Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -54,11 +55,11 @@ public sealed class Contacts
     /// Dissociate a list of contact from a specific company
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsDeleteAssociatedContactsFromCompanyBf82Bc0FError"/> when the server returns an error response.</exception>
-    public Task<object> ContactsDeleteAssociatedContactsFromCompanyBf82Bc0F(ContactsDeleteAssociatedContactsFromCompanyBf82Bc0FRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> ContactsDeleteAssociatedContactsFromCompanyBf82Bc0F(ContactsDeleteAssociatedContactsFromCompanyBf82Bc0FRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -68,7 +69,7 @@ public sealed class Contacts
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             ContactsDeleteAssociatedContactsFromCompanyBf82Bc0FError.Response,
             AuthScheme.None,
             requestOptions,
@@ -78,11 +79,11 @@ public sealed class Contacts
     /// Dissociate a contact from a specific group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsDeleteAssociatedContactsFromGroup62F8F0FaError"/> when the server returns an error response.</exception>
-    public Task<object> ContactsDeleteAssociatedContactsFromGroup62F8F0Fa(ContactsDeleteAssociatedContactsFromGroup62F8F0FaRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> ContactsDeleteAssociatedContactsFromGroup62F8F0Fa(ContactsDeleteAssociatedContactsFromGroup62F8F0FaRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -92,7 +93,7 @@ public sealed class Contacts
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             ContactsDeleteAssociatedContactsFromGroup62F8F0FaError.Response,
             AuthScheme.None,
             requestOptions,
@@ -102,11 +103,11 @@ public sealed class Contacts
     /// Dissociate a list of contact from a specific group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsDeleteAssociatedContactsFromGroupAcb6D180Error"/> when the server returns an error response.</exception>
-    public Task<object> ContactsDeleteAssociatedContactsFromGroupAcb6D180(ContactsDeleteAssociatedContactsFromGroupAcb6D180Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> ContactsDeleteAssociatedContactsFromGroupAcb6D180(ContactsDeleteAssociatedContactsFromGroupAcb6D180Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -116,7 +117,7 @@ public sealed class Contacts
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             FormUrlEncodedRequest.Create(new Param("contacts", request.Contacts)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             ContactsDeleteAssociatedContactsFromGroupAcb6D180Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -126,7 +127,7 @@ public sealed class Contacts
     /// Dissociate a list of contacts from a specific opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsDeleteAssociatedContactsFromOpportunity1D52Afd2Error"/> when the server returns an error response.</exception>
@@ -150,7 +151,7 @@ public sealed class Contacts
     /// Dissociate a contact from a specific opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsDeleteAssociatedContactsFromOpportunity474A1A27Error"/> when the server returns an error response.</exception>
@@ -177,11 +178,11 @@ public sealed class Contacts
     /// Delete a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsDeleteContact59870332Error"/> when the server returns an error response.</exception>
-    public Task<object> ContactsDeleteContact59870332(ContactsDeleteContact59870332Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> ContactsDeleteContact59870332(ContactsDeleteContact59870332Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -191,7 +192,7 @@ public sealed class Contacts
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             ContactsDeleteContact59870332Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -201,7 +202,7 @@ public sealed class Contacts
     /// List of contacts from a specific company and matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsGetAssociatedContactsFromCompany34A1C438Error"/> when the server returns an error response.</exception>
@@ -225,7 +226,7 @@ public sealed class Contacts
     /// List of contacts from a specific custom entity and matching an (optional) OData…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsGetAssociatedContactsFromCustomEntity6197F6E7Error"/> when the server returns an error response.</exception>
@@ -249,7 +250,7 @@ public sealed class Contacts
     /// List of contacts from a specific group and matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsGetAssociatedContactsFromGroup8Fb71684Error"/> when the server returns an error response.</exception>
@@ -273,7 +274,7 @@ public sealed class Contacts
     /// List of contacts from a specific opportunity and matching an (optional) OData…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsGetAssociatedContactsFromOpportunity25342Ca2Error"/> when the server returns an error response.</exception>
@@ -297,7 +298,7 @@ public sealed class Contacts
     /// Get all contact access levels matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsAccessLevel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsGetContactAccessLevel1Fd81CbeError"/> when the server returns an error response.</exception>
@@ -320,7 +321,7 @@ public sealed class Contacts
     /// <summary>
     /// Get contact webinfo hyperlinks matching an (optional) OData query
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsUsersWebInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsGetContactWebInfo52862Aa8Error"/> when the server returns an error response.</exception>
@@ -343,7 +344,7 @@ public sealed class Contacts
     /// Get a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsGetContactE09Eb702Error"/> when the server returns an error response.</exception>
@@ -367,7 +368,7 @@ public sealed class Contacts
     /// Get a distinct list of contact(s) within a comma-delimited group array matching…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsGetContactsByGroupArray1477F23BError"/> when the server returns an error response.</exception>
@@ -391,7 +392,7 @@ public sealed class Contacts
     /// Get a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsGetContactsByIds55F074BdError"/> when the server returns an error response.</exception>
@@ -415,7 +416,7 @@ public sealed class Contacts
     /// Get all contact(s) that are nearby a given latitude and longitude and matching…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsGetContactsNearby79C9A6E2Error"/> when the server returns an error response.</exception>
@@ -444,7 +445,7 @@ public sealed class Contacts
     /// Get all contacts matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsGetContacts70C5959AError"/> when the server returns an error response.</exception>
@@ -468,7 +469,7 @@ public sealed class Contacts
     /// Get the current users contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsGetMyRecordA9Bca3EbError"/> when the server returns an error response.</exception>
@@ -492,7 +493,7 @@ public sealed class Contacts
     /// Update (partially) an already existing contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsPatchContact7296Ff7DError"/> when the server returns an error response.</exception>
@@ -586,7 +587,7 @@ public sealed class Contacts
     /// Create a new Contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsPostContact03914590Error"/> when the server returns an error response.</exception>
@@ -680,7 +681,7 @@ public sealed class Contacts
     /// Associate a contact to a specific company
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsPutAssociatedContactsToCompany621Af2E3Error"/> when the server returns an error response.</exception>
@@ -704,7 +705,7 @@ public sealed class Contacts
     /// Associate a list of contact to a specific company
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsPutAssociatedContactsToCompanyAff2F533Error"/> when the server returns an error response.</exception>
@@ -728,7 +729,7 @@ public sealed class Contacts
     /// Assign the list of contacts to selected group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsPutAssociatedContactsToGroup4264268CError"/> when the server returns an error response.</exception>
@@ -752,7 +753,7 @@ public sealed class Contacts
     /// Assign a contacts to selected group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsPutAssociatedContactsToGroupF1Ca97F7Error"/> when the server returns an error response.</exception>
@@ -776,7 +777,7 @@ public sealed class Contacts
     /// Associate a list of contacts to a specific opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsPutAssociatedContactsToOpportunity098F6405Error"/> when the server returns an error response.</exception>
@@ -803,7 +804,7 @@ public sealed class Contacts
     /// Associate a list of contacts to a specific opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsPutAssociatedContactsToOpportunityC1B26508Error"/> when the server returns an error response.</exception>
@@ -827,7 +828,7 @@ public sealed class Contacts
     /// Update an already existing contact access level accessors
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsAccessLevel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsPutContactAccessors626023E8Error"/> when the server returns an error response.</exception>
@@ -851,7 +852,7 @@ public sealed class Contacts
     /// Update an already existing contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsPutContact9B5285C5Error"/> when the server returns an error response.</exception>
@@ -945,7 +946,7 @@ public sealed class Contacts
     /// Duplicate an array of contacts
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsPutDuplicateContacts5Bfa5E9AError"/> when the server returns an error response.</exception>
@@ -969,7 +970,7 @@ public sealed class Contacts
     /// Duplicate a given contacts
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsPutDuplicateContactsA9B3D92AError"/> when the server returns an error response.</exception>
@@ -993,7 +994,7 @@ public sealed class Contacts
     /// Update an already existing contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsPutHotLeadSubscription2249F5F4Error"/> when the server returns an error response.</exception>
@@ -1017,7 +1018,7 @@ public sealed class Contacts
     /// Contacts put web info 802 BA403
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsAccessLevel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ContactsPutWebInfo802Ba403Error"/> when the server returns an error response.</exception>

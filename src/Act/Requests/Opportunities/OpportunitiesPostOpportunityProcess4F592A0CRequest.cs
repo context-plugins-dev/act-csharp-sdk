@@ -14,7 +14,7 @@ public sealed record OpportunitiesPostOpportunityProcess4F592A0CRequest
     /// </summary>
     public string? Name { get; init; }
 
-    public Status1ActWebApiOpportunitiesApi? Status { get; init; }
+    public StatusVariantHzilgy? Status { get; init; }
 
     /// <summary>
     /// The description of the process.

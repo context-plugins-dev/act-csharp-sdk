@@ -2,6 +2,8 @@
 
 Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
+Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
+
 > Source: [ActClient](src/Act/ActClient.cs)
 
 ## ActivitySeries
@@ -9,7 +11,7 @@ Every operation below is shown in its throwing form. On an error status it throw
 > Source: [ActivitySeries](src/Act/Api/ActivitySeries.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; ActivitySeriesDeleteDeprecatedFbe2Ffcb(ActivitySeriesDeleteDeprecatedFbe2FfcbRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ActivitySeriesDeleteDeprecatedFbe2Ffcb(ActivitySeriesDeleteDeprecatedFbe2FfcbRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -34,7 +36,7 @@ try
 {
     var response = await client.ActivitySeries.ActivitySeriesDeleteDeprecatedFbe2Ffcb(
         new ActivitySeriesDeleteDeprecatedFbe2FfcbRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ActivitySeriesDeleteDeprecatedFbe2FfcbError> ex)
 {
@@ -63,7 +65,7 @@ catch (ApiException<ActivitySeriesDeleteDeprecatedFbe2FfcbError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[ActivitySeriesDeleteDeprecatedFbe2FfcbError](src/Act/Errors/ActivitySeriesDeleteDeprecatedFbe2FfcbError.cs)&gt;</code>
 
@@ -2088,7 +2090,7 @@ catch (ApiException<AnalyticsGetTopOpenOpportunities19Fbf97EError> ex)
 > Source: [Cors](src/Act/Api/Cors.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; CorsDeleteAllowedCorsOriginC0A842D5(CorsDeleteAllowedCorsOriginC0A842D5Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; CorsDeleteAllowedCorsOriginC0A842D5(CorsDeleteAllowedCorsOriginC0A842D5Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2105,7 +2107,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<CorsDeleteAllowedCorsOriginC0A842D5Error> ex)
 {
@@ -2134,7 +2136,7 @@ catch (ApiException<CorsDeleteAllowedCorsOriginC0A842D5Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[CorsDeleteAllowedCorsOriginC0A842D5Error](src/Act/Errors/CorsDeleteAllowedCorsOriginC0A842D5Error.cs)&gt;</code>
 
@@ -2523,7 +2525,7 @@ catch (ApiException<CalendarPutPreferenceDe71004CError> ex)
 > Source: [Companies](src/Act/Api/Companies.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; CompaniesDeleteAssociatedCompaniesFromContactE46F5427(CompaniesDeleteAssociatedCompaniesFromContactE46F5427Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; CompaniesDeleteAssociatedCompaniesFromContactE46F5427(CompaniesDeleteAssociatedCompaniesFromContactE46F5427Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2538,7 +2540,7 @@ try
 {
     var response = await client.Companies.CompaniesDeleteAssociatedCompaniesFromContactE46F5427(
         new CompaniesDeleteAssociatedCompaniesFromContactE46F5427Request { ContactId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<CompaniesDeleteAssociatedCompaniesFromContactE46F5427Error> ex)
 {
@@ -2567,7 +2569,7 @@ catch (ApiException<CompaniesDeleteAssociatedCompaniesFromContactE46F5427Error> 
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[CompaniesDeleteAssociatedCompaniesFromContactE46F5427Error](src/Act/Errors/CompaniesDeleteAssociatedCompaniesFromContactE46F5427Error.cs)&gt;</code>
 
@@ -2580,7 +2582,7 @@ catch (ApiException<CompaniesDeleteAssociatedCompaniesFromContactE46F5427Error> 
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; CompaniesDeleteAssociatedCompaniesFromContactF2Baec23(CompaniesDeleteAssociatedCompaniesFromContactF2Baec23Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; CompaniesDeleteAssociatedCompaniesFromContactF2Baec23(CompaniesDeleteAssociatedCompaniesFromContactF2Baec23Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2599,7 +2601,7 @@ try
             ContactId = "some example string",
             CompanyId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<CompaniesDeleteAssociatedCompaniesFromContactF2Baec23Error> ex)
 {
@@ -2628,7 +2630,7 @@ catch (ApiException<CompaniesDeleteAssociatedCompaniesFromContactF2Baec23Error> 
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[CompaniesDeleteAssociatedCompaniesFromContactF2Baec23Error](src/Act/Errors/CompaniesDeleteAssociatedCompaniesFromContactF2Baec23Error.cs)&gt;</code>
 
@@ -2641,7 +2643,7 @@ catch (ApiException<CompaniesDeleteAssociatedCompaniesFromContactF2Baec23Error> 
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037(CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037(CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2660,7 +2662,7 @@ try
             OpportunityId = "some example string",
             CompanyId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037Error> ex)
 {
@@ -2689,7 +2691,7 @@ catch (ApiException<CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037Err
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037Error](src/Act/Errors/CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037Error.cs)&gt;</code>
 
@@ -2702,7 +2704,7 @@ catch (ApiException<CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037Err
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000(CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000(CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2717,7 +2719,7 @@ try
 {
     var response = await client.Companies.CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000(
         new CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000Request { OpportunityId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000Error> ex)
 {
@@ -2746,7 +2748,7 @@ catch (ApiException<CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000Err
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000Error](src/Act/Errors/CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000Error.cs)&gt;</code>
 
@@ -2759,7 +2761,7 @@ catch (ApiException<CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000Err
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; CompaniesDeleteCompanyB5D7C6B0(CompaniesDeleteCompanyB5D7C6B0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; CompaniesDeleteCompanyB5D7C6B0(CompaniesDeleteCompanyB5D7C6B0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2776,7 +2778,7 @@ try
     {
         CompanyId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<CompaniesDeleteCompanyB5D7C6B0Error> ex)
 {
@@ -2805,7 +2807,7 @@ catch (ApiException<CompaniesDeleteCompanyB5D7C6B0Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[CompaniesDeleteCompanyB5D7C6B0Error](src/Act/Errors/CompaniesDeleteCompanyB5D7C6B0Error.cs)&gt;</code>
 
@@ -3847,7 +3849,7 @@ catch (ApiException<CompaniesPutCompanyA1350C65Error> ex)
 > Source: [Configurations](src/Act/Api/Configurations.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; ConfigurationsDeleteAnalyticConfigurationInsightViewDefinitions49Fef34F(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ConfigurationsDeleteAnalyticConfigurationInsightViewDefinitions49Fef34F(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3861,7 +3863,7 @@ catch (ApiException<CompaniesPutCompanyA1350C65Error> ex)
 try
 {
     var response = await client.Configurations.ConfigurationsDeleteAnalyticConfigurationInsightViewDefinitions49Fef34F();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ConfigurationsDeleteAnalyticConfigurationInsightViewDefinitions49Fef34FError> ex)
 {
@@ -3880,7 +3882,7 @@ catch (ApiException<ConfigurationsDeleteAnalyticConfigurationInsightViewDefiniti
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[ConfigurationsDeleteAnalyticConfigurationInsightViewDefinitions49Fef34FError](src/Act/Errors/ConfigurationsDeleteAnalyticConfigurationInsightViewDefinitions49Fef34FError.cs)&gt;</code>
 
@@ -3893,7 +3895,7 @@ catch (ApiException<ConfigurationsDeleteAnalyticConfigurationInsightViewDefiniti
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; ConfigurationsDeleteAnalyticConfigurationMyActViewDefinitions09B0834E(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ConfigurationsDeleteAnalyticConfigurationMyActViewDefinitions09B0834E(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3907,7 +3909,7 @@ catch (ApiException<ConfigurationsDeleteAnalyticConfigurationInsightViewDefiniti
 try
 {
     var response = await client.Configurations.ConfigurationsDeleteAnalyticConfigurationMyActViewDefinitions09B0834E();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ConfigurationsDeleteAnalyticConfigurationMyActViewDefinitions09B0834EError> ex)
 {
@@ -3926,7 +3928,7 @@ catch (ApiException<ConfigurationsDeleteAnalyticConfigurationMyActViewDefinition
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[ConfigurationsDeleteAnalyticConfigurationMyActViewDefinitions09B0834EError](src/Act/Errors/ConfigurationsDeleteAnalyticConfigurationMyActViewDefinitions09B0834EError.cs)&gt;</code>
 
@@ -4134,7 +4136,7 @@ catch (ApiException<ConfigurationsGetAnalyticConfigurationOpportunityPipelineVie
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; ConfigurationsPutAnalyticConfigurationInsightViewDefinitionsD6450485(ConfigurationsPutAnalyticConfigurationInsightViewDefinitionsD6450485Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ConfigurationsPutAnalyticConfigurationInsightViewDefinitionsD6450485(ConfigurationsPutAnalyticConfigurationInsightViewDefinitionsD6450485Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4149,7 +4151,7 @@ try
 {
     var response = await client.Configurations.ConfigurationsPutAnalyticConfigurationInsightViewDefinitionsD6450485(
         new ConfigurationsPutAnalyticConfigurationInsightViewDefinitionsD6450485Request());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ConfigurationsPutAnalyticConfigurationInsightViewDefinitionsD6450485Error> ex)
 {
@@ -4178,7 +4180,7 @@ catch (ApiException<ConfigurationsPutAnalyticConfigurationInsightViewDefinitions
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[ConfigurationsPutAnalyticConfigurationInsightViewDefinitionsD6450485Error](src/Act/Errors/ConfigurationsPutAnalyticConfigurationInsightViewDefinitionsD6450485Error.cs)&gt;</code>
 
@@ -4191,7 +4193,7 @@ catch (ApiException<ConfigurationsPutAnalyticConfigurationInsightViewDefinitions
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; ConfigurationsPutAnalyticConfigurationKpiViewDefinitions7F2F92D8(ConfigurationsPutAnalyticConfigurationKpiViewDefinitions7F2F92D8Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ConfigurationsPutAnalyticConfigurationKpiViewDefinitions7F2F92D8(ConfigurationsPutAnalyticConfigurationKpiViewDefinitions7F2F92D8Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4206,7 +4208,7 @@ try
 {
     var response = await client.Configurations.ConfigurationsPutAnalyticConfigurationKpiViewDefinitions7F2F92D8(
         new ConfigurationsPutAnalyticConfigurationKpiViewDefinitions7F2F92D8Request { Name = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ConfigurationsPutAnalyticConfigurationKpiViewDefinitions7F2F92D8Error> ex)
 {
@@ -4235,7 +4237,7 @@ catch (ApiException<ConfigurationsPutAnalyticConfigurationKpiViewDefinitions7F2F
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[ConfigurationsPutAnalyticConfigurationKpiViewDefinitions7F2F92D8Error](src/Act/Errors/ConfigurationsPutAnalyticConfigurationKpiViewDefinitions7F2F92D8Error.cs)&gt;</code>
 
@@ -4248,7 +4250,7 @@ catch (ApiException<ConfigurationsPutAnalyticConfigurationKpiViewDefinitions7F2F
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63Cd19Dc(ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63Cd19DcRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63Cd19Dc(ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63Cd19DcRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4263,7 +4265,7 @@ try
 {
     var response = await client.Configurations.ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63Cd19Dc(
         new ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63Cd19DcRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63Cd19DcError> ex)
 {
@@ -4292,7 +4294,7 @@ catch (ApiException<ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63Cd19DcError](src/Act/Errors/ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63Cd19DcError.cs)&gt;</code>
 
@@ -4305,7 +4307,7 @@ catch (ApiException<ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; ConfigurationsPutAnalyticConfigurationOpportunityPipelineViewSettings6B0Fe79A(ConfigurationsPutAnalyticConfigurationOpportunityPipelineViewSettings6B0Fe79ARequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ConfigurationsPutAnalyticConfigurationOpportunityPipelineViewSettings6B0Fe79A(ConfigurationsPutAnalyticConfigurationOpportunityPipelineViewSettings6B0Fe79ARequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4320,7 +4322,7 @@ try
 {
     var response = await client.Configurations.ConfigurationsPutAnalyticConfigurationOpportunityPipelineViewSettings6B0Fe79A(
         new ConfigurationsPutAnalyticConfigurationOpportunityPipelineViewSettings6B0Fe79ARequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ConfigurationsPutAnalyticConfigurationOpportunityPipelineViewSettings6B0Fe79AError> ex)
 {
@@ -4349,7 +4351,7 @@ catch (ApiException<ConfigurationsPutAnalyticConfigurationOpportunityPipelineVie
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[ConfigurationsPutAnalyticConfigurationOpportunityPipelineViewSettings6B0Fe79AError](src/Act/Errors/ConfigurationsPutAnalyticConfigurationOpportunityPipelineViewSettings6B0Fe79AError.cs)&gt;</code>
 
@@ -4366,7 +4368,7 @@ catch (ApiException<ConfigurationsPutAnalyticConfigurationOpportunityPipelineVie
 > Source: [Contacts](src/Act/Api/Contacts.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; ContactsDeleteAssociatedContactsFromCompany01636144(ContactsDeleteAssociatedContactsFromCompany01636144Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ContactsDeleteAssociatedContactsFromCompany01636144(ContactsDeleteAssociatedContactsFromCompany01636144Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4381,7 +4383,7 @@ try
 {
     var response = await client.Contacts.ContactsDeleteAssociatedContactsFromCompany01636144(
         new ContactsDeleteAssociatedContactsFromCompany01636144Request { CompanyId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ContactsDeleteAssociatedContactsFromCompany01636144Error> ex)
 {
@@ -4410,7 +4412,7 @@ catch (ApiException<ContactsDeleteAssociatedContactsFromCompany01636144Error> ex
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[ContactsDeleteAssociatedContactsFromCompany01636144Error](src/Act/Errors/ContactsDeleteAssociatedContactsFromCompany01636144Error.cs)&gt;</code>
 
@@ -4423,7 +4425,7 @@ catch (ApiException<ContactsDeleteAssociatedContactsFromCompany01636144Error> ex
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; ContactsDeleteAssociatedContactsFromCompanyBf82Bc0F(ContactsDeleteAssociatedContactsFromCompanyBf82Bc0FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ContactsDeleteAssociatedContactsFromCompanyBf82Bc0F(ContactsDeleteAssociatedContactsFromCompanyBf82Bc0FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4442,7 +4444,7 @@ try
             CompanyId = "some example string",
             ContactId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ContactsDeleteAssociatedContactsFromCompanyBf82Bc0FError> ex)
 {
@@ -4471,7 +4473,7 @@ catch (ApiException<ContactsDeleteAssociatedContactsFromCompanyBf82Bc0FError> ex
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[ContactsDeleteAssociatedContactsFromCompanyBf82Bc0FError](src/Act/Errors/ContactsDeleteAssociatedContactsFromCompanyBf82Bc0FError.cs)&gt;</code>
 
@@ -4484,7 +4486,7 @@ catch (ApiException<ContactsDeleteAssociatedContactsFromCompanyBf82Bc0FError> ex
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; ContactsDeleteAssociatedContactsFromGroup62F8F0Fa(ContactsDeleteAssociatedContactsFromGroup62F8F0FaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ContactsDeleteAssociatedContactsFromGroup62F8F0Fa(ContactsDeleteAssociatedContactsFromGroup62F8F0FaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4503,7 +4505,7 @@ try
             GroupId = "some example string",
             ContactId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ContactsDeleteAssociatedContactsFromGroup62F8F0FaError> ex)
 {
@@ -4532,7 +4534,7 @@ catch (ApiException<ContactsDeleteAssociatedContactsFromGroup62F8F0FaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[ContactsDeleteAssociatedContactsFromGroup62F8F0FaError](src/Act/Errors/ContactsDeleteAssociatedContactsFromGroup62F8F0FaError.cs)&gt;</code>
 
@@ -4545,7 +4547,7 @@ catch (ApiException<ContactsDeleteAssociatedContactsFromGroup62F8F0FaError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; ContactsDeleteAssociatedContactsFromGroupAcb6D180(ContactsDeleteAssociatedContactsFromGroupAcb6D180Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ContactsDeleteAssociatedContactsFromGroupAcb6D180(ContactsDeleteAssociatedContactsFromGroupAcb6D180Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4560,7 +4562,7 @@ try
 {
     var response = await client.Contacts.ContactsDeleteAssociatedContactsFromGroupAcb6D180(
         new ContactsDeleteAssociatedContactsFromGroupAcb6D180Request { GroupId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ContactsDeleteAssociatedContactsFromGroupAcb6D180Error> ex)
 {
@@ -4589,7 +4591,7 @@ catch (ApiException<ContactsDeleteAssociatedContactsFromGroupAcb6D180Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[ContactsDeleteAssociatedContactsFromGroupAcb6D180Error](src/Act/Errors/ContactsDeleteAssociatedContactsFromGroupAcb6D180Error.cs)&gt;</code>
 
@@ -4720,7 +4722,7 @@ catch (ApiException<ContactsDeleteAssociatedContactsFromOpportunity474A1A27Error
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; ContactsDeleteContact59870332(ContactsDeleteContact59870332Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ContactsDeleteContact59870332(ContactsDeleteContact59870332Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4737,7 +4739,7 @@ try
     {
         ContactId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ContactsDeleteContact59870332Error> ex)
 {
@@ -4766,7 +4768,7 @@ catch (ApiException<ContactsDeleteContact59870332Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[ContactsDeleteContact59870332Error](src/Act/Errors/ContactsDeleteContact59870332Error.cs)&gt;</code>
 
@@ -6282,7 +6284,7 @@ catch (ApiException<ContactsPutWebInfo802Ba403Error> ex)
 > Source: [CustomEntities](src/Act/Api/CustomEntities.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; CustomEntitiesDeleteB426Ab4B(CustomEntitiesDeleteB426Ab4BRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; CustomEntitiesDeleteB426Ab4B(CustomEntitiesDeleteB426Ab4BRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6300,7 +6302,7 @@ try
         EntityName = "some example string",
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<CustomEntitiesDeleteB426Ab4BError> ex)
 {
@@ -6329,7 +6331,7 @@ catch (ApiException<CustomEntitiesDeleteB426Ab4BError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[CustomEntitiesDeleteB426Ab4BError](src/Act/Errors/CustomEntitiesDeleteB426Ab4BError.cs)&gt;</code>
 
@@ -6477,7 +6479,10 @@ try
     var response = await client.CustomEntities.CustomEntitiesPost4Be499F1(new CustomEntitiesPost4Be499F1Request
     {
         EntityName = "some example string",
-        Body = new Dictionary<string, object>(),
+        Body = new Dictionary<string, IReadOnlyDictionary<string, JsonElement>>
+        {
+            ["key"] = new Dictionary<string, JsonElement>(),
+        },
     });
     // TODO: Handle 'response' of type ActWebApiModelsCustomEntity
 }
@@ -6538,7 +6543,10 @@ try
     {
         EntityName = "some example string",
         Id = "some example string",
-        Body = new Dictionary<string, object>(),
+        Body = new Dictionary<string, IReadOnlyDictionary<string, JsonElement>>
+        {
+            ["key"] = new Dictionary<string, JsonElement>(),
+        },
     });
     // TODO: Handle 'response' of type ActWebApiModelsCustomEntity
 }
@@ -6586,7 +6594,7 @@ catch (ApiException<CustomEntitiesPutE2Ee1D22Error> ex)
 > Source: [Database](src/Act/Api/Database.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; DatabaseDeleteDatabaseBackup13928Ffb(DatabaseDeleteDatabaseBackup13928FfbRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DatabaseDeleteDatabaseBackup13928Ffb(DatabaseDeleteDatabaseBackup13928FfbRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6601,7 +6609,7 @@ try
 {
     var response = await client.Database.DatabaseDeleteDatabaseBackup13928Ffb(
         new DatabaseDeleteDatabaseBackup13928FfbRequest { Filename = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DatabaseDeleteDatabaseBackup13928FfbError> ex)
 {
@@ -6630,7 +6638,7 @@ catch (ApiException<DatabaseDeleteDatabaseBackup13928FfbError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[DatabaseDeleteDatabaseBackup13928FfbError](src/Act/Errors/DatabaseDeleteDatabaseBackup13928FfbError.cs)&gt;</code>
 
@@ -6643,7 +6651,7 @@ catch (ApiException<DatabaseDeleteDatabaseBackup13928FfbError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DatabaseDeleteDemoDataE0546Cc6(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DatabaseDeleteDemoDataE0546Cc6(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6657,7 +6665,7 @@ catch (ApiException<DatabaseDeleteDatabaseBackup13928FfbError> ex)
 try
 {
     var response = await client.Database.DatabaseDeleteDemoDataE0546Cc6();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DatabaseDeleteDemoDataE0546Cc6Error> ex)
 {
@@ -6676,7 +6684,7 @@ catch (ApiException<DatabaseDeleteDemoDataE0546Cc6Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[DatabaseDeleteDemoDataE0546Cc6Error](src/Act/Errors/DatabaseDeleteDemoDataE0546Cc6Error.cs)&gt;</code>
 
@@ -6794,7 +6802,7 @@ catch (ApiException<DatabaseGetDatabaseBackups202Fe0BbError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DatabaseGetDemoDataStatusD1Cd9D1F(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DatabaseGetDemoDataStatusD1Cd9D1F(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6808,7 +6816,7 @@ catch (ApiException<DatabaseGetDatabaseBackups202Fe0BbError> ex)
 try
 {
     var response = await client.Database.DatabaseGetDemoDataStatusD1Cd9D1F();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DatabaseGetDemoDataStatusD1Cd9D1FError> ex)
 {
@@ -6827,7 +6835,7 @@ catch (ApiException<DatabaseGetDemoDataStatusD1Cd9D1FError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[DatabaseGetDemoDataStatusD1Cd9D1FError](src/Act/Errors/DatabaseGetDemoDataStatusD1Cd9D1FError.cs)&gt;</code>
 
@@ -6840,7 +6848,7 @@ catch (ApiException<DatabaseGetDemoDataStatusD1Cd9D1FError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DatabaseGetLock1B68F9F3(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DatabaseGetLock1B68F9F3(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6854,7 +6862,7 @@ catch (ApiException<DatabaseGetDemoDataStatusD1Cd9D1FError> ex)
 try
 {
     var response = await client.Database.DatabaseGetLock1B68F9F3();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DatabaseGetLock1B68F9F3Error> ex)
 {
@@ -6873,7 +6881,7 @@ catch (ApiException<DatabaseGetLock1B68F9F3Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[DatabaseGetLock1B68F9F3Error](src/Act/Errors/DatabaseGetLock1B68F9F3Error.cs)&gt;</code>
 
@@ -6886,7 +6894,7 @@ catch (ApiException<DatabaseGetLock1B68F9F3Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DatabaseGetOpenSessionsE10D6976(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DatabaseGetOpenSessionsE10D6976(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6900,7 +6908,7 @@ catch (ApiException<DatabaseGetLock1B68F9F3Error> ex)
 try
 {
     var response = await client.Database.DatabaseGetOpenSessionsE10D6976();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DatabaseGetOpenSessionsE10D6976Error> ex)
 {
@@ -6919,7 +6927,7 @@ catch (ApiException<DatabaseGetOpenSessionsE10D6976Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[DatabaseGetOpenSessionsE10D6976Error](src/Act/Errors/DatabaseGetOpenSessionsE10D6976Error.cs)&gt;</code>
 
@@ -7049,7 +7057,7 @@ catch (ApiException<DatabasePostDatabase2Ebcd826Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DatabasePostDemoData8Bc3A811(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DatabasePostDemoData8Bc3A811(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7063,7 +7071,7 @@ catch (ApiException<DatabasePostDatabase2Ebcd826Error> ex)
 try
 {
     var response = await client.Database.DatabasePostDemoData8Bc3A811();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DatabasePostDemoData8Bc3A811Error> ex)
 {
@@ -7082,7 +7090,7 @@ catch (ApiException<DatabasePostDemoData8Bc3A811Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[DatabasePostDemoData8Bc3A811Error](src/Act/Errors/DatabasePostDemoData8Bc3A811Error.cs)&gt;</code>
 
@@ -7151,7 +7159,7 @@ catch (ApiException<DatabasePostLock59B1C239Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DatabasePostUnlock2Cd3Dc88(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DatabasePostUnlock2Cd3Dc88(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7165,7 +7173,7 @@ catch (ApiException<DatabasePostLock59B1C239Error> ex)
 try
 {
     var response = await client.Database.DatabasePostUnlock2Cd3Dc88();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DatabasePostUnlock2Cd3Dc88Error> ex)
 {
@@ -7184,7 +7192,7 @@ catch (ApiException<DatabasePostUnlock2Cd3Dc88Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[DatabasePostUnlock2Cd3Dc88Error](src/Act/Errors/DatabasePostUnlock2Cd3Dc88Error.cs)&gt;</code>
 
@@ -7457,7 +7465,7 @@ catch (ApiException<DocumentTypesGetLibraryDocumentHistoryTypes51035Bb4Error> ex
 > Source: [Documents](src/Act/Api/Documents.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; DocumentsDelete279427F5(DocumentsDelete279427F5Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DocumentsDelete279427F5(DocumentsDelete279427F5Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7474,7 +7482,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DocumentsDelete279427F5Error> ex)
 {
@@ -7503,7 +7511,7 @@ catch (ApiException<DocumentsDelete279427F5Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[DocumentsDelete279427F5Error](src/Act/Errors/DocumentsDelete279427F5Error.cs)&gt;</code>
 
@@ -8254,7 +8262,7 @@ catch (ApiException<GeographicsPutDefaultPhoneMaskB645F864Error> ex)
 > Source: [Groups](src/Act/Api/Groups.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; GroupsDeleteAssociatedGroupsFromContactCfef8Edf(GroupsDeleteAssociatedGroupsFromContactCfef8EdfRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GroupsDeleteAssociatedGroupsFromContactCfef8Edf(GroupsDeleteAssociatedGroupsFromContactCfef8EdfRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8269,7 +8277,7 @@ try
 {
     var response = await client.Groups.GroupsDeleteAssociatedGroupsFromContactCfef8Edf(
         new GroupsDeleteAssociatedGroupsFromContactCfef8EdfRequest { ContactId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GroupsDeleteAssociatedGroupsFromContactCfef8EdfError> ex)
 {
@@ -8298,7 +8306,7 @@ catch (ApiException<GroupsDeleteAssociatedGroupsFromContactCfef8EdfError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[GroupsDeleteAssociatedGroupsFromContactCfef8EdfError](src/Act/Errors/GroupsDeleteAssociatedGroupsFromContactCfef8EdfError.cs)&gt;</code>
 
@@ -8311,7 +8319,7 @@ catch (ApiException<GroupsDeleteAssociatedGroupsFromContactCfef8EdfError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GroupsDeleteAssociatedGroupsFromContactD64A54E1(GroupsDeleteAssociatedGroupsFromContactD64A54E1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GroupsDeleteAssociatedGroupsFromContactD64A54E1(GroupsDeleteAssociatedGroupsFromContactD64A54E1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8330,7 +8338,7 @@ try
             ContactId = "some example string",
             GroupId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GroupsDeleteAssociatedGroupsFromContactD64A54E1Error> ex)
 {
@@ -8359,7 +8367,7 @@ catch (ApiException<GroupsDeleteAssociatedGroupsFromContactD64A54E1Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[GroupsDeleteAssociatedGroupsFromContactD64A54E1Error](src/Act/Errors/GroupsDeleteAssociatedGroupsFromContactD64A54E1Error.cs)&gt;</code>
 
@@ -8372,7 +8380,7 @@ catch (ApiException<GroupsDeleteAssociatedGroupsFromContactD64A54E1Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GroupsDeleteAssociatedGroupsFromOpportunity4A000B6E(GroupsDeleteAssociatedGroupsFromOpportunity4A000B6ERequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GroupsDeleteAssociatedGroupsFromOpportunity4A000B6E(GroupsDeleteAssociatedGroupsFromOpportunity4A000B6ERequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8387,7 +8395,7 @@ try
 {
     var response = await client.Groups.GroupsDeleteAssociatedGroupsFromOpportunity4A000B6E(
         new GroupsDeleteAssociatedGroupsFromOpportunity4A000B6ERequest { OpportunityId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GroupsDeleteAssociatedGroupsFromOpportunity4A000B6EError> ex)
 {
@@ -8416,7 +8424,7 @@ catch (ApiException<GroupsDeleteAssociatedGroupsFromOpportunity4A000B6EError> ex
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[GroupsDeleteAssociatedGroupsFromOpportunity4A000B6EError](src/Act/Errors/GroupsDeleteAssociatedGroupsFromOpportunity4A000B6EError.cs)&gt;</code>
 
@@ -8429,7 +8437,7 @@ catch (ApiException<GroupsDeleteAssociatedGroupsFromOpportunity4A000B6EError> ex
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GroupsDeleteAssociatedGroupsFromOpportunity678469A3(GroupsDeleteAssociatedGroupsFromOpportunity678469A3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GroupsDeleteAssociatedGroupsFromOpportunity678469A3(GroupsDeleteAssociatedGroupsFromOpportunity678469A3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8448,7 +8456,7 @@ try
             OpportunityId = "some example string",
             GroupId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GroupsDeleteAssociatedGroupsFromOpportunity678469A3Error> ex)
 {
@@ -8477,7 +8485,7 @@ catch (ApiException<GroupsDeleteAssociatedGroupsFromOpportunity678469A3Error> ex
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[GroupsDeleteAssociatedGroupsFromOpportunity678469A3Error](src/Act/Errors/GroupsDeleteAssociatedGroupsFromOpportunity678469A3Error.cs)&gt;</code>
 
@@ -8490,7 +8498,7 @@ catch (ApiException<GroupsDeleteAssociatedGroupsFromOpportunity678469A3Error> ex
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GroupsDeleteGroup26D17601(GroupsDeleteGroup26D17601Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GroupsDeleteGroup26D17601(GroupsDeleteGroup26D17601Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8507,7 +8515,7 @@ try
     {
         GroupId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GroupsDeleteGroup26D17601Error> ex)
 {
@@ -8536,7 +8544,7 @@ catch (ApiException<GroupsDeleteGroup26D17601Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[GroupsDeleteGroup26D17601Error](src/Act/Errors/GroupsDeleteGroup26D17601Error.cs)&gt;</code>
 
@@ -8827,7 +8835,7 @@ catch (ApiException<GroupsGetDynamicListCriteriaMetadata5F31C879Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;object&gt;&gt; GroupsGetDynamicListCriteriaOperators199Db107(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt;&gt; GroupsGetDynamicListCriteriaOperators199Db107(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8841,7 +8849,7 @@ catch (ApiException<GroupsGetDynamicListCriteriaMetadata5F31C879Error> ex)
 try
 {
     var response = await client.Groups.GroupsGetDynamicListCriteriaOperators199Db107();
-    // TODO: Handle 'response' of type IReadOnlyList<object>
+    // TODO: Handle 'response' of type IReadOnlyList<IReadOnlyDictionary<string, JsonElement>>
 }
 catch (ApiException<GroupsGetDynamicListCriteriaOperators199Db107Error> ex)
 {
@@ -8860,7 +8868,7 @@ catch (ApiException<GroupsGetDynamicListCriteriaOperators199Db107Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;object&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[GroupsGetDynamicListCriteriaOperators199Db107Error](src/Act/Errors/GroupsGetDynamicListCriteriaOperators199Db107Error.cs)&gt;</code>
 
@@ -9913,7 +9921,7 @@ catch (ApiException<GroupsPutGroupFeb23D37Error> ex)
 > Source: [History](src/Act/Api/History.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; HistoryDeleteContact20F52D44(HistoryDeleteContact20F52D44Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; HistoryDeleteContact20F52D44(HistoryDeleteContact20F52D44Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9931,7 +9939,7 @@ try
         Id = "some example string",
         ContactId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<HistoryDeleteContact20F52D44Error> ex)
 {
@@ -9960,7 +9968,7 @@ catch (ApiException<HistoryDeleteContact20F52D44Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[HistoryDeleteContact20F52D44Error](src/Act/Errors/HistoryDeleteContact20F52D44Error.cs)&gt;</code>
 
@@ -9973,7 +9981,7 @@ catch (ApiException<HistoryDeleteContact20F52D44Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; HistoryDeleteBd3B55A2(HistoryDeleteBd3B55A2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; HistoryDeleteBd3B55A2(HistoryDeleteBd3B55A2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9990,7 +9998,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<HistoryDeleteBd3B55A2Error> ex)
 {
@@ -10019,7 +10027,7 @@ catch (ApiException<HistoryDeleteBd3B55A2Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[HistoryDeleteBd3B55A2Error](src/Act/Errors/HistoryDeleteBd3B55A2Error.cs)&gt;</code>
 
@@ -11121,7 +11129,7 @@ catch (ApiException<ImportPostImportFf1F73F5Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; ImportPostStartImport39Edcfd5(ImportPostStartImport39Edcfd5Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ImportPostStartImport39Edcfd5(ImportPostStartImport39Edcfd5Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -11138,7 +11146,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ImportPostStartImport39Edcfd5Error> ex)
 {
@@ -11167,7 +11175,7 @@ catch (ApiException<ImportPostStartImport39Edcfd5Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[ImportPostStartImport39Edcfd5Error](src/Act/Errors/ImportPostStartImport39Edcfd5Error.cs)&gt;</code>
 
@@ -11364,7 +11372,7 @@ catch (ApiException<MarketingAutomationsPostEmail60Dbc5D7Error> ex)
 > Source: [MetadataInfo](src/Act/Api/MetadataInfo.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; MetadataInfoDeleteDropDownList796D9B2D(MetadataInfoDeleteDropDownList796D9B2DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; MetadataInfoDeleteDropDownList796D9B2D(MetadataInfoDeleteDropDownList796D9B2DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -11379,7 +11387,7 @@ try
 {
     var response = await client.MetadataInfo.MetadataInfoDeleteDropDownList796D9B2D(
         new MetadataInfoDeleteDropDownList796D9B2DRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<MetadataInfoDeleteDropDownList796D9B2DError> ex)
 {
@@ -11408,7 +11416,7 @@ catch (ApiException<MetadataInfoDeleteDropDownList796D9B2DError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[MetadataInfoDeleteDropDownList796D9B2DError](src/Act/Errors/MetadataInfoDeleteDropDownList796D9B2DError.cs)&gt;</code>
 
@@ -11421,7 +11429,7 @@ catch (ApiException<MetadataInfoDeleteDropDownList796D9B2DError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; MetadataInfoDeleteField96Acdbd0(MetadataInfoDeleteField96Acdbd0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; MetadataInfoDeleteField96Acdbd0(MetadataInfoDeleteField96Acdbd0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -11439,7 +11447,7 @@ try
         RecordType = "some example string",
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<MetadataInfoDeleteField96Acdbd0Error> ex)
 {
@@ -11468,7 +11476,7 @@ catch (ApiException<MetadataInfoDeleteField96Acdbd0Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[MetadataInfoDeleteField96Acdbd0Error](src/Act/Errors/MetadataInfoDeleteField96Acdbd0Error.cs)&gt;</code>
 
@@ -11481,7 +11489,7 @@ catch (ApiException<MetadataInfoDeleteField96Acdbd0Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; MetadataInfoDeleteTable98A5268E(MetadataInfoDeleteTable98A5268ERequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; MetadataInfoDeleteTable98A5268E(MetadataInfoDeleteTable98A5268ERequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -11498,7 +11506,7 @@ try
     {
         RecordType = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<MetadataInfoDeleteTable98A5268EError> ex)
 {
@@ -11527,7 +11535,7 @@ catch (ApiException<MetadataInfoDeleteTable98A5268EError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[MetadataInfoDeleteTable98A5268EError](src/Act/Errors/MetadataInfoDeleteTable98A5268EError.cs)&gt;</code>
 
@@ -12383,7 +12391,7 @@ try
     {
         RecordType = "some example string",
         Name = "some example string",
-        Type = Type1ActWebApiMetadataInfoApi.YesNo,
+        Type = TypeYesNo.YesNo,
     });
     // TODO: Handle 'response' of type ActWebApiModelsMetaDataSchemaNewColumn
 }
@@ -12608,7 +12616,7 @@ catch (ApiException<MetadataInfoPutFieldE8Fc57AbError> ex)
 > Source: [Notes](src/Act/Api/Notes.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; NotesDeprecateDisassociateNoteFromContactA08A29Ee(NotesDeprecateDisassociateNoteFromContactA08A29EeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; NotesDeprecateDisassociateNoteFromContactA08A29Ee(NotesDeprecateDisassociateNoteFromContactA08A29EeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12627,7 +12635,7 @@ try
             Id = "some example string",
             ContactId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<NotesDeprecateDisassociateNoteFromContactA08A29EeError> ex)
 {
@@ -12656,7 +12664,7 @@ catch (ApiException<NotesDeprecateDisassociateNoteFromContactA08A29EeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[NotesDeprecateDisassociateNoteFromContactA08A29EeError](src/Act/Errors/NotesDeprecateDisassociateNoteFromContactA08A29EeError.cs)&gt;</code>
 
@@ -12669,7 +12677,7 @@ catch (ApiException<NotesDeprecateDisassociateNoteFromContactA08A29EeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; NotesDeleteNoteFromContact285Bfdc0(NotesDeleteNoteFromContact285Bfdc0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; NotesDeleteNoteFromContact285Bfdc0(NotesDeleteNoteFromContact285Bfdc0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12687,7 +12695,7 @@ try
         Id = "some example string",
         ContactId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<NotesDeleteNoteFromContact285Bfdc0Error> ex)
 {
@@ -12716,7 +12724,7 @@ catch (ApiException<NotesDeleteNoteFromContact285Bfdc0Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[NotesDeleteNoteFromContact285Bfdc0Error](src/Act/Errors/NotesDeleteNoteFromContact285Bfdc0Error.cs)&gt;</code>
 
@@ -12729,7 +12737,7 @@ catch (ApiException<NotesDeleteNoteFromContact285Bfdc0Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; NotesDelete158A8476(NotesDelete158A8476Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; NotesDelete158A8476(NotesDelete158A8476Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12746,7 +12754,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<NotesDelete158A8476Error> ex)
 {
@@ -12775,7 +12783,7 @@ catch (ApiException<NotesDelete158A8476Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[NotesDelete158A8476Error](src/Act/Errors/NotesDelete158A8476Error.cs)&gt;</code>
 
@@ -12788,7 +12796,7 @@ catch (ApiException<NotesDelete158A8476Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; NotesDisassociateNoteFromContact8Feb308D(NotesDisassociateNoteFromContact8Feb308DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; NotesDisassociateNoteFromContact8Feb308D(NotesDisassociateNoteFromContact8Feb308DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -12807,7 +12815,7 @@ try
             Id = "some example string",
             ContactId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<NotesDisassociateNoteFromContact8Feb308DError> ex)
 {
@@ -12836,7 +12844,7 @@ catch (ApiException<NotesDisassociateNoteFromContact8Feb308DError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[NotesDisassociateNoteFromContact8Feb308DError](src/Act/Errors/NotesDisassociateNoteFromContact8Feb308DError.cs)&gt;</code>
 
@@ -13572,7 +13580,7 @@ catch (ApiException<NotesPut3281Df1BError> ex)
 > Source: [Opportunities](src/Act/Api/Opportunities.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2(OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2(OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -13587,7 +13595,7 @@ try
 {
     var response = await client.Opportunities.OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2(
         new OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2Request { CompanyId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2Error> ex)
 {
@@ -13616,7 +13624,7 @@ catch (ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2Error](src/Act/Errors/OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2Error.cs)&gt;</code>
 
@@ -13629,7 +13637,7 @@ catch (ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28F(OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28F(OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -13648,7 +13656,7 @@ try
             CompanyId = "some example string",
             OpportunityId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28FError> ex)
 {
@@ -13677,7 +13685,7 @@ catch (ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28FError](src/Act/Errors/OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28FError.cs)&gt;</code>
 
@@ -13690,7 +13698,7 @@ catch (ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219C(OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219CRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219C(OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219CRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -13709,7 +13717,7 @@ try
             ContactId = "some example string",
             OpportunityId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219CError> ex)
 {
@@ -13738,7 +13746,7 @@ catch (ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219CError](src/Act/Errors/OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219CError.cs)&gt;</code>
 
@@ -13751,7 +13759,7 @@ catch (ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205(OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205(OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -13766,7 +13774,7 @@ try
 {
     var response = await client.Opportunities.OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205(
         new OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205Request { ContactId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205Error> ex)
 {
@@ -13795,7 +13803,7 @@ catch (ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca20
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205Error](src/Act/Errors/OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205Error.cs)&gt;</code>
 
@@ -13926,7 +13934,7 @@ catch (ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromGroupFdc315EaE
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; OpportunitiesDeleteOpportunityProcess97684F2C(OpportunitiesDeleteOpportunityProcess97684F2CRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; OpportunitiesDeleteOpportunityProcess97684F2C(OpportunitiesDeleteOpportunityProcess97684F2CRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -13941,7 +13949,7 @@ try
 {
     var response = await client.Opportunities.OpportunitiesDeleteOpportunityProcess97684F2C(
         new OpportunitiesDeleteOpportunityProcess97684F2CRequest { ProcessId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<OpportunitiesDeleteOpportunityProcess97684F2CError> ex)
 {
@@ -13970,7 +13978,7 @@ catch (ApiException<OpportunitiesDeleteOpportunityProcess97684F2CError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[OpportunitiesDeleteOpportunityProcess97684F2CError](src/Act/Errors/OpportunitiesDeleteOpportunityProcess97684F2CError.cs)&gt;</code>
 
@@ -13983,7 +13991,7 @@ catch (ApiException<OpportunitiesDeleteOpportunityProcess97684F2CError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; OpportunitiesDeleteOpportunityProduct82B0765D(OpportunitiesDeleteOpportunityProduct82B0765DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; OpportunitiesDeleteOpportunityProduct82B0765D(OpportunitiesDeleteOpportunityProduct82B0765DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14002,7 +14010,7 @@ try
             OpportunityId = "some example string",
             ProductId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<OpportunitiesDeleteOpportunityProduct82B0765DError> ex)
 {
@@ -14031,7 +14039,7 @@ catch (ApiException<OpportunitiesDeleteOpportunityProduct82B0765DError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[OpportunitiesDeleteOpportunityProduct82B0765DError](src/Act/Errors/OpportunitiesDeleteOpportunityProduct82B0765DError.cs)&gt;</code>
 
@@ -14044,7 +14052,7 @@ catch (ApiException<OpportunitiesDeleteOpportunityProduct82B0765DError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; OpportunitiesDeleteOpportunityStageFbc359Ae(OpportunitiesDeleteOpportunityStageFbc359AeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; OpportunitiesDeleteOpportunityStageFbc359Ae(OpportunitiesDeleteOpportunityStageFbc359AeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14059,7 +14067,7 @@ try
 {
     var response = await client.Opportunities.OpportunitiesDeleteOpportunityStageFbc359Ae(
         new OpportunitiesDeleteOpportunityStageFbc359AeRequest { StageId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<OpportunitiesDeleteOpportunityStageFbc359AeError> ex)
 {
@@ -14088,7 +14096,7 @@ catch (ApiException<OpportunitiesDeleteOpportunityStageFbc359AeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[OpportunitiesDeleteOpportunityStageFbc359AeError](src/Act/Errors/OpportunitiesDeleteOpportunityStageFbc359AeError.cs)&gt;</code>
 
@@ -14101,7 +14109,7 @@ catch (ApiException<OpportunitiesDeleteOpportunityStageFbc359AeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; OpportunitiesDeleteOpportunityC205C3A0(OpportunitiesDeleteOpportunityC205C3A0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; OpportunitiesDeleteOpportunityC205C3A0(OpportunitiesDeleteOpportunityC205C3A0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14116,7 +14124,7 @@ try
 {
     var response = await client.Opportunities.OpportunitiesDeleteOpportunityC205C3A0(
         new OpportunitiesDeleteOpportunityC205C3A0Request { OpportunityId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<OpportunitiesDeleteOpportunityC205C3A0Error> ex)
 {
@@ -14145,7 +14153,7 @@ catch (ApiException<OpportunitiesDeleteOpportunityC205C3A0Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[OpportunitiesDeleteOpportunityC205C3A0Error](src/Act/Errors/OpportunitiesDeleteOpportunityC205C3A0Error.cs)&gt;</code>
 
@@ -14390,7 +14398,7 @@ catch (ApiException<OpportunitiesGetAssociatedOpportunitiesFromGroupFdd26Ab8Erro
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; OpportunitiesGetLookupBee648B9(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; OpportunitiesGetLookupBee648B9(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -14404,7 +14412,7 @@ catch (ApiException<OpportunitiesGetAssociatedOpportunitiesFromGroupFdd26Ab8Erro
 try
 {
     var response = await client.Opportunities.OpportunitiesGetLookupBee648B9();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -14420,7 +14428,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Act/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -16138,7 +16146,7 @@ catch (ApiException<OpportunitiesPutOpportunityA7A0Ec30Error> ex)
 > Source: [Preferences](src/Act/Api/Preferences.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; PreferencesDeletePreferencesDac20Ccd(PreferencesDeletePreferencesDac20CcdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; PreferencesDeletePreferencesDac20Ccd(PreferencesDeletePreferencesDac20CcdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16153,7 +16161,7 @@ try
 {
     var response = await client.Preferences.PreferencesDeletePreferencesDac20Ccd(
         new PreferencesDeletePreferencesDac20CcdRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<PreferencesDeletePreferencesDac20CcdError> ex)
 {
@@ -16182,7 +16190,7 @@ catch (ApiException<PreferencesDeletePreferencesDac20CcdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[PreferencesDeletePreferencesDac20CcdError](src/Act/Errors/PreferencesDeletePreferencesDac20CcdError.cs)&gt;</code>
 
@@ -16799,7 +16807,7 @@ catch (ApiException<PreferencesPutTasksPreferences33Bb4F54Error> ex)
 > Source: [Products](src/Act/Api/Products.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; ProductsDelete8Eb4A086(ProductsDelete8Eb4A086Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ProductsDelete8Eb4A086(ProductsDelete8Eb4A086Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -16816,7 +16824,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ProductsDelete8Eb4A086Error> ex)
 {
@@ -16845,7 +16853,7 @@ catch (ApiException<ProductsDelete8Eb4A086Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[ProductsDelete8Eb4A086Error](src/Act/Errors/ProductsDelete8Eb4A086Error.cs)&gt;</code>
 
@@ -17141,7 +17149,7 @@ catch (ApiException<ProductsPut90182304Error> ex)
 > Source: [SecondaryContacts](src/Act/Api/SecondaryContacts.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; SecondaryContactsDelete33369209(SecondaryContactsDelete33369209Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SecondaryContactsDelete33369209(SecondaryContactsDelete33369209Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17156,7 +17164,7 @@ try
 {
     var response = await client.SecondaryContacts.SecondaryContactsDelete33369209(
         new SecondaryContactsDelete33369209Request { ContactId = "some example string", Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<SecondaryContactsDelete33369209Error> ex)
 {
@@ -17185,7 +17193,7 @@ catch (ApiException<SecondaryContactsDelete33369209Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SecondaryContactsDelete33369209Error](src/Act/Errors/SecondaryContactsDelete33369209Error.cs)&gt;</code>
 
@@ -17198,7 +17206,7 @@ catch (ApiException<SecondaryContactsDelete33369209Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ActWebApiModelsContactsContactActWebApiSecondaryContactsApi&gt; SecondaryContactsGet5Ae7C09D(SecondaryContactsGet5Ae7C09DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ActWebApiModelsContactsContactActWebApiContactsApi&gt; SecondaryContactsGet5Ae7C09D(SecondaryContactsGet5Ae7C09DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17216,7 +17224,7 @@ try
         ContactId = "some example string",
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type ActWebApiModelsContactsContactActWebApiSecondaryContactsApi
+    // TODO: Handle 'response' of type ActWebApiModelsContactsContactActWebApiContactsApi
 }
 catch (ApiException<SecondaryContactsGet5Ae7C09DError> ex)
 {
@@ -17245,7 +17253,7 @@ catch (ApiException<SecondaryContactsGet5Ae7C09DError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ActWebApiModelsContactsContactActWebApiSecondaryContactsApi](src/Act/Models/ActWebApiModelsContactsContactActWebApiSecondaryContactsApi.cs)</code>
+**OnSuccess**: <code>[ActWebApiModelsContactsContactActWebApiContactsApi](src/Act/Models/ActWebApiModelsContactsContactActWebApiContactsApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SecondaryContactsGet5Ae7C09DError](src/Act/Errors/SecondaryContactsGet5Ae7C09DError.cs)&gt;</code>
 
@@ -17258,7 +17266,7 @@ catch (ApiException<SecondaryContactsGet5Ae7C09DError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ActWebApiModelsContactsContactActWebApiSecondaryContactsApi&gt;&gt; SecondaryContactsGetCd9Bb980(SecondaryContactsGetCd9Bb980Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ActWebApiModelsContactsContactActWebApiContactsApi&gt;&gt; SecondaryContactsGetCd9Bb980(SecondaryContactsGetCd9Bb980Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17275,7 +17283,7 @@ try
     {
         ContactId = "some example string",
     });
-    // TODO: Handle 'response' of type IReadOnlyList<ActWebApiModelsContactsContactActWebApiSecondaryContactsApi>
+    // TODO: Handle 'response' of type IReadOnlyList<ActWebApiModelsContactsContactActWebApiContactsApi>
 }
 catch (ApiException<SecondaryContactsGetCd9Bb980Error> ex)
 {
@@ -17304,7 +17312,7 @@ catch (ApiException<SecondaryContactsGetCd9Bb980Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ActWebApiModelsContactsContactActWebApiSecondaryContactsApi](src/Act/Models/ActWebApiModelsContactsContactActWebApiSecondaryContactsApi.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ActWebApiModelsContactsContactActWebApiContactsApi](src/Act/Models/ActWebApiModelsContactsContactActWebApiContactsApi.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SecondaryContactsGetCd9Bb980Error](src/Act/Errors/SecondaryContactsGetCd9Bb980Error.cs)&gt;</code>
 
@@ -17317,7 +17325,7 @@ catch (ApiException<SecondaryContactsGetCd9Bb980Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ActWebApiModelsContactsContactActWebApiSecondaryContactsApi&gt; SecondaryContactsPatch29Cc2E85(SecondaryContactsPatch29Cc2E85Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ActWebApiModelsContactsContactActWebApiContactsApi&gt; SecondaryContactsPatch29Cc2E85(SecondaryContactsPatch29Cc2E85Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17336,7 +17344,7 @@ try
             ContactId = "some example string",
             IdTemplate = "some example string",
         });
-    // TODO: Handle 'response' of type ActWebApiModelsContactsContactActWebApiSecondaryContactsApi
+    // TODO: Handle 'response' of type ActWebApiModelsContactsContactActWebApiContactsApi
 }
 catch (ApiException<SecondaryContactsPatch29Cc2E85Error> ex)
 {
@@ -17365,7 +17373,7 @@ catch (ApiException<SecondaryContactsPatch29Cc2E85Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ActWebApiModelsContactsContactActWebApiSecondaryContactsApi](src/Act/Models/ActWebApiModelsContactsContactActWebApiSecondaryContactsApi.cs)</code>
+**OnSuccess**: <code>[ActWebApiModelsContactsContactActWebApiContactsApi](src/Act/Models/ActWebApiModelsContactsContactActWebApiContactsApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SecondaryContactsPatch29Cc2E85Error](src/Act/Errors/SecondaryContactsPatch29Cc2E85Error.cs)&gt;</code>
 
@@ -17378,7 +17386,7 @@ catch (ApiException<SecondaryContactsPatch29Cc2E85Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ActWebApiModelsContactsContactActWebApiSecondaryContactsApi&gt; SecondaryContactsPostC7Cbe102(SecondaryContactsPostC7Cbe102Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ActWebApiModelsContactsContactActWebApiContactsApi&gt; SecondaryContactsPostC7Cbe102(SecondaryContactsPostC7Cbe102Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17395,7 +17403,7 @@ try
     {
         ContactId = "some example string",
     });
-    // TODO: Handle 'response' of type ActWebApiModelsContactsContactActWebApiSecondaryContactsApi
+    // TODO: Handle 'response' of type ActWebApiModelsContactsContactActWebApiContactsApi
 }
 catch (ApiException<SecondaryContactsPostC7Cbe102Error> ex)
 {
@@ -17424,7 +17432,7 @@ catch (ApiException<SecondaryContactsPostC7Cbe102Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ActWebApiModelsContactsContactActWebApiSecondaryContactsApi](src/Act/Models/ActWebApiModelsContactsContactActWebApiSecondaryContactsApi.cs)</code>
+**OnSuccess**: <code>[ActWebApiModelsContactsContactActWebApiContactsApi](src/Act/Models/ActWebApiModelsContactsContactActWebApiContactsApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SecondaryContactsPostC7Cbe102Error](src/Act/Errors/SecondaryContactsPostC7Cbe102Error.cs)&gt;</code>
 
@@ -17437,7 +17445,7 @@ catch (ApiException<SecondaryContactsPostC7Cbe102Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; SecondaryContactsPutPromoteBaf24408(SecondaryContactsPutPromoteBaf24408Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SecondaryContactsPutPromoteBaf24408(SecondaryContactsPutPromoteBaf24408Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17456,7 +17464,7 @@ try
             ContactId = "some example string",
             Id = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<SecondaryContactsPutPromoteBaf24408Error> ex)
 {
@@ -17485,7 +17493,7 @@ catch (ApiException<SecondaryContactsPutPromoteBaf24408Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SecondaryContactsPutPromoteBaf24408Error](src/Act/Errors/SecondaryContactsPutPromoteBaf24408Error.cs)&gt;</code>
 
@@ -17498,7 +17506,7 @@ catch (ApiException<SecondaryContactsPutPromoteBaf24408Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ActWebApiModelsContactsContactActWebApiSecondaryContactsApi&gt; SecondaryContactsPut5975Aaf3(SecondaryContactsPut5975Aaf3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ActWebApiModelsContactsContactActWebApiContactsApi&gt; SecondaryContactsPut5975Aaf3(SecondaryContactsPut5975Aaf3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17516,7 +17524,7 @@ try
         ContactId = "some example string",
         IdTemplate = "some example string",
     });
-    // TODO: Handle 'response' of type ActWebApiModelsContactsContactActWebApiSecondaryContactsApi
+    // TODO: Handle 'response' of type ActWebApiModelsContactsContactActWebApiContactsApi
 }
 catch (ApiException<SecondaryContactsPut5975Aaf3Error> ex)
 {
@@ -17545,7 +17553,7 @@ catch (ApiException<SecondaryContactsPut5975Aaf3Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ActWebApiModelsContactsContactActWebApiSecondaryContactsApi](src/Act/Models/ActWebApiModelsContactsContactActWebApiSecondaryContactsApi.cs)</code>
+**OnSuccess**: <code>[ActWebApiModelsContactsContactActWebApiContactsApi](src/Act/Models/ActWebApiModelsContactsContactActWebApiContactsApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SecondaryContactsPut5975Aaf3Error](src/Act/Errors/SecondaryContactsPut5975Aaf3Error.cs)&gt;</code>
 
@@ -17562,7 +17570,7 @@ catch (ApiException<SecondaryContactsPut5975Aaf3Error> ex)
 > Source: [SupplementalFiles](src/Act/Api/SupplementalFiles.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; SupplementalFilesDeleteByActivity6E842025(SupplementalFilesDeleteByActivity6E842025Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SupplementalFilesDeleteByActivity6E842025(SupplementalFilesDeleteByActivity6E842025Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17577,7 +17585,7 @@ try
 {
     var response = await client.SupplementalFiles.SupplementalFilesDeleteByActivity6E842025(
         new SupplementalFilesDeleteByActivity6E842025Request { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<SupplementalFilesDeleteByActivity6E842025Error> ex)
 {
@@ -17606,7 +17614,7 @@ catch (ApiException<SupplementalFilesDeleteByActivity6E842025Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SupplementalFilesDeleteByActivity6E842025Error](src/Act/Errors/SupplementalFilesDeleteByActivity6E842025Error.cs)&gt;</code>
 
@@ -17619,7 +17627,7 @@ catch (ApiException<SupplementalFilesDeleteByActivity6E842025Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; SupplementalFilesDeleteByDocumentD3D6Ec90(SupplementalFilesDeleteByDocumentD3D6Ec90Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SupplementalFilesDeleteByDocumentD3D6Ec90(SupplementalFilesDeleteByDocumentD3D6Ec90Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17634,7 +17642,7 @@ try
 {
     var response = await client.SupplementalFiles.SupplementalFilesDeleteByDocumentD3D6Ec90(
         new SupplementalFilesDeleteByDocumentD3D6Ec90Request { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<SupplementalFilesDeleteByDocumentD3D6Ec90Error> ex)
 {
@@ -17663,7 +17671,7 @@ catch (ApiException<SupplementalFilesDeleteByDocumentD3D6Ec90Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SupplementalFilesDeleteByDocumentD3D6Ec90Error](src/Act/Errors/SupplementalFilesDeleteByDocumentD3D6Ec90Error.cs)&gt;</code>
 
@@ -17676,7 +17684,7 @@ catch (ApiException<SupplementalFilesDeleteByDocumentD3D6Ec90Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; SupplementalFilesDeleteByHistoryA660565D(SupplementalFilesDeleteByHistoryA660565DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SupplementalFilesDeleteByHistoryA660565D(SupplementalFilesDeleteByHistoryA660565DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17691,7 +17699,7 @@ try
 {
     var response = await client.SupplementalFiles.SupplementalFilesDeleteByHistoryA660565D(
         new SupplementalFilesDeleteByHistoryA660565DRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<SupplementalFilesDeleteByHistoryA660565DError> ex)
 {
@@ -17720,7 +17728,7 @@ catch (ApiException<SupplementalFilesDeleteByHistoryA660565DError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SupplementalFilesDeleteByHistoryA660565DError](src/Act/Errors/SupplementalFilesDeleteByHistoryA660565DError.cs)&gt;</code>
 
@@ -17733,7 +17741,7 @@ catch (ApiException<SupplementalFilesDeleteByHistoryA660565DError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; SupplementalFilesDeleteByNote6C96060F(SupplementalFilesDeleteByNote6C96060FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SupplementalFilesDeleteByNote6C96060F(SupplementalFilesDeleteByNote6C96060FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17748,7 +17756,7 @@ try
 {
     var response = await client.SupplementalFiles.SupplementalFilesDeleteByNote6C96060F(
         new SupplementalFilesDeleteByNote6C96060FRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<SupplementalFilesDeleteByNote6C96060FError> ex)
 {
@@ -17777,7 +17785,7 @@ catch (ApiException<SupplementalFilesDeleteByNote6C96060FError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SupplementalFilesDeleteByNote6C96060FError](src/Act/Errors/SupplementalFilesDeleteByNote6C96060FError.cs)&gt;</code>
 
@@ -17790,7 +17798,7 @@ catch (ApiException<SupplementalFilesDeleteByNote6C96060FError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; SupplementalFilesGetByActivityCf24B225(SupplementalFilesGetByActivityCf24B225Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SupplementalFilesGetByActivityCf24B225(SupplementalFilesGetByActivityCf24B225Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17805,7 +17813,7 @@ try
 {
     var response = await client.SupplementalFiles.SupplementalFilesGetByActivityCf24B225(
         new SupplementalFilesGetByActivityCf24B225Request { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<SupplementalFilesGetByActivityCf24B225Error> ex)
 {
@@ -17834,7 +17842,7 @@ catch (ApiException<SupplementalFilesGetByActivityCf24B225Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SupplementalFilesGetByActivityCf24B225Error](src/Act/Errors/SupplementalFilesGetByActivityCf24B225Error.cs)&gt;</code>
 
@@ -17847,7 +17855,7 @@ catch (ApiException<SupplementalFilesGetByActivityCf24B225Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; SupplementalFilesGetByDocument969374C4(SupplementalFilesGetByDocument969374C4Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SupplementalFilesGetByDocument969374C4(SupplementalFilesGetByDocument969374C4Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17862,7 +17870,7 @@ try
 {
     var response = await client.SupplementalFiles.SupplementalFilesGetByDocument969374C4(
         new SupplementalFilesGetByDocument969374C4Request { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<SupplementalFilesGetByDocument969374C4Error> ex)
 {
@@ -17891,7 +17899,7 @@ catch (ApiException<SupplementalFilesGetByDocument969374C4Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SupplementalFilesGetByDocument969374C4Error](src/Act/Errors/SupplementalFilesGetByDocument969374C4Error.cs)&gt;</code>
 
@@ -17904,7 +17912,7 @@ catch (ApiException<SupplementalFilesGetByDocument969374C4Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; SupplementalFilesGetByHistoryC6Fd6D97(SupplementalFilesGetByHistoryC6Fd6D97Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SupplementalFilesGetByHistoryC6Fd6D97(SupplementalFilesGetByHistoryC6Fd6D97Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17919,7 +17927,7 @@ try
 {
     var response = await client.SupplementalFiles.SupplementalFilesGetByHistoryC6Fd6D97(
         new SupplementalFilesGetByHistoryC6Fd6D97Request { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<SupplementalFilesGetByHistoryC6Fd6D97Error> ex)
 {
@@ -17948,7 +17956,7 @@ catch (ApiException<SupplementalFilesGetByHistoryC6Fd6D97Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SupplementalFilesGetByHistoryC6Fd6D97Error](src/Act/Errors/SupplementalFilesGetByHistoryC6Fd6D97Error.cs)&gt;</code>
 
@@ -17961,7 +17969,7 @@ catch (ApiException<SupplementalFilesGetByHistoryC6Fd6D97Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; SupplementalFilesGetByNoteE6495E1B(SupplementalFilesGetByNoteE6495E1BRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SupplementalFilesGetByNoteE6495E1B(SupplementalFilesGetByNoteE6495E1BRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -17976,7 +17984,7 @@ try
 {
     var response = await client.SupplementalFiles.SupplementalFilesGetByNoteE6495E1B(
         new SupplementalFilesGetByNoteE6495E1BRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<SupplementalFilesGetByNoteE6495E1BError> ex)
 {
@@ -18005,7 +18013,7 @@ catch (ApiException<SupplementalFilesGetByNoteE6495E1BError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SupplementalFilesGetByNoteE6495E1BError](src/Act/Errors/SupplementalFilesGetByNoteE6495E1BError.cs)&gt;</code>
 
@@ -18018,7 +18026,7 @@ catch (ApiException<SupplementalFilesGetByNoteE6495E1BError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; SupplementalFilesGetLayoutDefinitionB202Bfc9(SupplementalFilesGetLayoutDefinitionB202Bfc9Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SupplementalFilesGetLayoutDefinitionB202Bfc9(SupplementalFilesGetLayoutDefinitionB202Bfc9Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18033,7 +18041,7 @@ try
 {
     var response = await client.SupplementalFiles.SupplementalFilesGetLayoutDefinitionB202Bfc9(
         new SupplementalFilesGetLayoutDefinitionB202Bfc9Request { Filename = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<SupplementalFilesGetLayoutDefinitionB202Bfc9Error> ex)
 {
@@ -18062,7 +18070,7 @@ catch (ApiException<SupplementalFilesGetLayoutDefinitionB202Bfc9Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SupplementalFilesGetLayoutDefinitionB202Bfc9Error](src/Act/Errors/SupplementalFilesGetLayoutDefinitionB202Bfc9Error.cs)&gt;</code>
 
@@ -18121,7 +18129,7 @@ catch (ApiException<SupplementalFilesGetLayoutDefinitionsA76A2FacError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; SupplementalFilesGetUploadStatusA24Af9D4(SupplementalFilesGetUploadStatusA24Af9D4Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SupplementalFilesGetUploadStatusA24Af9D4(SupplementalFilesGetUploadStatusA24Af9D4Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18136,7 +18144,7 @@ try
 {
     var response = await client.SupplementalFiles.SupplementalFilesGetUploadStatusA24Af9D4(
         new SupplementalFilesGetUploadStatusA24Af9D4Request { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<SupplementalFilesGetUploadStatusA24Af9D4Error> ex)
 {
@@ -18165,7 +18173,7 @@ catch (ApiException<SupplementalFilesGetUploadStatusA24Af9D4Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SupplementalFilesGetUploadStatusA24Af9D4Error](src/Act/Errors/SupplementalFilesGetUploadStatusA24Af9D4Error.cs)&gt;</code>
 
@@ -18456,7 +18464,7 @@ catch (ApiException<SupplementalFilesPostTemplatesE92Ab914Error> ex)
 > Source: [SyncData](src/Act/Api/SyncData.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; SyncDataPostRefreshEmailIntegarionCache480299E9(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SyncDataPostRefreshEmailIntegarionCache480299E9(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18470,7 +18478,7 @@ catch (ApiException<SupplementalFilesPostTemplatesE92Ab914Error> ex)
 try
 {
     var response = await client.SyncData.SyncDataPostRefreshEmailIntegarionCache480299E9();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<SyncDataPostRefreshEmailIntegarionCache480299E9Error> ex)
 {
@@ -18489,7 +18497,7 @@ catch (ApiException<SyncDataPostRefreshEmailIntegarionCache480299E9Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[SyncDataPostRefreshEmailIntegarionCache480299E9Error](src/Act/Errors/SyncDataPostRefreshEmailIntegarionCache480299E9Error.cs)&gt;</code>
 
@@ -18911,7 +18919,7 @@ catch (ApiException<SystemGetVersion2833248CError> ex)
 > Source: [TaskTypes](src/Act/Api/TaskTypes.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; TaskTypesDeleteAa10E002(TaskTypesDeleteAa10E002Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; TaskTypesDeleteAa10E002(TaskTypesDeleteAa10E002Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -18925,7 +18933,7 @@ catch (ApiException<SystemGetVersion2833248CError> ex)
 try
 {
     var response = await client.TaskTypes.TaskTypesDeleteAa10E002(new TaskTypesDeleteAa10E002Request { Id = 1 });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<TaskTypesDeleteAa10E002Error> ex)
 {
@@ -18954,7 +18962,7 @@ catch (ApiException<TaskTypesDeleteAa10E002Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TaskTypesDeleteAa10E002Error](src/Act/Errors/TaskTypesDeleteAa10E002Error.cs)&gt;</code>
 
@@ -19358,7 +19366,7 @@ catch (ApiException<TaskTypesPut85Cd258CError> ex)
 > Source: [Tasks](src/Act/Api/Tasks.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; TasksDeleteAssociatedTasksFromContactB922C336(TasksDeleteAssociatedTasksFromContactB922C336Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; TasksDeleteAssociatedTasksFromContactB922C336(TasksDeleteAssociatedTasksFromContactB922C336Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19377,7 +19385,7 @@ try
             ContactId = "some example string",
             TaskId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<TasksDeleteAssociatedTasksFromContactB922C336Error> ex)
 {
@@ -19406,7 +19414,7 @@ catch (ApiException<TasksDeleteAssociatedTasksFromContactB922C336Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksDeleteAssociatedTasksFromContactB922C336Error](src/Act/Errors/TasksDeleteAssociatedTasksFromContactB922C336Error.cs)&gt;</code>
 
@@ -19419,7 +19427,7 @@ catch (ApiException<TasksDeleteAssociatedTasksFromContactB922C336Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; TasksDeleteClearTask3Dc85A04(TasksDeleteClearTask3Dc85A04Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; TasksDeleteClearTask3Dc85A04(TasksDeleteClearTask3Dc85A04Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19436,7 +19444,7 @@ try
     {
         TaskId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<TasksDeleteClearTask3Dc85A04Error> ex)
 {
@@ -19465,7 +19473,7 @@ catch (ApiException<TasksDeleteClearTask3Dc85A04Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksDeleteClearTask3Dc85A04Error](src/Act/Errors/TasksDeleteClearTask3Dc85A04Error.cs)&gt;</code>
 
@@ -19478,7 +19486,7 @@ catch (ApiException<TasksDeleteClearTask3Dc85A04Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; TasksDeleteClearTaskE382B558(TasksDeleteClearTaskE382B558Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; TasksDeleteClearTaskE382B558(TasksDeleteClearTaskE382B558Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19492,7 +19500,7 @@ catch (ApiException<TasksDeleteClearTask3Dc85A04Error> ex)
 try
 {
     var response = await client.Tasks.TasksDeleteClearTaskE382B558(new TasksDeleteClearTaskE382B558Request());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<TasksDeleteClearTaskE382B558Error> ex)
 {
@@ -19521,7 +19529,7 @@ catch (ApiException<TasksDeleteClearTaskE382B558Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksDeleteClearTaskE382B558Error](src/Act/Errors/TasksDeleteClearTaskE382B558Error.cs)&gt;</code>
 
@@ -19534,7 +19542,7 @@ catch (ApiException<TasksDeleteClearTaskE382B558Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; TasksDeleteRecurringTasks82Deae6F(TasksDeleteRecurringTasks82Deae6FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; TasksDeleteRecurringTasks82Deae6F(TasksDeleteRecurringTasks82Deae6FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19561,7 +19569,7 @@ try
     {
         RecurringId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<TasksDeleteRecurringTasks82Deae6FError> ex)
 {
@@ -19590,7 +19598,7 @@ catch (ApiException<TasksDeleteRecurringTasks82Deae6FError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksDeleteRecurringTasks82Deae6FError](src/Act/Errors/TasksDeleteRecurringTasks82Deae6FError.cs)&gt;</code>
 
@@ -19603,7 +19611,7 @@ catch (ApiException<TasksDeleteRecurringTasks82Deae6FError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; TasksDeleteTask79C0B39F(TasksDeleteTask79C0B39FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; TasksDeleteTask79C0B39F(TasksDeleteTask79C0B39FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19620,7 +19628,7 @@ try
     {
         TaskId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<TasksDeleteTask79C0B39FError> ex)
 {
@@ -19649,7 +19657,7 @@ catch (ApiException<TasksDeleteTask79C0B39FError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksDeleteTask79C0B39FError](src/Act/Errors/TasksDeleteTask79C0B39FError.cs)&gt;</code>
 
@@ -19662,7 +19670,7 @@ catch (ApiException<TasksDeleteTask79C0B39FError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; TasksDeleteTasks1Fef77B8(TasksDeleteTasks1Fef77B8Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; TasksDeleteTasks1Fef77B8(TasksDeleteTasks1Fef77B8Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19676,7 +19684,7 @@ catch (ApiException<TasksDeleteTask79C0B39FError> ex)
 try
 {
     var response = await client.Tasks.TasksDeleteTasks1Fef77B8(new TasksDeleteTasks1Fef77B8Request());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<TasksDeleteTasks1Fef77B8Error> ex)
 {
@@ -19705,7 +19713,7 @@ catch (ApiException<TasksDeleteTasks1Fef77B8Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksDeleteTasks1Fef77B8Error](src/Act/Errors/TasksDeleteTasks1Fef77B8Error.cs)&gt;</code>
 
@@ -19946,7 +19954,7 @@ catch (ApiException<TasksGetAssociatedTasksFromOpportunityA2697D87Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi&gt;&gt; TasksGetRecurringTasks662Bb41B(TasksGetRecurringTasks662Bb41BRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ActWebApiModelsActivitiesActivitySeries&gt;&gt; TasksGetRecurringTasks662Bb41B(TasksGetRecurringTasks662Bb41BRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -19960,7 +19968,7 @@ catch (ApiException<TasksGetAssociatedTasksFromOpportunityA2697D87Error> ex)
 try
 {
     var response = await client.Tasks.TasksGetRecurringTasks662Bb41B(new TasksGetRecurringTasks662Bb41BRequest());
-    // TODO: Handle 'response' of type IReadOnlyList<ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi>
+    // TODO: Handle 'response' of type IReadOnlyList<ActWebApiModelsActivitiesActivitySeries>
 }
 catch (ApiException<TasksGetRecurringTasks662Bb41BError> ex)
 {
@@ -19989,7 +19997,7 @@ catch (ApiException<TasksGetRecurringTasks662Bb41BError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi](src/Act/Models/ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ActWebApiModelsActivitiesActivitySeries](src/Act/Models/ActWebApiModelsActivitiesActivitySeries.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksGetRecurringTasks662Bb41BError](src/Act/Errors/TasksGetRecurringTasks662Bb41BError.cs)&gt;</code>
 
@@ -20002,7 +20010,7 @@ catch (ApiException<TasksGetRecurringTasks662Bb41BError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi&gt; TasksGetRecurringTasks6D8Fb44E(TasksGetRecurringTasks6D8Fb44ERequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ActWebApiModelsActivitiesActivitySeries&gt; TasksGetRecurringTasks6D8Fb44E(TasksGetRecurringTasks6D8Fb44ERequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -20019,7 +20027,7 @@ try
     {
         RecurringId = "some example string",
     });
-    // TODO: Handle 'response' of type ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi
+    // TODO: Handle 'response' of type ActWebApiModelsActivitiesActivitySeries
 }
 catch (ApiException<TasksGetRecurringTasks6D8Fb44EError> ex)
 {
@@ -20048,7 +20056,7 @@ catch (ApiException<TasksGetRecurringTasks6D8Fb44EError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi](src/Act/Models/ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi.cs)</code>
+**OnSuccess**: <code>[ActWebApiModelsActivitiesActivitySeries](src/Act/Models/ActWebApiModelsActivitiesActivitySeries.cs)</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksGetRecurringTasks6D8Fb44EError](src/Act/Errors/TasksGetRecurringTasks6D8Fb44EError.cs)&gt;</code>
 
@@ -20386,7 +20394,7 @@ catch (ApiException<TasksGetTasksA7Ae9362Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi&gt; TasksPatchRecurringTasksAe95Dd6C(TasksPatchRecurringTasksAe95Dd6CRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ActWebApiModelsActivitiesActivitySeries&gt; TasksPatchRecurringTasksAe95Dd6C(TasksPatchRecurringTasksAe95Dd6CRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -20403,7 +20411,7 @@ try
     {
         RecurringId = "some example string",
     });
-    // TODO: Handle 'response' of type ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi
+    // TODO: Handle 'response' of type ActWebApiModelsActivitiesActivitySeries
 }
 catch (ApiException<TasksPatchRecurringTasksAe95Dd6CError> ex)
 {
@@ -20432,7 +20440,7 @@ catch (ApiException<TasksPatchRecurringTasksAe95Dd6CError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi](src/Act/Models/ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi.cs)</code>
+**OnSuccess**: <code>[ActWebApiModelsActivitiesActivitySeries](src/Act/Models/ActWebApiModelsActivitiesActivitySeries.cs)</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksPatchRecurringTasksAe95Dd6CError](src/Act/Errors/TasksPatchRecurringTasksAe95Dd6CError.cs)&gt;</code>
 
@@ -20504,7 +20512,7 @@ catch (ApiException<TasksPatchTasks419Eca90Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi&gt; TasksPostRecurringTask6D08C5A4(TasksPostRecurringTask6D08C5A4Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ActWebApiModelsActivitiesActivitySeries&gt; TasksPostRecurringTask6D08C5A4(TasksPostRecurringTask6D08C5A4Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -20518,7 +20526,7 @@ catch (ApiException<TasksPatchTasks419Eca90Error> ex)
 try
 {
     var response = await client.Tasks.TasksPostRecurringTask6D08C5A4(new TasksPostRecurringTask6D08C5A4Request());
-    // TODO: Handle 'response' of type ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi
+    // TODO: Handle 'response' of type ActWebApiModelsActivitiesActivitySeries
 }
 catch (ApiException<TasksPostRecurringTask6D08C5A4Error> ex)
 {
@@ -20547,7 +20555,7 @@ catch (ApiException<TasksPostRecurringTask6D08C5A4Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi](src/Act/Models/ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi.cs)</code>
+**OnSuccess**: <code>[ActWebApiModelsActivitiesActivitySeries](src/Act/Models/ActWebApiModelsActivitiesActivitySeries.cs)</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksPostRecurringTask6D08C5A4Error](src/Act/Errors/TasksPostRecurringTask6D08C5A4Error.cs)&gt;</code>
 
@@ -20734,7 +20742,7 @@ catch (ApiException<TasksPutAssociatedTasksFromContact70092312Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; TasksPutClearAllTaskAlarmsBfab9D20(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; TasksPutClearAllTaskAlarmsBfab9D20(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -20748,7 +20756,7 @@ catch (ApiException<TasksPutAssociatedTasksFromContact70092312Error> ex)
 try
 {
     var response = await client.Tasks.TasksPutClearAllTaskAlarmsBfab9D20();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<TasksPutClearAllTaskAlarmsBfab9D20Error> ex)
 {
@@ -20767,7 +20775,7 @@ catch (ApiException<TasksPutClearAllTaskAlarmsBfab9D20Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksPutClearAllTaskAlarmsBfab9D20Error](src/Act/Errors/TasksPutClearAllTaskAlarmsBfab9D20Error.cs)&gt;</code>
 
@@ -20780,7 +20788,7 @@ catch (ApiException<TasksPutClearAllTaskAlarmsBfab9D20Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; TasksPutClearTaskAlarmsMulti6D1600Dd(TasksPutClearTaskAlarmsMulti6D1600DdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; TasksPutClearTaskAlarmsMulti6D1600Dd(TasksPutClearTaskAlarmsMulti6D1600DdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -20795,7 +20803,7 @@ try
 {
     var response = await client.Tasks.TasksPutClearTaskAlarmsMulti6D1600Dd(
         new TasksPutClearTaskAlarmsMulti6D1600DdRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<TasksPutClearTaskAlarmsMulti6D1600DdError> ex)
 {
@@ -20824,7 +20832,7 @@ catch (ApiException<TasksPutClearTaskAlarmsMulti6D1600DdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksPutClearTaskAlarmsMulti6D1600DdError](src/Act/Errors/TasksPutClearTaskAlarmsMulti6D1600DdError.cs)&gt;</code>
 
@@ -21126,7 +21134,7 @@ catch (ApiException<TasksPutDuplicateTasks315F2Fb1Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; TasksPutMarkAllTaskSnoozeAlarmsRead25Db106B(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; TasksPutMarkAllTaskSnoozeAlarmsRead25Db106B(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -21140,7 +21148,7 @@ catch (ApiException<TasksPutDuplicateTasks315F2Fb1Error> ex)
 try
 {
     var response = await client.Tasks.TasksPutMarkAllTaskSnoozeAlarmsRead25Db106B();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<TasksPutMarkAllTaskSnoozeAlarmsRead25Db106BError> ex)
 {
@@ -21159,7 +21167,7 @@ catch (ApiException<TasksPutMarkAllTaskSnoozeAlarmsRead25Db106BError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksPutMarkAllTaskSnoozeAlarmsRead25Db106BError](src/Act/Errors/TasksPutMarkAllTaskSnoozeAlarmsRead25Db106BError.cs)&gt;</code>
 
@@ -21172,7 +21180,7 @@ catch (ApiException<TasksPutMarkAllTaskSnoozeAlarmsRead25Db106BError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86(TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86(TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -21187,7 +21195,7 @@ try
 {
     var response = await client.Tasks.TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86(
         new TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86Request());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86Error> ex)
 {
@@ -21216,7 +21224,7 @@ catch (ApiException<TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86Error](src/Act/Errors/TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86Error.cs)&gt;</code>
 
@@ -21229,7 +21237,7 @@ catch (ApiException<TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi&gt; TasksPutRecurringTask0777Aa11(TasksPutRecurringTask0777Aa11Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ActWebApiModelsActivitiesActivitySeries&gt; TasksPutRecurringTask0777Aa11(TasksPutRecurringTask0777Aa11Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -21246,7 +21254,7 @@ try
     {
         RecurringId = "some example string",
     });
-    // TODO: Handle 'response' of type ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi
+    // TODO: Handle 'response' of type ActWebApiModelsActivitiesActivitySeries
 }
 catch (ApiException<TasksPutRecurringTask0777Aa11Error> ex)
 {
@@ -21275,7 +21283,7 @@ catch (ApiException<TasksPutRecurringTask0777Aa11Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi](src/Act/Models/ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi.cs)</code>
+**OnSuccess**: <code>[ActWebApiModelsActivitiesActivitySeries](src/Act/Models/ActWebApiModelsActivitiesActivitySeries.cs)</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksPutRecurringTask0777Aa11Error](src/Act/Errors/TasksPutRecurringTask0777Aa11Error.cs)&gt;</code>
 
@@ -21288,7 +21296,7 @@ catch (ApiException<TasksPutRecurringTask0777Aa11Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; TasksPutScheduledForActivity625Fbbdc(TasksPutScheduledForActivity625FbbdcRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; TasksPutScheduledForActivity625Fbbdc(TasksPutScheduledForActivity625FbbdcRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -21307,7 +21315,7 @@ try
             TaskId = "some example string",
             UserId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<TasksPutScheduledForActivity625FbbdcError> ex)
 {
@@ -21336,7 +21344,7 @@ catch (ApiException<TasksPutScheduledForActivity625FbbdcError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksPutScheduledForActivity625FbbdcError](src/Act/Errors/TasksPutScheduledForActivity625FbbdcError.cs)&gt;</code>
 
@@ -21349,7 +21357,7 @@ catch (ApiException<TasksPutScheduledForActivity625FbbdcError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; TasksPutSnoozeTaskAlarms0Badf053(TasksPutSnoozeTaskAlarms0Badf053Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; TasksPutSnoozeTaskAlarms0Badf053(TasksPutSnoozeTaskAlarms0Badf053Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -21363,7 +21371,7 @@ catch (ApiException<TasksPutScheduledForActivity625FbbdcError> ex)
 try
 {
     var response = await client.Tasks.TasksPutSnoozeTaskAlarms0Badf053(new TasksPutSnoozeTaskAlarms0Badf053Request());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<TasksPutSnoozeTaskAlarms0Badf053Error> ex)
 {
@@ -21392,7 +21400,7 @@ catch (ApiException<TasksPutSnoozeTaskAlarms0Badf053Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TasksPutSnoozeTaskAlarms0Badf053Error](src/Act/Errors/TasksPutSnoozeTaskAlarms0Badf053Error.cs)&gt;</code>
 
@@ -21468,7 +21476,7 @@ catch (ApiException<TasksPutTasksF1B2C288Error> ex)
 > Source: [Teams](src/Act/Api/Teams.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; TeamsDelete271736Ca(TeamsDelete271736CaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; TeamsDelete271736Ca(TeamsDelete271736CaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -21485,7 +21493,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<TeamsDelete271736CaError> ex)
 {
@@ -21514,7 +21522,7 @@ catch (ApiException<TeamsDelete271736CaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[TeamsDelete271736CaError](src/Act/Errors/TeamsDelete271736CaError.cs)&gt;</code>
 
@@ -21866,7 +21874,7 @@ catch (ApiException<TeamsPutDe1E6972Error> ex)
 > Source: [Users](src/Act/Api/Users.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07(UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07(UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -21881,7 +21889,7 @@ try
 {
     var response = await client.Users.UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07(
         new UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07Request { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07Error> ex)
 {
@@ -21910,7 +21918,7 @@ catch (ApiException<UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07Error
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07Error](src/Act/Errors/UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07Error.cs)&gt;</code>
 
@@ -21923,7 +21931,7 @@ catch (ApiException<UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07Error
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UsersDeleteAndContact6643F4Aa(UsersDeleteAndContact6643F4AaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UsersDeleteAndContact6643F4Aa(UsersDeleteAndContact6643F4AaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -21940,7 +21948,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<UsersDeleteAndContact6643F4AaError> ex)
 {
@@ -21969,7 +21977,7 @@ catch (ApiException<UsersDeleteAndContact6643F4AaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[UsersDeleteAndContact6643F4AaError](src/Act/Errors/UsersDeleteAndContact6643F4AaError.cs)&gt;</code>
 
@@ -21982,7 +21990,7 @@ catch (ApiException<UsersDeleteAndContact6643F4AaError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UsersDelete3C7F08Ed(UsersDelete3C7F08EdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UsersDelete3C7F08Ed(UsersDelete3C7F08EdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -21999,7 +22007,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<UsersDelete3C7F08EdError> ex)
 {
@@ -22028,7 +22036,7 @@ catch (ApiException<UsersDelete3C7F08EdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[UsersDelete3C7F08EdError](src/Act/Errors/UsersDelete3C7F08EdError.cs)&gt;</code>
 
@@ -22663,7 +22671,7 @@ catch (ApiException<UsersPost3Cf6457EError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UsersPutAnalyticConfigurationViewDefinitions676A59Fa(UsersPutAnalyticConfigurationViewDefinitions676A59FaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UsersPutAnalyticConfigurationViewDefinitions676A59Fa(UsersPutAnalyticConfigurationViewDefinitions676A59FaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -22678,7 +22686,7 @@ try
 {
     var response = await client.Users.UsersPutAnalyticConfigurationViewDefinitions676A59Fa(
         new UsersPutAnalyticConfigurationViewDefinitions676A59FaRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<UsersPutAnalyticConfigurationViewDefinitions676A59FaError> ex)
 {
@@ -22707,7 +22715,7 @@ catch (ApiException<UsersPutAnalyticConfigurationViewDefinitions676A59FaError> e
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[UsersPutAnalyticConfigurationViewDefinitions676A59FaError](src/Act/Errors/UsersPutAnalyticConfigurationViewDefinitions676A59FaError.cs)&gt;</code>
 
@@ -22720,7 +22728,7 @@ catch (ApiException<UsersPutAnalyticConfigurationViewDefinitions676A59FaError> e
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UsersPutOpportunityPipelineViewSettingsCb26E079(UsersPutOpportunityPipelineViewSettingsCb26E079Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UsersPutOpportunityPipelineViewSettingsCb26E079(UsersPutOpportunityPipelineViewSettingsCb26E079Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -22735,7 +22743,7 @@ try
 {
     var response = await client.Users.UsersPutOpportunityPipelineViewSettingsCb26E079(
         new UsersPutOpportunityPipelineViewSettingsCb26E079Request { UserIdTemplate = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<UsersPutOpportunityPipelineViewSettingsCb26E079Error> ex)
 {
@@ -22764,7 +22772,7 @@ catch (ApiException<UsersPutOpportunityPipelineViewSettingsCb26E079Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[UsersPutOpportunityPipelineViewSettingsCb26E079Error](src/Act/Errors/UsersPutOpportunityPipelineViewSettingsCb26E079Error.cs)&gt;</code>
 
@@ -22781,7 +22789,7 @@ catch (ApiException<UsersPutOpportunityPipelineViewSettingsCb26E079Error> ex)
 > Source: [WebhooksApi](src/Act/Api/WebhooksApi.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; WebhooksContinue511537A0(WebhooksContinue511537A0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; WebhooksContinue511537A0(WebhooksContinue511537A0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -22798,7 +22806,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<WebhooksContinue511537A0Error> ex)
 {
@@ -22827,7 +22835,7 @@ catch (ApiException<WebhooksContinue511537A0Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[WebhooksContinue511537A0Error](src/Act/Errors/WebhooksContinue511537A0Error.cs)&gt;</code>
 
@@ -22840,7 +22848,7 @@ catch (ApiException<WebhooksContinue511537A0Error> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; WebhooksDelete649F8293(WebhooksDelete649F8293Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; WebhooksDelete649F8293(WebhooksDelete649F8293Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -22857,7 +22865,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<WebhooksDelete649F8293Error> ex)
 {
@@ -22886,7 +22894,7 @@ catch (ApiException<WebhooksDelete649F8293Error> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[WebhooksDelete649F8293Error](src/Act/Errors/WebhooksDelete649F8293Error.cs)&gt;</code>
 
@@ -23224,7 +23232,7 @@ catch (ApiException<WebhooksPut20B03A3CError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; WebhooksSuspendA12B132D(WebhooksSuspendA12B132DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; WebhooksSuspendA12B132D(WebhooksSuspendA12B132DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -23241,7 +23249,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<WebhooksSuspendA12B132DError> ex)
 {
@@ -23270,7 +23278,7 @@ catch (ApiException<WebhooksSuspendA12B132DError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Act/Core/Exceptions/ApiException.cs)&lt;[WebhooksSuspendA12B132DError](src/Act/Errors/WebhooksSuspendA12B132DError.cs)&gt;</code>
 

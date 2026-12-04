@@ -30,7 +30,7 @@ public sealed class Geographics
     /// Delete the phone number mask
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GeographicsDeletePhoneMask6E1968FcError"/> when the server returns an error response.</exception>
@@ -53,7 +53,7 @@ public sealed class Geographics
     /// <summary>
     /// Get all geolocation codes for a given contact
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsGeographicsContactCountByLocation"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GeographicsGetContactGeolocations88Fa78BaError"/> when the server returns an error response.</exception>
@@ -75,7 +75,7 @@ public sealed class Geographics
     /// <summary>
     /// Get all countries with phone format masks matching an (optional) OData query
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsGeographicsCountry"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GeographicsGetCountries36346831Error"/> when the server returns an error response.</exception>
@@ -98,7 +98,7 @@ public sealed class Geographics
     /// Get all phone format mask matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsGeographicsMask"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GeographicsGetPhoneFormatsDf3Dde31Error"/> when the server returns an error response.</exception>
@@ -122,7 +122,7 @@ public sealed class Geographics
     /// Set the phone number mask to be the default
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsGeographicsMask"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GeographicsPutDefaultPhoneMaskB645F864Error"/> when the server returns an error response.</exception>

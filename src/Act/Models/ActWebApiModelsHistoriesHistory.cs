@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -131,8 +132,82 @@ public record ActWebApiModelsHistoriesHistory
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("attachment")]
-    public ActWebApiModelsAttachmentsAttachment1? Attachment { get; init; }
+    public ActWebApiModelsAttachmentsAttachmentVariantCzfkdr? Attachment { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsHistoriesHistory? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && RecordManagerId.ValueEquals(other.RecordManagerId)
+            && RecordManager.ValueEquals(other.RecordManager)
+            && CreateUserId.ValueEquals(other.CreateUserId)
+            && CreateUserName.ValueEquals(other.CreateUserName)
+            && EditUserId.ValueEquals(other.EditUserId)
+            && EditUserName.ValueEquals(other.EditUserName)
+            && ContactEmail.ValueEquals(other.ContactEmail)
+            && ContactPhone.ValueEquals(other.ContactPhone)
+            && ContactPhoneExt.ValueEquals(other.ContactPhoneExt)
+            && ContactCompany.ValueEquals(other.ContactCompany)
+            && IsPrivate.ValueEquals(other.IsPrivate)
+            && Details.ValueEquals(other.Details)
+            && Regarding.ValueEquals(other.Regarding)
+            && Duration.ValueEquals(other.Duration)
+            && StartTime.ValueEquals(other.StartTime)
+            && EndTime.ValueEquals(other.EndTime)
+            && OutlookId.ValueEquals(other.OutlookId)
+            && HistoryTypeId.ValueEquals(other.HistoryTypeId)
+            && HistoryType.ValueEquals(other.HistoryType)
+            && Created.ValueEquals(other.Created)
+            && Edited.ValueEquals(other.Edited)
+            && Companies.ValueEquals(other.Companies)
+            && Contacts.ValueEquals(other.Contacts)
+            && Groups.ValueEquals(other.Groups)
+            && Opportunities.ValueEquals(other.Opportunities)
+            && Attachment.ValueEquals(other.Attachment)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(RecordManagerId);
+        hash.AddValue(RecordManager);
+        hash.AddValue(CreateUserId);
+        hash.AddValue(CreateUserName);
+        hash.AddValue(EditUserId);
+        hash.AddValue(EditUserName);
+        hash.AddValue(ContactEmail);
+        hash.AddValue(ContactPhone);
+        hash.AddValue(ContactPhoneExt);
+        hash.AddValue(ContactCompany);
+        hash.AddValue(IsPrivate);
+        hash.AddValue(Details);
+        hash.AddValue(Regarding);
+        hash.AddValue(Duration);
+        hash.AddValue(StartTime);
+        hash.AddValue(EndTime);
+        hash.AddValue(OutlookId);
+        hash.AddValue(HistoryTypeId);
+        hash.AddValue(HistoryType);
+        hash.AddValue(Created);
+        hash.AddValue(Edited);
+        hash.AddValue(Companies);
+        hash.AddValue(Contacts);
+        hash.AddValue(Groups);
+        hash.AddValue(Opportunities);
+        hash.AddValue(Attachment);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

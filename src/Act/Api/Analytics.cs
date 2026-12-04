@@ -31,7 +31,7 @@ public sealed class Analytics
     /// Generates activity sales by user detail data for a given user
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsUserActivityDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetActivityByUserDetails703Ca4FbError"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class Analytics
     /// Generates activity sales by user data for given users
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsUserActivityCount"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetActivityByUserEe78D56BError"/> when the server returns an error response.</exception>
@@ -89,7 +89,7 @@ public sealed class Analytics
     /// Gets opportunities within a campaign within a specified date range (optional…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsCampaignLeadInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetCampaignLeadInfoE08Ec92CError"/> when the server returns an error response.</exception>
@@ -118,7 +118,7 @@ public sealed class Analytics
     /// <summary>
     /// Gets contacts leads
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsMarketingLead"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetCampaignLeads417Af467Error"/> when the server returns an error response.</exception>
@@ -141,7 +141,7 @@ public sealed class Analytics
     /// Gets campaign result information
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsCampaignResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetCampaignResults0F89Cfc0Error"/> when the server returns an error response.</exception>
@@ -169,7 +169,7 @@ public sealed class Analytics
     /// Gets campaign sent within a specified date range
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsCampaignInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetCampaignSent4B94D20EError"/> when the server returns an error response.</exception>
@@ -193,7 +193,7 @@ public sealed class Analytics
     /// Gets a custom analytic query to view specific data
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsAnalyticsCustomData"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetCustomDataDetailsAe15B56BError"/> when the server returns an error response.</exception>
@@ -234,7 +234,7 @@ public sealed class Analytics
     /// Gets a custom analytic query to view specific data
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsAnalyticsCustomData"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetCustomDataB83Cb8C8Error"/> when the server returns an error response.</exception>
@@ -275,7 +275,7 @@ public sealed class Analytics
     /// Gets historical e-marketing information for a given date range
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsAnalyticsEmarketingHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetEmarketingHistory1Fecbf61Error"/> when the server returns an error response.</exception>
@@ -299,7 +299,7 @@ public sealed class Analytics
     /// Gets analytic KPI query to view specific data
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsAnalyticsKpiData"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetKpiData4Dfff7FbError"/> when the server returns an error response.</exception>
@@ -339,7 +339,7 @@ public sealed class Analytics
     /// Generates the task list activities for analytics task list widget
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsTaskListActivity"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetLimitedTaskListActivities65Ecb9F3Error"/> when the server returns an error response.</exception>
@@ -369,7 +369,7 @@ public sealed class Analytics
     /// Generates actual vs predicted opportunity revenue
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsPeriodicActualAndPredictedRevenue"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunityActualVersusPredictedRevenue3DbfebceError"/> when the server returns an error response.</exception>
@@ -398,7 +398,7 @@ public sealed class Analytics
     /// Generates opportunity data for the average time in a stage
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsTimeInStage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunityAverageTimeInStageDcae7Dc3Error"/> when the server returns an error response.</exception>
@@ -426,7 +426,7 @@ public sealed class Analytics
     /// Generates opportunity data to summerizes how many times a reason has been closed
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsCloseReasonCount"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunityCloseReasonCountAbe6C32DError"/> when the server returns an error response.</exception>
@@ -454,7 +454,7 @@ public sealed class Analytics
     /// Generates opportunity data that details the reason for being closed
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsCloseReasonDetails"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunityCloseReasonDetails6Bba1207Error"/> when the server returns an error response.</exception>
@@ -483,7 +483,7 @@ public sealed class Analytics
     /// Generates a summary of the total number of opportunities within a stage
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsOpportunityStageCount"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunityCountByStagesCd8840AeError"/> when the server returns an error response.</exception>
@@ -522,7 +522,7 @@ public sealed class Analytics
     /// Generates forecasted opportunity data by a given product
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsForecastByProductDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunityForecastByProductDetailsE8Be0Dd8Error"/> when the server returns an error response.</exception>
@@ -546,7 +546,7 @@ public sealed class Analytics
     /// Generates forecasted opportunity data by given products
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsForecastByProduct"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunityForecastByProduct6A5F800EError"/> when the server returns an error response.</exception>
@@ -570,7 +570,7 @@ public sealed class Analytics
     /// Generates forecasted opportunity data by a given user
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsForecastByRepDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunityForecastByRepDetails987464AeError"/> when the server returns an error response.</exception>
@@ -594,7 +594,7 @@ public sealed class Analytics
     /// Generates forecasted opportunity data by given users
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsForecastByRep"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunityForecastByRepF4797D7AError"/> when the server returns an error response.</exception>
@@ -618,7 +618,7 @@ public sealed class Analytics
     /// Gets all opportunity matching the custom filter that are currently being worked
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsPipelineOpportunity"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunityInPipeline139Fd0C7Error"/> when the server returns an error response.</exception>
@@ -656,7 +656,7 @@ public sealed class Analytics
     /// Gets all opportunity matching the custom filter that are currently being worked
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsPipelineOpportunity"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunityInPipeline28599Da0Error"/> when the server returns an error response.</exception>
@@ -695,7 +695,7 @@ public sealed class Analytics
     /// Generates opportunity periodic revenue versus cost data for given products
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsPeriodicRevenueAndCost"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunityRevenueVersusCostD5Aa80A8Error"/> when the server returns an error response.</exception>
@@ -725,7 +725,7 @@ public sealed class Analytics
     /// Generates opportunity sales by product detail data for a given product
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsSalesByProductDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunitySalesByProductDetails89Ce77DdError"/> when the server returns an error response.</exception>
@@ -753,7 +753,7 @@ public sealed class Analytics
     /// Generates opportunity sales by product data for given products
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsSalesByProduct"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunitySalesByProductE254Ef71Error"/> when the server returns an error response.</exception>
@@ -781,7 +781,7 @@ public sealed class Analytics
     /// Generates opportunity sales by user data for a given user
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsSalesByRepDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunitySalesByRepDetails4Be7Ff32Error"/> when the server returns an error response.</exception>
@@ -809,7 +809,7 @@ public sealed class Analytics
     /// Generates opportunity sales by user data for given users
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsSalesByRep"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunitySalesByRep75Fc5215Error"/> when the server returns an error response.</exception>
@@ -837,7 +837,7 @@ public sealed class Analytics
     /// Generates opportunty win versus loss data
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsWonLostMetrics"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetOpportunityWonVersusLost797C4A7FError"/> when the server returns an error response.</exception>
@@ -861,7 +861,7 @@ public sealed class Analytics
     /// Gets all opportunity matching the custom filter that are currently being worked
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsAnalyticsPipelineOpportunity"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AnalyticsGetTopOpenOpportunities19Fbf97EError"/> when the server returns an error response.</exception>

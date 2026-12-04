@@ -5,7 +5,7 @@ using Act.Core.Enum;
 namespace Act.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<FirsDayOfWeek>))]
-public sealed record FirsDayOfWeek : OpenStringEnum<FirsDayOfWeek>
+public sealed class FirsDayOfWeek : OpenStringEnum<FirsDayOfWeek>
 {
     private FirsDayOfWeek(string value) : base(value)
     {

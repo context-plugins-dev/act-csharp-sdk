@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using Act.Models;
 using Act.Models.Enums;
 
@@ -133,12 +134,12 @@ public sealed record OpportunitiesPatchOpportunity254E3997Request
     /// <summary>
     /// The stage of the opportunity.
     /// </summary>
-    public ActWebApiModelsOpportunitiesStage1? Stage { get; init; }
+    public ActWebApiModelsOpportunitiesStageVariantVthvwc? Stage { get; init; }
 
     /// <summary>
     /// This gets/sets the opportunity status (0 = Open, 1 = Won, 2 = Lost, or 3 = inactive).
     /// </summary>
-    public Status1? Status { get; init; }
+    public StatusOpen? Status { get; init; }
 
     /// <summary>
     /// This displays the opportunity status name (Open, Won, Lost, or inactive).
@@ -185,7 +186,7 @@ public sealed record OpportunitiesPatchOpportunity254E3997Request
     /// </summary>
     public string? RecordManagerId { get; init; }
 
-    public IReadOnlyDictionary<string, object>? CustomFields { get; init; }
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, JsonElement>>? CustomFields { get; init; }
 
     public DateTimeOffset? Created { get; init; }
 

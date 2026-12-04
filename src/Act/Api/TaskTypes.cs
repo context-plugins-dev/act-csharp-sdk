@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class TaskTypes
     /// Delete an existing custom task type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TaskTypesDeleteAa10E002Error"/> when the server returns an error response.</exception>
-    public Task<object> TaskTypesDeleteAa10E002(TaskTypesDeleteAa10E002Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> TaskTypesDeleteAa10E002(TaskTypesDeleteAa10E002Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class TaskTypes
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             TaskTypesDeleteAa10E002Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -54,7 +55,7 @@ public sealed class TaskTypes
     /// Get task type by identifier
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsTaskTypesTaskType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TaskTypesGetById82B0E217Error"/> when the server returns an error response.</exception>
@@ -78,7 +79,7 @@ public sealed class TaskTypes
     /// Gets the regarding dropdown list by task type id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMetaDataPicklistsDropDownPickListItem"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TaskTypesGetRegardingDropdownList9668D3E9Error"/> when the server returns an error response.</exception>
@@ -101,7 +102,7 @@ public sealed class TaskTypes
     /// <summary>
     /// Gets all task types
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsTaskTypesTaskType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TaskTypesGetCa70Dd31Error"/> when the server returns an error response.</exception>
@@ -124,7 +125,7 @@ public sealed class TaskTypes
     /// Partially update for list of already created task types
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsTaskTypesTaskType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TaskTypesPatchUpdateBatchOfActivityTasksDe61FfcdError"/> when the server returns an error response.</exception>
@@ -148,7 +149,7 @@ public sealed class TaskTypes
     /// Partially update an already existing custom task type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsTaskTypesTaskType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TaskTypesPatchC3E0417BError"/> when the server returns an error response.</exception>
@@ -181,7 +182,7 @@ public sealed class TaskTypes
     /// Create a new custom task types
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsTaskTypesTaskType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TaskTypesPost49D8Fca6Error"/> when the server returns an error response.</exception>
@@ -214,7 +215,7 @@ public sealed class TaskTypes
     /// Update an already existing custom task type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsTaskTypesTaskType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TaskTypesPut85Cd258CError"/> when the server returns an error response.</exception>

@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 using Act.Models.Enums;
 
@@ -99,4 +101,54 @@ public record ActWebApiModelsUsersNewUser
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsUsersNewUser? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Username.ValueEquals(other.Username)
+            && Password.ValueEquals(other.Password)
+            && FirstName.ValueEquals(other.FirstName)
+            && MiddleName.ValueEquals(other.MiddleName)
+            && LastName.ValueEquals(other.LastName)
+            && NamePrefix.ValueEquals(other.NamePrefix)
+            && NameSuffix.ValueEquals(other.NameSuffix)
+            && FullName.ValueEquals(other.FullName)
+            && Salutation.ValueEquals(other.Salutation)
+            && RoleName.ValueEquals(other.RoleName)
+            && Status.ValueEquals(other.Status)
+            && MustChangePassword.ValueEquals(other.MustChangePassword)
+            && CanChangePassword.ValueEquals(other.CanChangePassword)
+            && PasswordExpires.ValueEquals(other.PasswordExpires)
+            && Permissions.ValueEquals(other.Permissions)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Username);
+        hash.AddValue(Password);
+        hash.AddValue(FirstName);
+        hash.AddValue(MiddleName);
+        hash.AddValue(LastName);
+        hash.AddValue(NamePrefix);
+        hash.AddValue(NameSuffix);
+        hash.AddValue(FullName);
+        hash.AddValue(Salutation);
+        hash.AddValue(RoleName);
+        hash.AddValue(Status);
+        hash.AddValue(MustChangePassword);
+        hash.AddValue(CanChangePassword);
+        hash.AddValue(PasswordExpires);
+        hash.AddValue(Permissions);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

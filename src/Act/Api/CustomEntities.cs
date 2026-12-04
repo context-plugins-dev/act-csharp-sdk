@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class CustomEntities
     /// Delete an existing custom entity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CustomEntitiesDeleteB426Ab4BError"/> when the server returns an error response.</exception>
-    public Task<object> CustomEntitiesDeleteB426Ab4B(CustomEntitiesDeleteB426Ab4BRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> CustomEntitiesDeleteB426Ab4B(CustomEntitiesDeleteB426Ab4BRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class CustomEntities
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             CustomEntitiesDeleteB426Ab4BError.Response,
             AuthScheme.None,
             requestOptions,
@@ -54,7 +55,7 @@ public sealed class CustomEntities
     /// Get all custom entity data matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsCustomEntity"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CustomEntitiesGet534E3316Error"/> when the server returns an error response.</exception>
@@ -78,7 +79,7 @@ public sealed class CustomEntities
     /// Get a specific custom entity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsCustomEntity"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CustomEntitiesGetE50407CcError"/> when the server returns an error response.</exception>
@@ -102,7 +103,7 @@ public sealed class CustomEntities
     /// Create a new custom entity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsCustomEntity"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CustomEntitiesPost4Be499F1Error"/> when the server returns an error response.</exception>
@@ -126,7 +127,7 @@ public sealed class CustomEntities
     /// Create a new custom entity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsCustomEntity"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CustomEntitiesPutE2Ee1D22Error"/> when the server returns an error response.</exception>

@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// WebhookRequest action on the monitored table.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TriggerEvent>))]
-public sealed record TriggerEvent : OpenStringEnum<TriggerEvent>
+public sealed class TriggerEvent : OpenStringEnum<TriggerEvent>
 {
     private TriggerEvent(string value) : base(value)
     {

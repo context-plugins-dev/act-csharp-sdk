@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class WebhooksApi
     /// Continue a suspended webhook
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WebhooksContinue511537A0Error"/> when the server returns an error response.</exception>
-    public Task<object> WebhooksContinue511537A0(WebhooksContinue511537A0Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> WebhooksContinue511537A0(WebhooksContinue511537A0Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class WebhooksApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             WebhooksContinue511537A0Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -54,11 +55,11 @@ public sealed class WebhooksApi
     /// Delete an existing webhook
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WebhooksDelete649F8293Error"/> when the server returns an error response.</exception>
-    public Task<object> WebhooksDelete649F8293(WebhooksDelete649F8293Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> WebhooksDelete649F8293(WebhooksDelete649F8293Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -68,7 +69,7 @@ public sealed class WebhooksApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             WebhooksDelete649F8293Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -77,7 +78,7 @@ public sealed class WebhooksApi
     /// <summary>
     /// Get all webhooks matching an (optional) OData query
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsWebHooksRegistrationViewModel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WebhooksGet3F017Bc6Error"/> when the server returns an error response.</exception>
@@ -100,7 +101,7 @@ public sealed class WebhooksApi
     /// Get a specific webhook
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsWebHooksRegistrationViewModel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WebhooksGet8857Fc56Error"/> when the server returns an error response.</exception>
@@ -124,7 +125,7 @@ public sealed class WebhooksApi
     /// Update (Partial) an already existing webhook
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsWebHooksRegistrationViewModel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WebhooksPatchB8C243E8Error"/> when the server returns an error response.</exception>
@@ -157,7 +158,7 @@ public sealed class WebhooksApi
     /// Create a webhook
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsWebHooksRegistrationViewModel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WebhooksPostEe3Ccfa8Error"/> when the server returns an error response.</exception>
@@ -189,7 +190,7 @@ public sealed class WebhooksApi
     /// <summary>
     /// Update the current user's registrations with a new token
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsWebHooksRegistrationViewModel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WebhooksPutTokenResetC1A718D3Error"/> when the server returns an error response.</exception>
@@ -212,7 +213,7 @@ public sealed class WebhooksApi
     /// Update a webhook
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsWebHooksRegistrationViewModel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WebhooksPut20B03A3CError"/> when the server returns an error response.</exception>
@@ -245,11 +246,11 @@ public sealed class WebhooksApi
     /// Suspend webhook
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="WebhooksSuspendA12B132DError"/> when the server returns an error response.</exception>
-    public Task<object> WebhooksSuspendA12B132D(WebhooksSuspendA12B132DRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> WebhooksSuspendA12B132D(WebhooksSuspendA12B132DRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -259,7 +260,7 @@ public sealed class WebhooksApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             WebhooksSuspendA12B132DError.Response,
             AuthScheme.None,
             requestOptions,

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class Tasks
     /// Disassociate a task from a contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksDeleteAssociatedTasksFromContactB922C336Error"/> when the server returns an error response.</exception>
-    public Task<object> TasksDeleteAssociatedTasksFromContactB922C336(TasksDeleteAssociatedTasksFromContactB922C336Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> TasksDeleteAssociatedTasksFromContactB922C336(TasksDeleteAssociatedTasksFromContactB922C336Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class Tasks
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             TasksDeleteAssociatedTasksFromContactB922C336Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -54,11 +55,11 @@ public sealed class Tasks
     /// UnclearTasks an activity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksDeleteClearTask3Dc85A04Error"/> when the server returns an error response.</exception>
-    public Task<object> TasksDeleteClearTask3Dc85A04(TasksDeleteClearTask3Dc85A04Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> TasksDeleteClearTask3Dc85A04(TasksDeleteClearTask3Dc85A04Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -68,7 +69,7 @@ public sealed class Tasks
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             TasksDeleteClearTask3Dc85A04Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -78,11 +79,11 @@ public sealed class Tasks
     /// UnclearTasks a cleared task
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksDeleteClearTaskE382B558Error"/> when the server returns an error response.</exception>
-    public Task<object> TasksDeleteClearTaskE382B558(TasksDeleteClearTaskE382B558Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> TasksDeleteClearTaskE382B558(TasksDeleteClearTaskE382B558Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -92,7 +93,7 @@ public sealed class Tasks
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             FormUrlEncodedRequest.Create(new Param("tasks", request.Tasks)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             TasksDeleteClearTaskE382B558Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -102,14 +103,14 @@ public sealed class Tasks
     /// Delete an existing recurring tasks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksDeleteRecurringTasks82Deae6FError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// This will not remove activities that were part of the series and were rescheduled.
     /// </remarks>
-    public Task<object> TasksDeleteRecurringTasks82Deae6F(TasksDeleteRecurringTasks82Deae6FRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> TasksDeleteRecurringTasks82Deae6F(TasksDeleteRecurringTasks82Deae6FRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -119,7 +120,7 @@ public sealed class Tasks
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             TasksDeleteRecurringTasks82Deae6FError.Response,
             AuthScheme.None,
             requestOptions,
@@ -129,11 +130,11 @@ public sealed class Tasks
     /// Delete an existing task
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksDeleteTask79C0B39FError"/> when the server returns an error response.</exception>
-    public Task<object> TasksDeleteTask79C0B39F(TasksDeleteTask79C0B39FRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> TasksDeleteTask79C0B39F(TasksDeleteTask79C0B39FRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -143,7 +144,7 @@ public sealed class Tasks
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             TasksDeleteTask79C0B39FError.Response,
             AuthScheme.None,
             requestOptions,
@@ -153,11 +154,11 @@ public sealed class Tasks
     /// Delete an existing task
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksDeleteTasks1Fef77B8Error"/> when the server returns an error response.</exception>
-    public Task<object> TasksDeleteTasks1Fef77B8(TasksDeleteTasks1Fef77B8Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> TasksDeleteTasks1Fef77B8(TasksDeleteTasks1Fef77B8Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -167,7 +168,7 @@ public sealed class Tasks
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             FormUrlEncodedRequest.Create(new Param("tasks", request.Tasks)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             TasksDeleteTasks1Fef77B8Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -177,7 +178,7 @@ public sealed class Tasks
     /// Get tasks associations with a given company…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsActivitiesActivityOccurrence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksGetAssociatedTasksFromCompanyEb48D54FError"/> when the server returns an error response.</exception>
@@ -201,7 +202,7 @@ public sealed class Tasks
     /// Get all tasks that are associated with a given contact and matching an…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsActivitiesActivityOccurrence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksGetAssociatedTasksFromContact416Bb7A5Error"/> when the server returns an error response.</exception>
@@ -225,7 +226,7 @@ public sealed class Tasks
     /// Get all tasks that are associated with a given contact and matching an…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsActivitiesActivityOccurrence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksGetAssociatedTasksFromGroupDcedde6DError"/> when the server returns an error response.</exception>
@@ -249,7 +250,7 @@ public sealed class Tasks
     /// Get all tasks that are associated with a given opportunity and matching an…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsActivitiesActivityOccurrence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksGetAssociatedTasksFromOpportunityA2697D87Error"/> when the server returns an error response.</exception>
@@ -273,11 +274,11 @@ public sealed class Tasks
     /// Get all recurring tasks matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsActivitiesActivitySeries"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksGetRecurringTasks662Bb41BError"/> when the server returns an error response.</exception>
-    public Task<IReadOnlyList<ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi>> TasksGetRecurringTasks662Bb41B(TasksGetRecurringTasks662Bb41BRequest request,
+    public Task<IReadOnlyList<ActWebApiModelsActivitiesActivitySeries>> TasksGetRecurringTasks662Bb41B(TasksGetRecurringTasks662Bb41BRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -291,7 +292,7 @@ public sealed class Tasks
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi>>(),
+            JsonResponse.Create<IReadOnlyList<ActWebApiModelsActivitiesActivitySeries>>(),
             TasksGetRecurringTasks662Bb41BError.Response,
             AuthScheme.None,
             requestOptions,
@@ -301,11 +302,11 @@ public sealed class Tasks
     /// Get a specific recurring tasks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivitySeries"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksGetRecurringTasks6D8Fb44EError"/> when the server returns an error response.</exception>
-    public Task<ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi> TasksGetRecurringTasks6D8Fb44E(TasksGetRecurringTasks6D8Fb44ERequest request,
+    public Task<ActWebApiModelsActivitiesActivitySeries> TasksGetRecurringTasks6D8Fb44E(TasksGetRecurringTasks6D8Fb44ERequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -315,7 +316,7 @@ public sealed class Tasks
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi>(),
+            JsonResponse.Create<ActWebApiModelsActivitiesActivitySeries>(),
             TasksGetRecurringTasks6D8Fb44EError.Response,
             AuthScheme.None,
             requestOptions,
@@ -325,7 +326,7 @@ public sealed class Tasks
     /// Gets the current alarm state for a set of activities the client is tracking…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesAlarmedActivityChanges"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksGetTaskAlarmUpdates31784C81Error"/> when the server returns an error response.</exception>
@@ -348,7 +349,7 @@ public sealed class Tasks
     /// <summary>
     /// Gets all currently alarmed activities for the logged-in user
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsActivitiesAlarmedActivity"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksGetTaskAlarmsE7125A25Error"/> when the server returns an error response.</exception>
@@ -370,7 +371,7 @@ public sealed class Tasks
     /// <summary>
     /// Get all activity priorities
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivityPriority"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksGetTaskPriorities7082F9FfError"/> when the server returns an error response.</exception>
@@ -393,7 +394,7 @@ public sealed class Tasks
     /// Get all task matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsActivitiesActivityOccurrence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksGetTasks82532732Error"/> when the server returns an error response.</exception>
@@ -417,7 +418,7 @@ public sealed class Tasks
     /// Get a a list of task matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsActivitiesActivityOccurrence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksGetTasks95690A14Error"/> when the server returns an error response.</exception>
@@ -441,7 +442,7 @@ public sealed class Tasks
     /// Get a specific tasks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivityOccurrence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksGetTasksA7Ae9362Error"/> when the server returns an error response.</exception>
@@ -465,11 +466,11 @@ public sealed class Tasks
     /// Partially update an already existing recurring tasks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivitySeries"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPatchRecurringTasksAe95Dd6CError"/> when the server returns an error response.</exception>
-    public Task<ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi> TasksPatchRecurringTasksAe95Dd6C(TasksPatchRecurringTasksAe95Dd6CRequest request,
+    public Task<ActWebApiModelsActivitiesActivitySeries> TasksPatchRecurringTasksAe95Dd6C(TasksPatchRecurringTasksAe95Dd6CRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -520,7 +521,7 @@ public sealed class Tasks
                 new Param("contacts", request.Contacts),
                 new Param("groups", request.Groups),
                 new Param("opportunities", request.Opportunities)),
-            JsonResponse.Create<ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi>(),
+            JsonResponse.Create<ActWebApiModelsActivitiesActivitySeries>(),
             TasksPatchRecurringTasksAe95Dd6CError.Response,
             AuthScheme.None,
             requestOptions,
@@ -530,7 +531,7 @@ public sealed class Tasks
     /// Partially update an existing tasks (Recur Spec will be ignored)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivityOccurrence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPatchTasks419Eca90Error"/> when the server returns an error response.</exception>
@@ -596,11 +597,11 @@ public sealed class Tasks
     /// Create a new recurring tasks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivitySeries"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPostRecurringTask6D08C5A4Error"/> when the server returns an error response.</exception>
-    public Task<ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi> TasksPostRecurringTask6D08C5A4(TasksPostRecurringTask6D08C5A4Request request,
+    public Task<ActWebApiModelsActivitiesActivitySeries> TasksPostRecurringTask6D08C5A4(TasksPostRecurringTask6D08C5A4Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -651,7 +652,7 @@ public sealed class Tasks
                 new Param("contacts", request.Contacts),
                 new Param("groups", request.Groups),
                 new Param("opportunities", request.Opportunities)),
-            JsonResponse.Create<ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi>(),
+            JsonResponse.Create<ActWebApiModelsActivitiesActivitySeries>(),
             TasksPostRecurringTask6D08C5A4Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -661,7 +662,7 @@ public sealed class Tasks
     /// Create a new task on behalf of (ScheduleFor)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivityOccurrence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPostScheduledForActivity8C8B84E3Error"/> when the server returns an error response.</exception>
@@ -727,7 +728,7 @@ public sealed class Tasks
     /// Create a new tasks (Recur Spec will be ignored)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivityOccurrence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPostTasks87E31868Error"/> when the server returns an error response.</exception>
@@ -793,7 +794,7 @@ public sealed class Tasks
     /// Associate the contact (if it is not already present) to an task
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivityOccurrence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPutAssociatedTasksFromContact70092312Error"/> when the server returns an error response.</exception>
@@ -816,11 +817,11 @@ public sealed class Tasks
     /// <summary>
     /// Clears all alarms for the current user
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPutClearAllTaskAlarmsBfab9D20Error"/> when the server returns an error response.</exception>
-    public Task<object> TasksPutClearAllTaskAlarmsBfab9D20(RequestOptions? requestOptions = null,
+    public Task<IReadOnlyDictionary<string, JsonElement>> TasksPutClearAllTaskAlarmsBfab9D20(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/api/tasks/clear-all-alarms"),
@@ -829,7 +830,7 @@ public sealed class Tasks
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             TasksPutClearAllTaskAlarmsBfab9D20Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -839,11 +840,11 @@ public sealed class Tasks
     /// Clears alarms for the specified activities
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPutClearTaskAlarmsMulti6D1600DdError"/> when the server returns an error response.</exception>
-    public Task<object> TasksPutClearTaskAlarmsMulti6D1600Dd(TasksPutClearTaskAlarmsMulti6D1600DdRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> TasksPutClearTaskAlarmsMulti6D1600Dd(TasksPutClearTaskAlarmsMulti6D1600DdRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -853,7 +854,7 @@ public sealed class Tasks
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             FormUrlEncodedRequest.Create(new Param("ids", request.Ids)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             TasksPutClearTaskAlarmsMulti6D1600DdError.Response,
             AuthScheme.None,
             requestOptions,
@@ -863,7 +864,7 @@ public sealed class Tasks
     /// Clears the alarm for a single task.
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesClearActivity"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPutClearTaskAlarmsA1Bc070FError"/> when the server returns an error response.</exception>
@@ -887,7 +888,7 @@ public sealed class Tasks
     /// History a list of task
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesClearActivity"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPutClearTask0212212AError"/> when the server returns an error response.</exception>
@@ -914,7 +915,7 @@ public sealed class Tasks
     /// History a task
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesClearActivity"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPutClearTask4Bc27298Error"/> when the server returns an error response.</exception>
@@ -938,7 +939,7 @@ public sealed class Tasks
     /// Duplicate a list of task
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsActivitiesActivityOccurrence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPutDuplicateTasks207483BeError"/> when the server returns an error response.</exception>
@@ -962,7 +963,7 @@ public sealed class Tasks
     /// Duplicate task
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsActivitiesActivityOccurrence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPutDuplicateTasks315F2Fb1Error"/> when the server returns an error response.</exception>
@@ -985,11 +986,11 @@ public sealed class Tasks
     /// <summary>
     /// Marks all active snoozes as read for the current user
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPutMarkAllTaskSnoozeAlarmsRead25Db106BError"/> when the server returns an error response.</exception>
-    public Task<object> TasksPutMarkAllTaskSnoozeAlarmsRead25Db106B(RequestOptions? requestOptions = null,
+    public Task<IReadOnlyDictionary<string, JsonElement>> TasksPutMarkAllTaskSnoozeAlarmsRead25Db106B(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/api/tasks/alarms/mark-all-snooze-read"),
@@ -998,7 +999,7 @@ public sealed class Tasks
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             TasksPutMarkAllTaskSnoozeAlarmsRead25Db106BError.Response,
             AuthScheme.None,
             requestOptions,
@@ -1008,11 +1009,11 @@ public sealed class Tasks
     /// Marks active snoozes as read for the specified activities
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86Error"/> when the server returns an error response.</exception>
-    public Task<object> TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86(TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86(TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1022,7 +1023,7 @@ public sealed class Tasks
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             FormUrlEncodedRequest.Create(new Param("activityIds", request.ActivityIds)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             TasksPutMarkTaskSnoozeAlarmsRead3A2Bcc86Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -1032,11 +1033,11 @@ public sealed class Tasks
     /// Update an already existing recurring tasks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivitySeries"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPutRecurringTask0777Aa11Error"/> when the server returns an error response.</exception>
-    public Task<ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi> TasksPutRecurringTask0777Aa11(TasksPutRecurringTask0777Aa11Request request,
+    public Task<ActWebApiModelsActivitiesActivitySeries> TasksPutRecurringTask0777Aa11(TasksPutRecurringTask0777Aa11Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1087,7 +1088,7 @@ public sealed class Tasks
                 new Param("contacts", request.Contacts),
                 new Param("groups", request.Groups),
                 new Param("opportunities", request.Opportunities)),
-            JsonResponse.Create<ActWebApiModelsActivitiesActivitySeriesActWebApiTasksApi>(),
+            JsonResponse.Create<ActWebApiModelsActivitiesActivitySeries>(),
             TasksPutRecurringTask0777Aa11Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -1097,11 +1098,11 @@ public sealed class Tasks
     /// Modify an existing task on behalf of (ScheduleFor)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPutScheduledForActivity625FbbdcError"/> when the server returns an error response.</exception>
-    public Task<object> TasksPutScheduledForActivity625Fbbdc(TasksPutScheduledForActivity625FbbdcRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> TasksPutScheduledForActivity625Fbbdc(TasksPutScheduledForActivity625FbbdcRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1111,7 +1112,7 @@ public sealed class Tasks
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             TasksPutScheduledForActivity625FbbdcError.Response,
             AuthScheme.None,
             requestOptions,
@@ -1121,11 +1122,11 @@ public sealed class Tasks
     /// Snoozes the alarms for the specified activities
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPutSnoozeTaskAlarms0Badf053Error"/> when the server returns an error response.</exception>
-    public Task<object> TasksPutSnoozeTaskAlarms0Badf053(TasksPutSnoozeTaskAlarms0Badf053Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> TasksPutSnoozeTaskAlarms0Badf053(TasksPutSnoozeTaskAlarms0Badf053Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1137,7 +1138,7 @@ public sealed class Tasks
             FormUrlEncodedRequest.Create(
                 new Param("activityIds", request.ActivityIds),
                 new Param("snoozeMinutes", request.SnoozeMinutes)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             TasksPutSnoozeTaskAlarms0Badf053Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -1147,7 +1148,7 @@ public sealed class Tasks
     /// Update an already existing task (Recur Spec will be ignored)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsActivitiesActivityOccurrence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TasksPutTasksF1B2C288Error"/> when the server returns an error response.</exception>

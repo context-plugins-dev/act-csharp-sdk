@@ -11,7 +11,7 @@ Accessor: `client.Users` · Source: `src/Act/Api/Users.cs` · 17 operations
 - **Signature**: `UsersDelete3C7F08Ed(UsersDelete3C7F08EdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Query params (wire ← C#)**: `reassignTo` ← `ReassignTo`, `removeContact` ← `RemoveContact`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<UsersDelete3C7F08EdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -24,7 +24,7 @@ Accessor: `client.Users` · Source: `src/Act/Api/Users.cs` · 17 operations
 
 - **Signature**: `UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07(UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -37,7 +37,7 @@ Accessor: `client.Users` · Source: `src/Act/Api/Users.cs` · 17 operations
 
 - **Signature**: `UsersDeleteAndContact6643F4Aa(UsersDeleteAndContact6643F4AaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<UsersDeleteAndContact6643F4AaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -209,7 +209,7 @@ Accessor: `client.Users` · Source: `src/Act/Api/Users.cs` · 17 operations
 
 - **Signature**: `UsersPutAnalyticConfigurationViewDefinitions676A59Fa(UsersPutAnalyticConfigurationViewDefinitions676A59FaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<UsersPutAnalyticConfigurationViewDefinitions676A59FaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -222,7 +222,7 @@ Accessor: `client.Users` · Source: `src/Act/Api/Users.cs` · 17 operations
 
 - **Signature**: `UsersPutOpportunityPipelineViewSettingsCb26E079(UsersPutOpportunityPipelineViewSettingsCb26E079Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `UserIdTemplate`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<UsersPutOpportunityPipelineViewSettingsCb26E079Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

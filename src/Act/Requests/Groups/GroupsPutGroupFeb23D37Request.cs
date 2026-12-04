@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using Act.Models;
 
 namespace Act.Requests.Groups;
@@ -68,14 +69,14 @@ public sealed record GroupsPutGroupFeb23D37Request
     /// <summary>
     /// The group address.
     /// </summary>
-    public ActWebApiModelsAddress1ActWebApiGroupsApi? Address { get; init; }
+    public ActWebApiModelsAddressVariantQsmirv? Address { get; init; }
 
     /// <summary>
     /// The record manager.
     /// </summary>
     public string? RecordManagerId { get; init; }
 
-    public IReadOnlyDictionary<string, object>? CustomFields { get; init; }
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, JsonElement>>? CustomFields { get; init; }
 
     public DateTimeOffset? Created { get; init; }
 

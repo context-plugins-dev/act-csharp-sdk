@@ -29,14 +29,14 @@ public record ActWebApiModelsWebHooksRegistrationViewModel
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("monitor")]
-    public Monitor1? Monitor { get; init; }
+    public MonitorActWebApiModelsWebHooksRegistrationViewModel? Monitor { get; init; }
 
     /// <summary>
     /// The action that will trigger the webhook.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("triggerEvent")]
-    public TriggerEvent1? TriggerEvent { get; init; }
+    public TriggerEventActWebApiModelsWebHooksRegistrationViewModel? TriggerEvent { get; init; }
 
     /// <summary>
     /// The entity name that the webhook will monitor and raise events for.

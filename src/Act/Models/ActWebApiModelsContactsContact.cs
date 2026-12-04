@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -238,7 +240,7 @@ public record ActWebApiModelsContactsContact
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("businessAddress")]
-    public ActWebApiModelsAddress6? BusinessAddress { get; init; }
+    public ActWebApiModelsAddressActWebApiModelsContactsContactVariantHnjfvw? BusinessAddress { get; init; }
 
     /// <summary>
     /// The contact's business phone number.
@@ -329,7 +331,7 @@ public record ActWebApiModelsContactsContact
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("homeAddress")]
-    public ActWebApiModelsAddress1? HomeAddress { get; init; }
+    public ActWebApiModelsAddressActWebApiModelsContactsContact? HomeAddress { get; init; }
 
     /// <summary>
     /// The contact's home phone number.
@@ -446,7 +448,11 @@ public record ActWebApiModelsContactsContact
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("customFields")]
-    public IReadOnlyDictionary<string, object>? CustomFields { get; init; }
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, JsonElement>>? CustomFields
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("created")]
@@ -466,4 +472,164 @@ public record ActWebApiModelsContactsContact
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsContactsContact? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && IdStatus.ValueEquals(other.IdStatus)
+            && IsUser.ValueEquals(other.IsUser)
+            && Company.ValueEquals(other.Company)
+            && Department.ValueEquals(other.Department)
+            && CompanyId.ValueEquals(other.CompanyId)
+            && ContactType.ValueEquals(other.ContactType)
+            && NamePrefix.ValueEquals(other.NamePrefix)
+            && FirstName.ValueEquals(other.FirstName)
+            && MiddleName.ValueEquals(other.MiddleName)
+            && LastName.ValueEquals(other.LastName)
+            && NameSuffix.ValueEquals(other.NameSuffix)
+            && FullName.ValueEquals(other.FullName)
+            && IsFavorite.ValueEquals(other.IsFavorite)
+            && IsImported.ValueEquals(other.IsImported)
+            && ImportDate.ValueEquals(other.ImportDate)
+            && IsPrivate.ValueEquals(other.IsPrivate)
+            && Acl.ValueEquals(other.Acl)
+            && LastResults.ValueEquals(other.LastResults)
+            && LastEmail.ValueEquals(other.LastEmail)
+            && LastAttempt.ValueEquals(other.LastAttempt)
+            && LastReach.ValueEquals(other.LastReach)
+            && LastMeeting.ValueEquals(other.LastMeeting)
+            && LastLetterSent.ValueEquals(other.LastLetterSent)
+            && MessengerId.ValueEquals(other.MessengerId)
+            && ReferredBy.ValueEquals(other.ReferredBy)
+            && Salutation.ValueEquals(other.Salutation)
+            && JobTitle.ValueEquals(other.JobTitle)
+            && AmaScore.ValueEquals(other.AmaScore)
+            && EmailAddress.ValueEquals(other.EmailAddress)
+            && AltEmailAddress.ValueEquals(other.AltEmailAddress)
+            && PersonalEmailAddress.ValueEquals(other.PersonalEmailAddress)
+            && Website.ValueEquals(other.Website)
+            && Birthday.ValueEquals(other.Birthday)
+            && BusinessAddress.ValueEquals(other.BusinessAddress)
+            && BusinessPhone.ValueEquals(other.BusinessPhone)
+            && BusinessExtension.ValueEquals(other.BusinessExtension)
+            && BusinessCountryCode.ValueEquals(other.BusinessCountryCode)
+            && BusinessMaskFormat.ValueEquals(other.BusinessMaskFormat)
+            && MobilePhone.ValueEquals(other.MobilePhone)
+            && MobileExtension.ValueEquals(other.MobileExtension)
+            && MobileCountryCode.ValueEquals(other.MobileCountryCode)
+            && MobileMaskFormat.ValueEquals(other.MobileMaskFormat)
+            && FaxPhone.ValueEquals(other.FaxPhone)
+            && FaxExtension.ValueEquals(other.FaxExtension)
+            && FaxCountryCode.ValueEquals(other.FaxCountryCode)
+            && FaxMaskFormat.ValueEquals(other.FaxMaskFormat)
+            && HomeAddress.ValueEquals(other.HomeAddress)
+            && HomePhone.ValueEquals(other.HomePhone)
+            && HomeExtension.ValueEquals(other.HomeExtension)
+            && HomeCountryCode.ValueEquals(other.HomeCountryCode)
+            && HomeMaskFormat.ValueEquals(other.HomeMaskFormat)
+            && AlternatePhone.ValueEquals(other.AlternatePhone)
+            && AlternateExtension.ValueEquals(other.AlternateExtension)
+            && AlternateCountryCode.ValueEquals(other.AlternateCountryCode)
+            && AlternateMaskFormat.ValueEquals(other.AlternateMaskFormat)
+            && PagerPhone.ValueEquals(other.PagerPhone)
+            && PagerExtension.ValueEquals(other.PagerExtension)
+            && PagerCountryCode.ValueEquals(other.PagerCountryCode)
+            && PagerMaskFormat.ValueEquals(other.PagerMaskFormat)
+            && AemOptOut.ValueEquals(other.AemOptOut)
+            && AemBounceBack.ValueEquals(other.AemBounceBack)
+            && RecordManagerId.ValueEquals(other.RecordManagerId)
+            && QuickbooksId.ValueEquals(other.QuickbooksId)
+            && NylasContactId.ValueEquals(other.NylasContactId)
+            && CustomFields.ValueEquals(other.CustomFields)
+            && Created.ValueEquals(other.Created)
+            && Edited.ValueEquals(other.Edited)
+            && EditedBy.ValueEquals(other.EditedBy)
+            && RecordManager.ValueEquals(other.RecordManager)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(IdStatus);
+        hash.AddValue(IsUser);
+        hash.AddValue(Company);
+        hash.AddValue(Department);
+        hash.AddValue(CompanyId);
+        hash.AddValue(ContactType);
+        hash.AddValue(NamePrefix);
+        hash.AddValue(FirstName);
+        hash.AddValue(MiddleName);
+        hash.AddValue(LastName);
+        hash.AddValue(NameSuffix);
+        hash.AddValue(FullName);
+        hash.AddValue(IsFavorite);
+        hash.AddValue(IsImported);
+        hash.AddValue(ImportDate);
+        hash.AddValue(IsPrivate);
+        hash.AddValue(Acl);
+        hash.AddValue(LastResults);
+        hash.AddValue(LastEmail);
+        hash.AddValue(LastAttempt);
+        hash.AddValue(LastReach);
+        hash.AddValue(LastMeeting);
+        hash.AddValue(LastLetterSent);
+        hash.AddValue(MessengerId);
+        hash.AddValue(ReferredBy);
+        hash.AddValue(Salutation);
+        hash.AddValue(JobTitle);
+        hash.AddValue(AmaScore);
+        hash.AddValue(EmailAddress);
+        hash.AddValue(AltEmailAddress);
+        hash.AddValue(PersonalEmailAddress);
+        hash.AddValue(Website);
+        hash.AddValue(Birthday);
+        hash.AddValue(BusinessAddress);
+        hash.AddValue(BusinessPhone);
+        hash.AddValue(BusinessExtension);
+        hash.AddValue(BusinessCountryCode);
+        hash.AddValue(BusinessMaskFormat);
+        hash.AddValue(MobilePhone);
+        hash.AddValue(MobileExtension);
+        hash.AddValue(MobileCountryCode);
+        hash.AddValue(MobileMaskFormat);
+        hash.AddValue(FaxPhone);
+        hash.AddValue(FaxExtension);
+        hash.AddValue(FaxCountryCode);
+        hash.AddValue(FaxMaskFormat);
+        hash.AddValue(HomeAddress);
+        hash.AddValue(HomePhone);
+        hash.AddValue(HomeExtension);
+        hash.AddValue(HomeCountryCode);
+        hash.AddValue(HomeMaskFormat);
+        hash.AddValue(AlternatePhone);
+        hash.AddValue(AlternateExtension);
+        hash.AddValue(AlternateCountryCode);
+        hash.AddValue(AlternateMaskFormat);
+        hash.AddValue(PagerPhone);
+        hash.AddValue(PagerExtension);
+        hash.AddValue(PagerCountryCode);
+        hash.AddValue(PagerMaskFormat);
+        hash.AddValue(AemOptOut);
+        hash.AddValue(AemBounceBack);
+        hash.AddValue(RecordManagerId);
+        hash.AddValue(QuickbooksId);
+        hash.AddValue(NylasContactId);
+        hash.AddValue(CustomFields);
+        hash.AddValue(Created);
+        hash.AddValue(Edited);
+        hash.AddValue(EditedBy);
+        hash.AddValue(RecordManager);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

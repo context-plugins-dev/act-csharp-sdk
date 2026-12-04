@@ -15,7 +15,7 @@ public sealed record DocumentsGetByGroupEe07Fd6ERequest
     /// <summary>
     /// Filtering based on associations: 0 = All associations, 1 = Company associations, 2 = Company contact associations.
     /// </summary>
-    public ShowFor1? ShowFor { get; init; }
+    public ShowForDocumentsGetByGroupEe07Fd6E? ShowFor { get; init; }
 
     /// <summary>
     /// Specifics different formats that the API can convert the details ((RichText (Default), PlainText, and HyperText).

@@ -10,7 +10,7 @@ Accessor: `client.Companies` · Source: `src/Act/Api/Companies.cs` · 23 operati
 
 - **Signature**: `CompaniesDeleteAssociatedCompaniesFromContactE46F5427(CompaniesDeleteAssociatedCompaniesFromContactE46F5427Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<CompaniesDeleteAssociatedCompaniesFromContactE46F5427Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -23,7 +23,7 @@ Accessor: `client.Companies` · Source: `src/Act/Api/Companies.cs` · 23 operati
 
 - **Signature**: `CompaniesDeleteAssociatedCompaniesFromContactF2Baec23(CompaniesDeleteAssociatedCompaniesFromContactF2Baec23Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`, `CompanyId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<CompaniesDeleteAssociatedCompaniesFromContactF2Baec23Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -36,7 +36,7 @@ Accessor: `client.Companies` · Source: `src/Act/Api/Companies.cs` · 23 operati
 
 - **Signature**: `CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037(CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `OpportunityId`, `CompanyId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,7 +49,7 @@ Accessor: `client.Companies` · Source: `src/Act/Api/Companies.cs` · 23 operati
 
 - **Signature**: `CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000(CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `OpportunityId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,7 +62,7 @@ Accessor: `client.Companies` · Source: `src/Act/Api/Companies.cs` · 23 operati
 
 - **Signature**: `CompaniesDeleteCompanyB5D7C6B0(CompaniesDeleteCompanyB5D7C6B0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CompanyId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<CompaniesDeleteCompanyB5D7C6B0Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -204,9 +204,9 @@ Accessor: `client.Companies` · Source: `src/Act/Api/Companies.cs` · 23 operati
 | Type | Source |
 | --- | --- |
 | `CompaniesPatchCompany316D8304Request` | `src/Act/Requests/Companies/CompaniesPatchCompany316D8304Request.cs` |
-| `ActWebApiModelsAddress2` | `src/Act/Models/ActWebApiModelsAddress2.cs` |
-| `ActWebApiModelsAddress3` | `src/Act/Models/ActWebApiModelsAddress3.cs` |
-| `ActWebApiModelsAddress4` | `src/Act/Models/ActWebApiModelsAddress4.cs` |
+| `ActWebApiModelsAddressVariantSuwimi` | `src/Act/Models/ActWebApiModelsAddressVariantSuwimi.cs` |
+| `ActWebApiModelsAddressVariantWxdvxv` | `src/Act/Models/ActWebApiModelsAddressVariantWxdvxv.cs` |
+| `ActWebApiModelsAddressVariantUbgfaa` | `src/Act/Models/ActWebApiModelsAddressVariantUbgfaa.cs` |
 | `ActWebApiModelsCompaniesCompany` | `src/Act/Models/ActWebApiModelsCompaniesCompany.cs` |
 | `CompaniesPatchCompany316D8304Error` | `src/Act/Errors/CompaniesPatchCompany316D8304Error.cs` |
 
@@ -220,9 +220,9 @@ Accessor: `client.Companies` · Source: `src/Act/Api/Companies.cs` · 23 operati
 | Type | Source |
 | --- | --- |
 | `CompaniesPostCompany6941Acd1Request` | `src/Act/Requests/Companies/CompaniesPostCompany6941Acd1Request.cs` |
-| `ActWebApiModelsAddress2` | `src/Act/Models/ActWebApiModelsAddress2.cs` |
-| `ActWebApiModelsAddress3` | `src/Act/Models/ActWebApiModelsAddress3.cs` |
-| `ActWebApiModelsAddress4` | `src/Act/Models/ActWebApiModelsAddress4.cs` |
+| `ActWebApiModelsAddressVariantSuwimi` | `src/Act/Models/ActWebApiModelsAddressVariantSuwimi.cs` |
+| `ActWebApiModelsAddressVariantWxdvxv` | `src/Act/Models/ActWebApiModelsAddressVariantWxdvxv.cs` |
+| `ActWebApiModelsAddressVariantUbgfaa` | `src/Act/Models/ActWebApiModelsAddressVariantUbgfaa.cs` |
 | `ActWebApiModelsCompaniesCompany` | `src/Act/Models/ActWebApiModelsCompaniesCompany.cs` |
 | `CompaniesPostCompany6941Acd1Error` | `src/Act/Errors/CompaniesPostCompany6941Acd1Error.cs` |
 
@@ -293,9 +293,9 @@ Accessor: `client.Companies` · Source: `src/Act/Api/Companies.cs` · 23 operati
 | Type | Source |
 | --- | --- |
 | `CompaniesPutCompanyA1350C65Request` | `src/Act/Requests/Companies/CompaniesPutCompanyA1350C65Request.cs` |
-| `ActWebApiModelsAddress2` | `src/Act/Models/ActWebApiModelsAddress2.cs` |
-| `ActWebApiModelsAddress3` | `src/Act/Models/ActWebApiModelsAddress3.cs` |
-| `ActWebApiModelsAddress4` | `src/Act/Models/ActWebApiModelsAddress4.cs` |
+| `ActWebApiModelsAddressVariantSuwimi` | `src/Act/Models/ActWebApiModelsAddressVariantSuwimi.cs` |
+| `ActWebApiModelsAddressVariantWxdvxv` | `src/Act/Models/ActWebApiModelsAddressVariantWxdvxv.cs` |
+| `ActWebApiModelsAddressVariantUbgfaa` | `src/Act/Models/ActWebApiModelsAddressVariantUbgfaa.cs` |
 | `ActWebApiModelsCompaniesCompany` | `src/Act/Models/ActWebApiModelsCompaniesCompany.cs` |
 | `CompaniesPutCompanyA1350C65Error` | `src/Act/Errors/CompaniesPutCompanyA1350C65Error.cs` |
 

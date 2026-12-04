@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// The criteria value will be represented by this datatype.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<DataTypeEnum>))]
-public sealed record DataTypeEnum : OpenStringEnum<DataTypeEnum>
+public sealed class DataTypeEnum : OpenStringEnum<DataTypeEnum>
 {
     private DataTypeEnum(string value) : base(value)
     {

@@ -48,7 +48,7 @@ public record ActWebApiModelsUtilitiesCulture
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("dateTimeFormat")]
-    public ActWebApiModelsUtilitiesDateFormat1? DateTimeFormat { get; init; }
+    public ActWebApiModelsUtilitiesDateFormatActWebApiModelsUtilitiesCulture? DateTimeFormat { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

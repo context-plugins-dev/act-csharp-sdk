@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class MetadataInfo
     /// Delete an existing drop-down list
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoDeleteDropDownList796D9B2DError"/> when the server returns an error response.</exception>
-    public Task<object> MetadataInfoDeleteDropDownList796D9B2D(MetadataInfoDeleteDropDownList796D9B2DRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> MetadataInfoDeleteDropDownList796D9B2D(MetadataInfoDeleteDropDownList796D9B2DRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class MetadataInfo
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             MetadataInfoDeleteDropDownList796D9B2DError.Response,
             AuthScheme.None,
             requestOptions,
@@ -54,11 +55,11 @@ public sealed class MetadataInfo
     /// Delete an existing field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoDeleteField96Acdbd0Error"/> when the server returns an error response.</exception>
-    public Task<object> MetadataInfoDeleteField96Acdbd0(MetadataInfoDeleteField96Acdbd0Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> MetadataInfoDeleteField96Acdbd0(MetadataInfoDeleteField96Acdbd0Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -68,7 +69,7 @@ public sealed class MetadataInfo
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             MetadataInfoDeleteField96Acdbd0Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -78,11 +79,11 @@ public sealed class MetadataInfo
     /// Delete an existing custom table (custom entity), including any parent-link…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoDeleteTable98A5268EError"/> when the server returns an error response.</exception>
-    public Task<object> MetadataInfoDeleteTable98A5268E(MetadataInfoDeleteTable98A5268ERequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> MetadataInfoDeleteTable98A5268E(MetadataInfoDeleteTable98A5268ERequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -92,7 +93,7 @@ public sealed class MetadataInfo
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             MetadataInfoDeleteTable98A5268EError.Response,
             AuthScheme.None,
             requestOptions,
@@ -102,7 +103,7 @@ public sealed class MetadataInfo
     /// Get all available defined field data types for each Act! record type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMetaDataTypeCodesEnumTypes"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoGetAllowedDataTypesC0Bd5F64Error"/> when the server returns an error response.</exception>
@@ -125,7 +126,7 @@ public sealed class MetadataInfo
     /// <summary>
     /// Refresh metadata cache
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoGetCacheRefresh2B36A257Error"/> when the server returns an error response.</exception>
@@ -148,7 +149,7 @@ public sealed class MetadataInfo
     /// Get specific drop-down list
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsMetaDataPicklistsDropDownList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoGetDropDownListE02B587DError"/> when the server returns an error response.</exception>
@@ -171,7 +172,7 @@ public sealed class MetadataInfo
     /// <summary>
     /// Get all drop-down list matching an (optional) OData query
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMetaDataPicklistsDropDownList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoGetDropDownLists1C3E17D1Error"/> when the server returns an error response.</exception>
@@ -194,7 +195,7 @@ public sealed class MetadataInfo
     /// Gets a specific drop-down pick list item
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsMetaDataPicklistsDropDownPickListItem"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoGetDropDownPickListItemC1E8E2A4Error"/> when the server returns an error response.</exception>
@@ -218,7 +219,7 @@ public sealed class MetadataInfo
     /// Gets all drop-down pick list item(s)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMetaDataPicklistsDropDownPickListItem"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoGetDropDownPickListItems452A074FError"/> when the server returns an error response.</exception>
@@ -241,7 +242,7 @@ public sealed class MetadataInfo
     /// <summary>
     /// Get all entity matching an (optional) OData query
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMetaDataSchemaColumn"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoGetEntities76Edef77Error"/> when the server returns an error response.</exception>
@@ -264,7 +265,7 @@ public sealed class MetadataInfo
     /// Get a specific field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsMetaDataSchemaColumn"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoGetField43A47Ef1Error"/> when the server returns an error response.</exception>
@@ -288,7 +289,7 @@ public sealed class MetadataInfo
     /// Get all fields matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsMetaDataSchemaColumn"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoGetField76332063Error"/> when the server returns an error response.</exception>
@@ -312,7 +313,7 @@ public sealed class MetadataInfo
     /// Get a specific field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsMetaDataSchemaColumn"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoGetField92E2951AError"/> when the server returns an error response.</exception>
@@ -336,7 +337,7 @@ public sealed class MetadataInfo
     /// Get all fields matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMetaDataSchemaColumn"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoGetFields387Ca408Error"/> when the server returns an error response.</exception>
@@ -360,7 +361,7 @@ public sealed class MetadataInfo
     /// Get specific pick list
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsMetaDataPicklistsPickList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoGetPicklist0Eaac225Error"/> when the server returns an error response.</exception>
@@ -384,7 +385,7 @@ public sealed class MetadataInfo
     /// Get all pick list matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMetaDataPicklistsPickList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoGetPicklists8295Bdc6Error"/> when the server returns an error response.</exception>
@@ -407,7 +408,7 @@ public sealed class MetadataInfo
     /// <summary>
     /// Refresh metadata cache
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoPostCacheRefreshD813A0E2Error"/> when the server returns an error response.</exception>
@@ -430,7 +431,7 @@ public sealed class MetadataInfo
     /// Create a new drop-down list
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsMetaDataPicklistsDropDownList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoPostDropDownList15B36751Error"/> when the server returns an error response.</exception>
@@ -460,7 +461,7 @@ public sealed class MetadataInfo
     /// Create a new field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsMetaDataSchemaNewColumn"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoPostFieldAd1Fa9C5Error"/> when the server returns an error response.</exception>
@@ -499,7 +500,7 @@ public sealed class MetadataInfo
     /// Create a new custom table (custom entity), optionally linked to parent entities
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsMetaDataSchemaEntity"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoPostTable6Abdbd3AError"/> when the server returns an error response.</exception>
@@ -528,7 +529,7 @@ public sealed class MetadataInfo
     /// Update an already existing drop-down list
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsMetaDataPicklistsDropDownList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoPutDropDownList235230B0Error"/> when the server returns an error response.</exception>
@@ -561,7 +562,7 @@ public sealed class MetadataInfo
     /// Update an already existing field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsMetaDataSchemaColumn"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MetadataInfoPutFieldE8Fc57AbError"/> when the server returns an error response.</exception>

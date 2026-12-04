@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -86,7 +88,7 @@ public record ActWebApiModelsGroupsGroup
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("address")]
-    public ActWebApiModelsAddress1ActWebApiGroupsApi? Address { get; init; }
+    public ActWebApiModelsAddressVariantQsmirv? Address { get; init; }
 
     /// <summary>
     /// The record manager.
@@ -97,7 +99,11 @@ public record ActWebApiModelsGroupsGroup
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("customFields")]
-    public IReadOnlyDictionary<string, object>? CustomFields { get; init; }
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, JsonElement>>? CustomFields
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("created")]
@@ -117,4 +123,58 @@ public record ActWebApiModelsGroupsGroup
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsGroupsGroup? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && Contacts.ValueEquals(other.Contacts)
+            && ParentId.ValueEquals(other.ParentId)
+            && HasSubgroups.ValueEquals(other.HasSubgroups)
+            && HierarchyLevel.ValueEquals(other.HierarchyLevel)
+            && IsPrivate.ValueEquals(other.IsPrivate)
+            && Acl.ValueEquals(other.Acl)
+            && ImportDate.ValueEquals(other.ImportDate)
+            && Address.ValueEquals(other.Address)
+            && RecordManagerId.ValueEquals(other.RecordManagerId)
+            && CustomFields.ValueEquals(other.CustomFields)
+            && Created.ValueEquals(other.Created)
+            && Edited.ValueEquals(other.Edited)
+            && EditedBy.ValueEquals(other.EditedBy)
+            && RecordManager.ValueEquals(other.RecordManager)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(Contacts);
+        hash.AddValue(ParentId);
+        hash.AddValue(HasSubgroups);
+        hash.AddValue(HierarchyLevel);
+        hash.AddValue(IsPrivate);
+        hash.AddValue(Acl);
+        hash.AddValue(ImportDate);
+        hash.AddValue(Address);
+        hash.AddValue(RecordManagerId);
+        hash.AddValue(CustomFields);
+        hash.AddValue(Created);
+        hash.AddValue(Edited);
+        hash.AddValue(EditedBy);
+        hash.AddValue(RecordManager);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

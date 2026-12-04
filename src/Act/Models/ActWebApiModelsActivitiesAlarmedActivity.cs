@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -138,4 +139,60 @@ public record ActWebApiModelsActivitiesAlarmedActivity
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsActivitiesAlarmedActivity? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && ActivityId.ValueEquals(other.ActivityId)
+            && AccessorId.ValueEquals(other.AccessorId)
+            && Subject.ValueEquals(other.Subject)
+            && ActivityTypeId.ValueEquals(other.ActivityTypeId)
+            && ActivityTypeName.ValueEquals(other.ActivityTypeName)
+            && BannerColor.ValueEquals(other.BannerColor)
+            && StartTime.ValueEquals(other.StartTime)
+            && AlarmTime.ValueEquals(other.AlarmTime)
+            && Edited.ValueEquals(other.Edited)
+            && IsRecurring.ValueEquals(other.IsRecurring)
+            && ActivityPriorityId.ValueEquals(other.ActivityPriorityId)
+            && IsTimeless.ValueEquals(other.IsTimeless)
+            && IsUnreadSnooze.ValueEquals(other.IsUnreadSnooze)
+            && CanEdit.ValueEquals(other.CanEdit)
+            && CanGoTo.ValueEquals(other.CanGoTo)
+            && Companies.ValueEquals(other.Companies)
+            && Contacts.ValueEquals(other.Contacts)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(ActivityId);
+        hash.AddValue(AccessorId);
+        hash.AddValue(Subject);
+        hash.AddValue(ActivityTypeId);
+        hash.AddValue(ActivityTypeName);
+        hash.AddValue(BannerColor);
+        hash.AddValue(StartTime);
+        hash.AddValue(AlarmTime);
+        hash.AddValue(Edited);
+        hash.AddValue(IsRecurring);
+        hash.AddValue(ActivityPriorityId);
+        hash.AddValue(IsTimeless);
+        hash.AddValue(IsUnreadSnooze);
+        hash.AddValue(CanEdit);
+        hash.AddValue(CanGoTo);
+        hash.AddValue(Companies);
+        hash.AddValue(Contacts);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

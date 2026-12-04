@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -86,8 +87,58 @@ public record ActWebApiModelsNotesNote
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("attachment")]
-    public ActWebApiModelsAttachmentsAttachment2? Attachment { get; init; }
+    public ActWebApiModelsAttachmentsAttachmentVariantEvjgva? Attachment { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsNotesNote? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && RecordManager.ValueEquals(other.RecordManager)
+            && RecordManagerId.ValueEquals(other.RecordManagerId)
+            && CreateUserId.ValueEquals(other.CreateUserId)
+            && IsPrivate.ValueEquals(other.IsPrivate)
+            && NoteText.ValueEquals(other.NoteText)
+            && NoteTypeId.ValueEquals(other.NoteTypeId)
+            && DisplayDate.ValueEquals(other.DisplayDate)
+            && Created.ValueEquals(other.Created)
+            && Edited.ValueEquals(other.Edited)
+            && Companies.ValueEquals(other.Companies)
+            && Contacts.ValueEquals(other.Contacts)
+            && Groups.ValueEquals(other.Groups)
+            && Opportunities.ValueEquals(other.Opportunities)
+            && Attachment.ValueEquals(other.Attachment)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(RecordManager);
+        hash.AddValue(RecordManagerId);
+        hash.AddValue(CreateUserId);
+        hash.AddValue(IsPrivate);
+        hash.AddValue(NoteText);
+        hash.AddValue(NoteTypeId);
+        hash.AddValue(DisplayDate);
+        hash.AddValue(Created);
+        hash.AddValue(Edited);
+        hash.AddValue(Companies);
+        hash.AddValue(Contacts);
+        hash.AddValue(Groups);
+        hash.AddValue(Opportunities);
+        hash.AddValue(Attachment);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -29,7 +29,7 @@ public sealed class DocumentTypes
     /// Get a specific history document type by name
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsMetaDataTypeCodesHistoryType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DocumentTypesGetHistoryTypesByDocumentType82E4F41AError"/> when the server returns an error response.</exception>
@@ -52,7 +52,7 @@ public sealed class DocumentTypes
     /// <summary>
     /// Gets all document history types
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMetaDataTypeCodesHistoryType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DocumentTypesGetHistoryTypesByDocumentTypes9824C3CaError"/> when the server returns an error response.</exception>
@@ -75,7 +75,7 @@ public sealed class DocumentTypes
     /// Deprecated (Please use '/api/documents/history-types/{name}' instead)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMetaDataTypeCodesActivityType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DocumentTypesGetLibraryDocumentHistoryTypeByName59C45724Error"/> when the server returns an error response.</exception>
@@ -98,7 +98,7 @@ public sealed class DocumentTypes
     /// <summary>
     /// Deprecated (Please use '/api/documents/history-types' instead)
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMetaDataTypeCodesHistoryType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DocumentTypesGetLibraryDocumentHistoryTypes51035Bb4Error"/> when the server returns an error response.</exception>

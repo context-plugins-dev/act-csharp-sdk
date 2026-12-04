@@ -5,7 +5,7 @@ using Act.Core.Enum;
 namespace Act.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Operator>))]
-public sealed record Operator : OpenStringEnum<Operator>
+public sealed class Operator : OpenStringEnum<Operator>
 {
     private Operator(string value) : base(value)
     {

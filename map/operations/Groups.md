@@ -10,7 +10,7 @@ Accessor: `client.Groups` · Source: `src/Act/Api/Groups.cs` · 29 operations
 
 - **Signature**: `GroupsDeleteAssociatedGroupsFromContactCfef8Edf(GroupsDeleteAssociatedGroupsFromContactCfef8EdfRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GroupsDeleteAssociatedGroupsFromContactCfef8EdfError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -23,7 +23,7 @@ Accessor: `client.Groups` · Source: `src/Act/Api/Groups.cs` · 29 operations
 
 - **Signature**: `GroupsDeleteAssociatedGroupsFromContactD64A54E1(GroupsDeleteAssociatedGroupsFromContactD64A54E1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`, `GroupId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GroupsDeleteAssociatedGroupsFromContactD64A54E1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -36,7 +36,7 @@ Accessor: `client.Groups` · Source: `src/Act/Api/Groups.cs` · 29 operations
 
 - **Signature**: `GroupsDeleteAssociatedGroupsFromOpportunity4A000B6E(GroupsDeleteAssociatedGroupsFromOpportunity4A000B6ERequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `OpportunityId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GroupsDeleteAssociatedGroupsFromOpportunity4A000B6EError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,7 +49,7 @@ Accessor: `client.Groups` · Source: `src/Act/Api/Groups.cs` · 29 operations
 
 - **Signature**: `GroupsDeleteAssociatedGroupsFromOpportunity678469A3(GroupsDeleteAssociatedGroupsFromOpportunity678469A3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `OpportunityId`, `GroupId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GroupsDeleteAssociatedGroupsFromOpportunity678469A3Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,7 +62,7 @@ Accessor: `client.Groups` · Source: `src/Act/Api/Groups.cs` · 29 operations
 
 - **Signature**: `GroupsDeleteGroup26D17601(GroupsDeleteGroup26D17601Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GroupsDeleteGroup26D17601Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -156,7 +156,7 @@ Accessor: `client.Groups` · Source: `src/Act/Api/Groups.cs` · 29 operations
 ### GroupsGetDynamicListCriteriaOperators199Db107
 
 - **Signature**: `GroupsGetDynamicListCriteriaOperators199Db107(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `IReadOnlyList<object>`
+- **Returns**: `IReadOnlyList<IReadOnlyDictionary<string, JsonElement>>`
 - **Error**: `ApiException<GroupsGetDynamicListCriteriaOperators199Db107Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -215,7 +215,7 @@ Accessor: `client.Groups` · Source: `src/Act/Api/Groups.cs` · 29 operations
 | Type | Source |
 | --- | --- |
 | `GroupsPatchGroupF19E7730Request` | `src/Act/Requests/Groups/GroupsPatchGroupF19E7730Request.cs` |
-| `ActWebApiModelsAddress1ActWebApiGroupsApi` | `src/Act/Models/ActWebApiModelsAddress1ActWebApiGroupsApi.cs` |
+| `ActWebApiModelsAddressVariantQsmirv` | `src/Act/Models/ActWebApiModelsAddressVariantQsmirv.cs` |
 | `ActWebApiModelsGroupsGroup` | `src/Act/Models/ActWebApiModelsGroupsGroup.cs` |
 | `GroupsPatchGroupF19E7730Error` | `src/Act/Errors/GroupsPatchGroupF19E7730Error.cs` |
 
@@ -299,7 +299,7 @@ Accessor: `client.Groups` · Source: `src/Act/Api/Groups.cs` · 29 operations
 | Type | Source |
 | --- | --- |
 | `GroupsPostGroup22C1Ba27Request` | `src/Act/Requests/Groups/GroupsPostGroup22C1Ba27Request.cs` |
-| `ActWebApiModelsAddress1ActWebApiGroupsApi` | `src/Act/Models/ActWebApiModelsAddress1ActWebApiGroupsApi.cs` |
+| `ActWebApiModelsAddressVariantQsmirv` | `src/Act/Models/ActWebApiModelsAddressVariantQsmirv.cs` |
 | `ActWebApiModelsGroupsGroup` | `src/Act/Models/ActWebApiModelsGroupsGroup.cs` |
 | `GroupsPostGroup22C1Ba27Error` | `src/Act/Errors/GroupsPostGroup22C1Ba27Error.cs` |
 
@@ -401,7 +401,7 @@ Accessor: `client.Groups` · Source: `src/Act/Api/Groups.cs` · 29 operations
 | Type | Source |
 | --- | --- |
 | `GroupsPutGroupFeb23D37Request` | `src/Act/Requests/Groups/GroupsPutGroupFeb23D37Request.cs` |
-| `ActWebApiModelsAddress1ActWebApiGroupsApi` | `src/Act/Models/ActWebApiModelsAddress1ActWebApiGroupsApi.cs` |
+| `ActWebApiModelsAddressVariantQsmirv` | `src/Act/Models/ActWebApiModelsAddressVariantQsmirv.cs` |
 | `ActWebApiModelsGroupsGroup` | `src/Act/Models/ActWebApiModelsGroupsGroup.cs` |
 | `GroupsPutGroupFeb23D37Error` | `src/Act/Errors/GroupsPutGroupFeb23D37Error.cs` |
 

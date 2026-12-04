@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// Gets or sets the feature type of the feature.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TypeActWebApiUsersApi>))]
-public sealed record TypeActWebApiUsersApi : OpenStringEnum<TypeActWebApiUsersApi>
+public sealed class TypeActWebApiUsersApi : OpenStringEnum<TypeActWebApiUsersApi>
 {
     private TypeActWebApiUsersApi(string value) : base(value)
     {

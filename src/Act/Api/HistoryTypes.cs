@@ -29,7 +29,7 @@ public sealed class HistoryTypes
     /// Deprecated (Please use '/api/history-types/{name}' instead)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMetaDataTypeCodesActivityType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryTypesGetDeprecatedHistoryTypeByName3232927FError"/> when the server returns an error response.</exception>
@@ -52,7 +52,7 @@ public sealed class HistoryTypes
     /// <summary>
     /// Deprecated (Please use '/api/history-types' instead)
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMetaDataTypeCodesHistoryType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryTypesGetDeprecatedHistoryTypes76F493AbError"/> when the server returns an error response.</exception>
@@ -75,7 +75,7 @@ public sealed class HistoryTypes
     /// Get a specific history type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsMetaDataTypeCodesHistoryType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryTypesGetHistoryTypeById4E0Af16EError"/> when the server returns an error response.</exception>
@@ -99,7 +99,7 @@ public sealed class HistoryTypes
     /// Gets all history types for a specific tasks type by id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMetaDataTypeCodesHistoryType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryTypesGetHistoryTypesByTaskTypeIdC004BadfError"/> when the server returns an error response.</exception>
@@ -122,7 +122,7 @@ public sealed class HistoryTypes
     /// <summary>
     /// Gets all history types
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsMetaDataTypeCodesHistoryType"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryTypesGetHistoryTypes2691B741Error"/> when the server returns an error response.</exception>

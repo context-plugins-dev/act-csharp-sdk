@@ -5,7 +5,7 @@ using Act.Core.Enum;
 namespace Act.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Domain>))]
-public sealed record Domain : OpenStringEnum<Domain>
+public sealed class Domain : OpenStringEnum<Domain>
 {
     private Domain(string value) : base(value)
     {

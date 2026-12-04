@@ -5,7 +5,7 @@ using Act.Core.Enum;
 namespace Act.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<FilterBy>))]
-public sealed record FilterBy : OpenStringEnum<FilterBy>
+public sealed class FilterBy : OpenStringEnum<FilterBy>
 {
     private FilterBy(string value) : base(value)
     {

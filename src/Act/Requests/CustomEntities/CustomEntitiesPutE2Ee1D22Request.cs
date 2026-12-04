@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text.Json;
 
 namespace Act.Requests.CustomEntities;
 
@@ -20,5 +21,5 @@ public sealed record CustomEntitiesPutE2Ee1D22Request
     /// <summary>
     /// The company definition.
     /// </summary>
-    public required IReadOnlyDictionary<string, object> Body { get; init; }
+    public required IReadOnlyDictionary<string, IReadOnlyDictionary<string, JsonElement>> Body { get; init; }
 }

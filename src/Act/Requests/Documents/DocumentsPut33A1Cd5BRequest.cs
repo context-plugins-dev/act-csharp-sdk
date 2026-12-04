@@ -90,5 +90,5 @@ public sealed record DocumentsPut33A1Cd5BRequest
     /// <summary>
     /// Gets the attachment referenced by this history item.
     /// </summary>
-    public ActWebApiModelsAttachmentsAttachment1? Attachment { get; init; }
+    public ActWebApiModelsAttachmentsAttachmentVariantCzfkdr? Attachment { get; init; }
 }

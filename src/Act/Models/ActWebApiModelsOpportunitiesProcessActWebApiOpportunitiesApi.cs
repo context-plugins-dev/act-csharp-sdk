@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 using Act.Models.Enums;
 
@@ -54,4 +56,36 @@ public record ActWebApiModelsOpportunitiesProcessActWebApiOpportunitiesApi
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsOpportunitiesProcessActWebApiOpportunitiesApi? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && Status.ValueEquals(other.Status)
+            && StagesCount.ValueEquals(other.StagesCount)
+            && Stages.ValueEquals(other.Stages)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(Status);
+        hash.AddValue(StagesCount);
+        hash.AddValue(Stages);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

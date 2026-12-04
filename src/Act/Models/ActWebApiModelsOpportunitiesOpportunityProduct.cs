@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -117,7 +119,11 @@ public record ActWebApiModelsOpportunitiesOpportunityProduct
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("customFields")]
-    public IReadOnlyDictionary<string, object>? CustomFields { get; init; }
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, JsonElement>>? CustomFields
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("created")]
@@ -137,4 +143,64 @@ public record ActWebApiModelsOpportunitiesOpportunityProduct
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsOpportunitiesOpportunityProduct? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Cost.ValueEquals(other.Cost)
+            && CreateDate.ValueEquals(other.CreateDate)
+            && Discount.ValueEquals(other.Discount)
+            && DiscountPrice.ValueEquals(other.DiscountPrice)
+            && EditDate.ValueEquals(other.EditDate)
+            && ItemNumber.ValueEquals(other.ItemNumber)
+            && OpportunityId.ValueEquals(other.OpportunityId)
+            && Price.ValueEquals(other.Price)
+            && ProductId.ValueEquals(other.ProductId)
+            && Quantity.ValueEquals(other.Quantity)
+            && Type.ValueEquals(other.Type)
+            && Total.ValueEquals(other.Total)
+            && IsQuickbooksProduct.ValueEquals(other.IsQuickbooksProduct)
+            && CustomFields.ValueEquals(other.CustomFields)
+            && Created.ValueEquals(other.Created)
+            && Edited.ValueEquals(other.Edited)
+            && EditedBy.ValueEquals(other.EditedBy)
+            && RecordManager.ValueEquals(other.RecordManager)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Cost);
+        hash.AddValue(CreateDate);
+        hash.AddValue(Discount);
+        hash.AddValue(DiscountPrice);
+        hash.AddValue(EditDate);
+        hash.AddValue(ItemNumber);
+        hash.AddValue(OpportunityId);
+        hash.AddValue(Price);
+        hash.AddValue(ProductId);
+        hash.AddValue(Quantity);
+        hash.AddValue(Type);
+        hash.AddValue(Total);
+        hash.AddValue(IsQuickbooksProduct);
+        hash.AddValue(CustomFields);
+        hash.AddValue(Created);
+        hash.AddValue(Edited);
+        hash.AddValue(EditedBy);
+        hash.AddValue(RecordManager);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

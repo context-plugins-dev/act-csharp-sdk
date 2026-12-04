@@ -21,7 +21,7 @@ public record ActWebApiModelsUsersAccessor
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("type")]
-    public Type1? Type { get; init; }
+    public TypeActWebApiModelsUsersAccessor? Type { get; init; }
 
     /// <summary>
     /// The name of the accessor

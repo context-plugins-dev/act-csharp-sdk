@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -29,14 +31,14 @@ public record ActWebApiModelsCompaniesCompany
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("address")]
-    public ActWebApiModelsAddress2? Address { get; init; }
+    public ActWebApiModelsAddressVariantSuwimi? Address { get; init; }
 
     /// <summary>
     /// The company's billing address.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("billingAddress")]
-    public ActWebApiModelsAddress3? BillingAddress { get; init; }
+    public ActWebApiModelsAddressVariantWxdvxv? BillingAddress { get; init; }
 
     /// <summary>
     /// A brief written representation or account of this company.
@@ -176,7 +178,7 @@ public record ActWebApiModelsCompaniesCompany
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("shippingAddress")]
-    public ActWebApiModelsAddress4? ShippingAddress { get; init; }
+    public ActWebApiModelsAddressVariantUbgfaa? ShippingAddress { get; init; }
 
     /// <summary>
     /// Standard Industrial Classification (SIC) codes are four-digit numerical codes assigned by the U.S. government to business establishments to identify the primary business of the establishment.
@@ -229,7 +231,11 @@ public record ActWebApiModelsCompaniesCompany
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("customFields")]
-    public IReadOnlyDictionary<string, object>? CustomFields { get; init; }
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, JsonElement>>? CustomFields
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("created")]
@@ -249,4 +255,96 @@ public record ActWebApiModelsCompaniesCompany
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsCompaniesCompany? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Address.ValueEquals(other.Address)
+            && BillingAddress.ValueEquals(other.BillingAddress)
+            && Description.ValueEquals(other.Description)
+            && Division.ValueEquals(other.Division)
+            && Fax.ValueEquals(other.Fax)
+            && FaxExtension.ValueEquals(other.FaxExtension)
+            && HasDivisions.ValueEquals(other.HasDivisions)
+            && HierarchyLevel.ValueEquals(other.HierarchyLevel)
+            && IdStatus.ValueEquals(other.IdStatus)
+            && ImportDate.ValueEquals(other.ImportDate)
+            && Industry.ValueEquals(other.Industry)
+            && IsPrivate.ValueEquals(other.IsPrivate)
+            && Acl.ValueEquals(other.Acl)
+            && NumberOfEmployees.ValueEquals(other.NumberOfEmployees)
+            && RootParentId.ValueEquals(other.RootParentId)
+            && ParentId.ValueEquals(other.ParentId)
+            && Phone.ValueEquals(other.Phone)
+            && PhoneExtension.ValueEquals(other.PhoneExtension)
+            && ReferredBy.ValueEquals(other.ReferredBy)
+            && Region.ValueEquals(other.Region)
+            && Revenue.ValueEquals(other.Revenue)
+            && ShippingAddress.ValueEquals(other.ShippingAddress)
+            && SicCode.ValueEquals(other.SicCode)
+            && Territory.ValueEquals(other.Territory)
+            && TickerSymbol.ValueEquals(other.TickerSymbol)
+            && TollFreePhone.ValueEquals(other.TollFreePhone)
+            && TollFreeExtension.ValueEquals(other.TollFreeExtension)
+            && Website.ValueEquals(other.Website)
+            && RecordManagerId.ValueEquals(other.RecordManagerId)
+            && CustomFields.ValueEquals(other.CustomFields)
+            && Created.ValueEquals(other.Created)
+            && Edited.ValueEquals(other.Edited)
+            && EditedBy.ValueEquals(other.EditedBy)
+            && RecordManager.ValueEquals(other.RecordManager)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Address);
+        hash.AddValue(BillingAddress);
+        hash.AddValue(Description);
+        hash.AddValue(Division);
+        hash.AddValue(Fax);
+        hash.AddValue(FaxExtension);
+        hash.AddValue(HasDivisions);
+        hash.AddValue(HierarchyLevel);
+        hash.AddValue(IdStatus);
+        hash.AddValue(ImportDate);
+        hash.AddValue(Industry);
+        hash.AddValue(IsPrivate);
+        hash.AddValue(Acl);
+        hash.AddValue(NumberOfEmployees);
+        hash.AddValue(RootParentId);
+        hash.AddValue(ParentId);
+        hash.AddValue(Phone);
+        hash.AddValue(PhoneExtension);
+        hash.AddValue(ReferredBy);
+        hash.AddValue(Region);
+        hash.AddValue(Revenue);
+        hash.AddValue(ShippingAddress);
+        hash.AddValue(SicCode);
+        hash.AddValue(Territory);
+        hash.AddValue(TickerSymbol);
+        hash.AddValue(TollFreePhone);
+        hash.AddValue(TollFreeExtension);
+        hash.AddValue(Website);
+        hash.AddValue(RecordManagerId);
+        hash.AddValue(CustomFields);
+        hash.AddValue(Created);
+        hash.AddValue(Edited);
+        hash.AddValue(EditedBy);
+        hash.AddValue(RecordManager);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class Notes
     /// DEPRECATED: DELETE: api/notes/{id}/contacts/{contactID} instead
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesDeprecateDisassociateNoteFromContactA08A29EeError"/> when the server returns an error response.</exception>
-    public Task<object> NotesDeprecateDisassociateNoteFromContactA08A29Ee(NotesDeprecateDisassociateNoteFromContactA08A29EeRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> NotesDeprecateDisassociateNoteFromContactA08A29Ee(NotesDeprecateDisassociateNoteFromContactA08A29EeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class Notes
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             NotesDeprecateDisassociateNoteFromContactA08A29EeError.Response,
             AuthScheme.None,
             requestOptions,
@@ -54,11 +55,11 @@ public sealed class Notes
     /// Delete an existing contact note
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesDeleteNoteFromContact285Bfdc0Error"/> when the server returns an error response.</exception>
-    public Task<object> NotesDeleteNoteFromContact285Bfdc0(NotesDeleteNoteFromContact285Bfdc0Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> NotesDeleteNoteFromContact285Bfdc0(NotesDeleteNoteFromContact285Bfdc0Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -68,7 +69,7 @@ public sealed class Notes
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             NotesDeleteNoteFromContact285Bfdc0Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -78,11 +79,11 @@ public sealed class Notes
     /// Delete an existing note
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesDelete158A8476Error"/> when the server returns an error response.</exception>
-    public Task<object> NotesDelete158A8476(NotesDelete158A8476Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> NotesDelete158A8476(NotesDelete158A8476Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -92,7 +93,7 @@ public sealed class Notes
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             NotesDelete158A8476Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -102,11 +103,11 @@ public sealed class Notes
     /// Disassociate a contact (if it is present) from a note
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesDisassociateNoteFromContact8Feb308DError"/> when the server returns an error response.</exception>
-    public Task<object> NotesDisassociateNoteFromContact8Feb308D(NotesDisassociateNoteFromContact8Feb308DRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> NotesDisassociateNoteFromContact8Feb308D(NotesDisassociateNoteFromContact8Feb308DRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -116,7 +117,7 @@ public sealed class Notes
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             NotesDisassociateNoteFromContact8Feb308DError.Response,
             AuthScheme.None,
             requestOptions,
@@ -126,7 +127,7 @@ public sealed class Notes
     /// Get all notes that are associated with a given company and matching an…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsNotesNote"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesGetByCompaniesAfa93DffError"/> when the server returns an error response.</exception>
@@ -150,7 +151,7 @@ public sealed class Notes
     /// Get all notes that are associated with a given contact and matching an…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsNotesNote"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesGetByContact0Ecbdd59Error"/> when the server returns an error response.</exception>
@@ -174,7 +175,7 @@ public sealed class Notes
     /// This route has been deprecated use: api/groups/{id}/notes instead
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsNotesNote"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesGetByGroupDep998Be8AbError"/> when the server returns an error response.</exception>
@@ -198,7 +199,7 @@ public sealed class Notes
     /// Get all notes that are associated with a given group and matching an (optional)…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsNotesNote"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesGetByGroup032215FfError"/> when the server returns an error response.</exception>
@@ -222,7 +223,7 @@ public sealed class Notes
     /// deprecated: use this api/opportunities/{id}/notes
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsNotesNote"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesGetByOpportunityDeprecated8998Bfa6Error"/> when the server returns an error response.</exception>
@@ -246,7 +247,7 @@ public sealed class Notes
     /// Get all notes that are associated with a given opportunity and matching an…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsNotesNote"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesGetByOpportunityDb8Ccf05Error"/> when the server returns an error response.</exception>
@@ -270,7 +271,7 @@ public sealed class Notes
     /// Get all notes matching an (optional) OData query and associated with a contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsNotesNote"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesGet2C9Bcb52Error"/> when the server returns an error response.</exception>
@@ -294,7 +295,7 @@ public sealed class Notes
     /// Get all notes that are associated with a given company and matching an…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsNotesNote"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesGet82Ba5566Error"/> when the server returns an error response.</exception>
@@ -318,7 +319,7 @@ public sealed class Notes
     /// Update an already existing note
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsNotesNote"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesPatch5F3A0F8FError"/> when the server returns an error response.</exception>
@@ -361,7 +362,7 @@ public sealed class Notes
     /// Create a new note
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsNotesNote"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesPostDe6D7616Error"/> when the server returns an error response.</exception>
@@ -403,7 +404,7 @@ public sealed class Notes
     /// Associate the contact (if it is not already present) to a note
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsNotesNote"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesPutContactInNoteE698D4D1Error"/> when the server returns an error response.</exception>
@@ -427,7 +428,7 @@ public sealed class Notes
     /// Update an already existing note
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsNotesNote"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="NotesPut3281Df1BError"/> when the server returns an error response.</exception>

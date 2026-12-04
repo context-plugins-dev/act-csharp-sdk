@@ -10,7 +10,7 @@ Accessor: `client.Products` · Source: `src/Act/Api/Products.cs` · 6 operations
 
 - **Signature**: `ProductsDelete8Eb4A086(ProductsDelete8Eb4A086Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ProductsDelete8Eb4A086Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

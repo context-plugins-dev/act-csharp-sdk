@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -18,7 +20,11 @@ public record ActWebApiModelsMetaDataSchemaNewCustomTable
     [JsonPropertyName("name")]
     [StringLength(27, MinimumLength = 0)]
     [RegularExpression("^[A-Za-z_][A-Za-z0-9_]*$")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The user-facing display name of the custom table (the APC tab label). Stored verbatim. Maximum 32 characters.
@@ -26,7 +32,11 @@ public record ActWebApiModelsMetaDataSchemaNewCustomTable
     [JsonPropertyName("displayName")]
     [StringLength(32, MinimumLength = 0)]
     [RegularExpression("^.*\\S.*$")]
-    public required string DisplayName { get; init; }
+    public required string DisplayName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// An optional description of the custom table. Maximum 128 characters.
@@ -54,4 +64,34 @@ public record ActWebApiModelsMetaDataSchemaNewCustomTable
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsMetaDataSchemaNewCustomTable? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Name.ValueEquals(other.Name)
+            && DisplayName.ValueEquals(other.DisplayName)
+            && Description.ValueEquals(other.Description)
+            && IsDefineField.ValueEquals(other.IsDefineField)
+            && ParentEntities.ValueEquals(other.ParentEntities)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Name);
+        hash.AddValue(DisplayName);
+        hash.AddValue(Description);
+        hash.AddValue(IsDefineField);
+        hash.AddValue(ParentEntities);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

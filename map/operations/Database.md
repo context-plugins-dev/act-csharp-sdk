@@ -10,7 +10,7 @@ Accessor: `client.Database` · Source: `src/Act/Api/Database.cs` · 13 operation
 
 - **Signature**: `DatabaseDeleteDatabaseBackup13928Ffb(DatabaseDeleteDatabaseBackup13928FfbRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Filename`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DatabaseDeleteDatabaseBackup13928FfbError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -22,7 +22,7 @@ Accessor: `client.Database` · Source: `src/Act/Api/Database.cs` · 13 operation
 ### DatabaseDeleteDemoDataE0546Cc6
 
 - **Signature**: `DatabaseDeleteDemoDataE0546Cc6(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DatabaseDeleteDemoDataE0546Cc6Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -59,7 +59,7 @@ Accessor: `client.Database` · Source: `src/Act/Api/Database.cs` · 13 operation
 ### DatabaseGetDemoDataStatusD1Cd9D1F
 
 - **Signature**: `DatabaseGetDemoDataStatusD1Cd9D1F(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DatabaseGetDemoDataStatusD1Cd9D1FError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,7 +70,7 @@ Accessor: `client.Database` · Source: `src/Act/Api/Database.cs` · 13 operation
 ### DatabaseGetLock1B68F9F3
 
 - **Signature**: `DatabaseGetLock1B68F9F3(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DatabaseGetLock1B68F9F3Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -81,7 +81,7 @@ Accessor: `client.Database` · Source: `src/Act/Api/Database.cs` · 13 operation
 ### DatabaseGetOpenSessionsE10D6976
 
 - **Signature**: `DatabaseGetOpenSessionsE10D6976(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DatabaseGetOpenSessionsE10D6976Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -118,7 +118,7 @@ Accessor: `client.Database` · Source: `src/Act/Api/Database.cs` · 13 operation
 ### DatabasePostDemoData8Bc3A811
 
 - **Signature**: `DatabasePostDemoData8Bc3A811(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DatabasePostDemoData8Bc3A811Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -143,7 +143,7 @@ Accessor: `client.Database` · Source: `src/Act/Api/Database.cs` · 13 operation
 ### DatabasePostUnlock2Cd3Dc88
 
 - **Signature**: `DatabasePostUnlock2Cd3Dc88(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DatabasePostUnlock2Cd3Dc88Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

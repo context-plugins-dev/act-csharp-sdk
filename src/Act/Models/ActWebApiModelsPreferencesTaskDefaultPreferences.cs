@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -54,4 +56,38 @@ public record ActWebApiModelsPreferencesTaskDefaultPreferences
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsPreferencesTaskDefaultPreferences? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Priority.ValueEquals(other.Priority)
+            && Reminder.ValueEquals(other.Reminder)
+            && Duration.ValueEquals(other.Duration)
+            && IsAllDayEvent.ValueEquals(other.IsAllDayEvent)
+            && AutoRollover.ValueEquals(other.AutoRollover)
+            && Color.ValueEquals(other.Color)
+            && TaskDropDownFields.ValueEquals(other.TaskDropDownFields)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Priority);
+        hash.AddValue(Reminder);
+        hash.AddValue(Duration);
+        hash.AddValue(IsAllDayEvent);
+        hash.AddValue(AutoRollover);
+        hash.AddValue(Color);
+        hash.AddValue(TaskDropDownFields);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// The record type is the entity (Company, Contact, Group, Opportunity) that the layout definition represents.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Entity>))]
-public sealed record Entity : OpenStringEnum<Entity>
+public sealed class Entity : OpenStringEnum<Entity>
 {
     private Entity(string value) : base(value)
     {

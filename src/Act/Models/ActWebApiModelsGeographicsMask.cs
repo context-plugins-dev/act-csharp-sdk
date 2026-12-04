@@ -17,7 +17,7 @@ public record ActWebApiModelsGeographicsMask
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("country")]
-    public ActWebApiModelsGeographicsCountry1? Country { get; init; }
+    public ActWebApiModelsGeographicsCountryActWebApiModelsGeographicsMask? Country { get; init; }
 
     /// <summary>
     /// Indicates that this mask is the default phone format mask.

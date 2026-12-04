@@ -10,7 +10,7 @@ Accessor: `client.WebhooksApi` · Source: `src/Act/Api/WebhooksApi.cs` · 9 oper
 
 - **Signature**: `WebhooksContinue511537A0(WebhooksContinue511537A0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<WebhooksContinue511537A0Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -23,7 +23,7 @@ Accessor: `client.WebhooksApi` · Source: `src/Act/Api/WebhooksApi.cs` · 9 oper
 
 - **Signature**: `WebhooksDelete649F8293(WebhooksDelete649F8293Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<WebhooksDelete649F8293Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -121,7 +121,7 @@ Accessor: `client.WebhooksApi` · Source: `src/Act/Api/WebhooksApi.cs` · 9 oper
 
 - **Signature**: `WebhooksSuspendA12B132D(WebhooksSuspendA12B132DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<WebhooksSuspendA12B132DError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

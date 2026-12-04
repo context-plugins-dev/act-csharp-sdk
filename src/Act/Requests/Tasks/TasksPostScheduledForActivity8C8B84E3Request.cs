@@ -133,7 +133,7 @@ public sealed record TasksPostScheduledForActivity8C8B84E3Request
     /// <summary>
     /// Gets the attachment referenced by this note.
     /// </summary>
-    public ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi? Attachment { get; init; }
+    public ActWebApiModelsAttachmentsAttachmentVariantEvjgva? Attachment { get; init; }
 
     /// <summary>
     /// The banner color.
@@ -153,7 +153,7 @@ public sealed record TasksPostScheduledForActivity8C8B84E3Request
     /// <summary>
     /// The recurrence pattern for the activity.
     /// </summary>
-    public ActWebApiModelsActivitiesRecurSpec2? RecurSpec { get; init; }
+    public ActWebApiModelsActivitiesRecurSpecVariantVdwzqe? RecurSpec { get; init; }
 
     /// <summary>
     /// The date and time the activity was created.

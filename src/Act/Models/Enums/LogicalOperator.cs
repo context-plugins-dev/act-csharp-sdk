@@ -5,7 +5,7 @@ using Act.Core.Enum;
 namespace Act.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<LogicalOperator>))]
-public sealed record LogicalOperator : OpenStringEnum<LogicalOperator>
+public sealed class LogicalOperator : OpenStringEnum<LogicalOperator>
 {
     private LogicalOperator(string value) : base(value)
     {

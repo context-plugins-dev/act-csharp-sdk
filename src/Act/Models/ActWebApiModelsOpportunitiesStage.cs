@@ -48,7 +48,7 @@ public record ActWebApiModelsOpportunitiesStage
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("process")]
-    public ActWebApiModelsOpportunitiesProcess2? Process { get; init; }
+    public ActWebApiModelsOpportunitiesProcessActWebApiModelsOpportunitiesStage? Process { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

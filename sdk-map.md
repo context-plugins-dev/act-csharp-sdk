@@ -8,7 +8,7 @@
 | --- | --- |
 | SDK display name | Act |
 | Root namespace | `Act` |
-| Target framework | `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
+| Target frameworks | `net10.0`, `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
 | API spec version | `v1` |
 | Generator | APIMatic |
 
@@ -21,7 +21,7 @@ All `Source` paths on this map and its sub-pages are relative to the **SDK root*
 ## Getting a client
 
 ```csharp
-var httpClient = new HttpClient();
+var httpClient = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
 // TODO: configure more client options here
 var options = new ActClientOptions { Environment = ServerEnvironment.Production };
 var client = new ActClient(httpClient, options);
@@ -48,24 +48,22 @@ All `ActClientOptions` properties (source: `src/Act/ActClientOptions.cs`):
 | `Logging` | `LoggingOptions` |
 | `TimeProvider` | `TimeProvider` |
 | `Server` | `ServerOptions` |
-| `StreamReadTimeout` | `TimeSpan?` |
+| `Timeout` | `TimeSpan` |
+| `StreamReadTimeout` | `TimeSpan` |
 | `Hooks` | `IReadOnlyList<SdkHook>` |
 
 `ServerEnvironment` (source: `src/Act/Servers/ServerEnvironment.cs`, namespace `Act.Servers`)
 
-`RetryOptions` members (namespace `Act.Core.Configuration` — add `using Act.Core.Configuration;`; source: `src/Act/Core/Configuration/RetryOptions.cs`; all members are `required`, so build a full instance or start from `RetryOptions.Default()`):
+`RetryOptions` members (namespace `Act.Core.Configuration` — add `using Act.Core.Configuration;`; source: `src/Act/Core/Configuration/RetryOptions.cs`; every member has a default, so set only what you change, and `RetryOptions.Disabled()` turns retries off):
 
-| Member | Type |
-| --- | --- |
-| `StatusCodesToRetry` | `IReadOnlyList<HttpStatusCode>` |
-| `HttpMethodsToRetry` | `IReadOnlyList<HttpMethod>` |
-| `MaxRetries` | `int` |
-| `Delay` | `TimeSpan` |
-| `Timeout` | `TimeSpan?` |
-| `BackOffFactor` | `int` |
-| `UseExponentialBackoff` | `bool` |
-| `MaxJitter` | `TimeSpan` |
-| `OnRetry` | `Action<RetryAttempt>?` |
+| Member | Type | Default |
+| --- | --- | --- |
+| `StatusCodesToRetry` | `IReadOnlyList<HttpStatusCode>` | 408, 425, 429, 500, 502, 503, 504 |
+| `IdempotentMethods` | `IReadOnlyList<HttpMethod>` | `GET`, `HEAD`, `PUT`, `DELETE`, `OPTIONS` |
+| `MaxRetries` | `int` | 3 |
+| `Delay` | `TimeSpan` | 1 s |
+| `BackoffFactor` | `double` | 2 |
+| `MaxJitter` | `TimeSpan` | 500 ms |
 
 ---
 
@@ -180,8 +178,8 @@ Each links to a sub-page with one row per operation: signature, the request reco
 
 | Group | Count | Directory (file = `<TypeName>.cs`) |
 | --- | --- | --- |
-| Records (plain `record` data models) | 183 | `src/Act/Models/` |
-| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 43 | `src/Act/Models/Enums/` |
+| Records (plain `record` data models) | 179 | `src/Act/Models/` |
+| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 46 | `src/Act/Models/Enums/` |
 | Typed error classes (`: ApiError`, one per Case A operation) | 409 | `src/Act/Errors/` |
 | Request records (one per operation that takes input; never serialized) | 347 | `src/Act/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
 
@@ -216,5 +214,5 @@ Namespaces by content type (add `using` accordingly):
 | --- | --- | --- |
 | `Default` | `https://apimta.act.com/act.web.api` | `options.Server.Default.Production.BaseUrl` |
 
-Retry/resilience is configurable via `options.Retry` (`RetryOptions`, backed by Polly).
+Retry/resilience is configurable via `options.Retry` (`RetryOptions`) and `options.Timeout`, the per-attempt timeout.
 

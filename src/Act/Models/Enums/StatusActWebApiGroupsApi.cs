@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// The description of the process.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<StatusActWebApiGroupsApi>))]
-public sealed record StatusActWebApiGroupsApi : OpenStringEnum<StatusActWebApiGroupsApi>
+public sealed class StatusActWebApiGroupsApi : OpenStringEnum<StatusActWebApiGroupsApi>
 {
     private StatusActWebApiGroupsApi(string value) : base(value)
     {

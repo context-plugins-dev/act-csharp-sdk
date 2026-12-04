@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using Act.Models;
 
 namespace Act.Requests.Companies;
@@ -27,12 +28,12 @@ public sealed record CompaniesPatchCompany316D8304Request
     /// <summary>
     /// The company's business address.
     /// </summary>
-    public ActWebApiModelsAddress2? Address { get; init; }
+    public ActWebApiModelsAddressVariantSuwimi? Address { get; init; }
 
     /// <summary>
     /// The company's billing address.
     /// </summary>
-    public ActWebApiModelsAddress3? BillingAddress { get; init; }
+    public ActWebApiModelsAddressVariantWxdvxv? BillingAddress { get; init; }
 
     /// <summary>
     /// A brief written representation or account of this company.
@@ -132,7 +133,7 @@ public sealed record CompaniesPatchCompany316D8304Request
     /// <summary>
     /// The company's shipping address.
     /// </summary>
-    public ActWebApiModelsAddress4? ShippingAddress { get; init; }
+    public ActWebApiModelsAddressVariantUbgfaa? ShippingAddress { get; init; }
 
     /// <summary>
     /// Standard Industrial Classification (SIC) codes are four-digit numerical codes assigned by the U.S. government to business establishments to identify the primary business of the establishment.
@@ -169,7 +170,7 @@ public sealed record CompaniesPatchCompany316D8304Request
     /// </summary>
     public string? RecordManagerId { get; init; }
 
-    public IReadOnlyDictionary<string, object>? CustomFields { get; init; }
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, JsonElement>>? CustomFields { get; init; }
 
     public DateTimeOffset? Created { get; init; }
 

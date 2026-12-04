@@ -5,7 +5,7 @@ using Act.Core.Enum;
 namespace Act.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<ArgsInterval>))]
-public sealed record ArgsInterval : OpenStringEnum<ArgsInterval>
+public sealed class ArgsInterval : OpenStringEnum<ArgsInterval>
 {
     private ArgsInterval(string value) : base(value)
     {

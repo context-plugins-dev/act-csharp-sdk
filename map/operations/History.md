@@ -10,7 +10,7 @@ Accessor: `client.History` · Source: `src/Act/Api/History.cs` · 13 operations
 
 - **Signature**: `HistoryDeleteBd3B55A2(HistoryDeleteBd3B55A2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<HistoryDeleteBd3B55A2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -23,7 +23,7 @@ Accessor: `client.History` · Source: `src/Act/Api/History.cs` · 13 operations
 
 - **Signature**: `HistoryDeleteContact20F52D44(HistoryDeleteContact20F52D44Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `ContactId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<HistoryDeleteContact20F52D44Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -93,7 +93,7 @@ Accessor: `client.History` · Source: `src/Act/Api/History.cs` · 13 operations
 | Type | Source |
 | --- | --- |
 | `HistoryGetByGroupB093613FRequest` | `src/Act/Requests/History/HistoryGetByGroupB093613FRequest.cs` |
-| `ShowFor1` | `src/Act/Models/Enums/ShowFor1.cs` |
+| `ShowForHistoryGetByGroupB093613F` | `src/Act/Models/Enums/ShowForHistoryGetByGroupB093613F.cs` |
 | `Format` | `src/Act/Models/Enums/Format.cs` |
 | `ActWebApiModelsHistoriesHistory` | `src/Act/Models/ActWebApiModelsHistoriesHistory.cs` |
 | `HistoryGetByGroupB093613FError` | `src/Act/Errors/HistoryGetByGroupB093613FError.cs` |
@@ -163,7 +163,7 @@ Accessor: `client.History` · Source: `src/Act/Api/History.cs` · 13 operations
 | `ActWebApiModelsContactsEmbeddedContact` | `src/Act/Models/ActWebApiModelsContactsEmbeddedContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
 | `ActWebApiModelsOpportunitiesEmbeddedOpportunity` | `src/Act/Models/ActWebApiModelsOpportunitiesEmbeddedOpportunity.cs` |
-| `ActWebApiModelsAttachmentsAttachment1` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment1.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantCzfkdr` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantCzfkdr.cs` |
 | `ActWebApiModelsHistoriesHistory` | `src/Act/Models/ActWebApiModelsHistoriesHistory.cs` |
 | `HistoryPatchB2B2Dd81Error` | `src/Act/Errors/HistoryPatchB2B2Dd81Error.cs` |
 
@@ -184,7 +184,7 @@ Accessor: `client.History` · Source: `src/Act/Api/History.cs` · 13 operations
 | `ActWebApiModelsContactsEmbeddedContact` | `src/Act/Models/ActWebApiModelsContactsEmbeddedContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
 | `ActWebApiModelsOpportunitiesEmbeddedOpportunity` | `src/Act/Models/ActWebApiModelsOpportunitiesEmbeddedOpportunity.cs` |
-| `ActWebApiModelsAttachmentsAttachment1` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment1.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantCzfkdr` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantCzfkdr.cs` |
 | `ActWebApiModelsHistoriesHistory` | `src/Act/Models/ActWebApiModelsHistoriesHistory.cs` |
 | `HistoryPostE2B6CabdError` | `src/Act/Errors/HistoryPostE2B6CabdError.cs` |
 
@@ -206,7 +206,7 @@ Accessor: `client.History` · Source: `src/Act/Api/History.cs` · 13 operations
 | `ActWebApiModelsContactsEmbeddedContact` | `src/Act/Models/ActWebApiModelsContactsEmbeddedContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
 | `ActWebApiModelsOpportunitiesEmbeddedOpportunity` | `src/Act/Models/ActWebApiModelsOpportunitiesEmbeddedOpportunity.cs` |
-| `ActWebApiModelsAttachmentsAttachment1` | `src/Act/Models/ActWebApiModelsAttachmentsAttachment1.cs` |
+| `ActWebApiModelsAttachmentsAttachmentVariantCzfkdr` | `src/Act/Models/ActWebApiModelsAttachmentsAttachmentVariantCzfkdr.cs` |
 | `ActWebApiModelsHistoriesHistory` | `src/Act/Models/ActWebApiModelsHistoriesHistory.cs` |
 | `HistoryPut5Ef99B3DError` | `src/Act/Errors/HistoryPut5Ef99B3DError.cs` |
 

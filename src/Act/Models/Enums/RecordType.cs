@@ -5,7 +5,7 @@ using Act.Core.Enum;
 namespace Act.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<RecordType>))]
-public sealed record RecordType : OpenStringEnum<RecordType>
+public sealed class RecordType : OpenStringEnum<RecordType>
 {
     private RecordType(string value) : base(value)
     {

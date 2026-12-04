@@ -26,7 +26,7 @@ public sealed class SystemApi
     /// <summary>
     /// Get a list of currency symbol from system regional settings
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsDatabaseCurrency"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SystemGetMultilanguageCurrencies56F2B4EdError"/> when the server returns an error response.</exception>
@@ -48,7 +48,7 @@ public sealed class SystemApi
     /// <summary>
     /// Deprecated (Please use 'api/multilanguage/currencies/current' instead)
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsDatabaseCurrency"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SystemGetMultilanguageCurrencyDeprecatedF1F71F04Error"/> when the server returns an error response.</exception>
@@ -70,7 +70,7 @@ public sealed class SystemApi
     /// <summary>
     /// Gets the configured culture settings for the database
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsDatabaseCurrency"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SystemGetMultilanguageCurrency403C990DError"/> when the server returns an error response.</exception>
@@ -92,7 +92,7 @@ public sealed class SystemApi
     /// <summary>
     /// Gets the registered Act!
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsUtilitiesLicenseInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SystemGetSerialNumberD9Ef7725Error"/> when the server returns an error response.</exception>
@@ -114,7 +114,7 @@ public sealed class SystemApi
     /// <summary>
     /// Gets version information for Act! and the Web API
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsUtilitiesSystemInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SystemGetVersion2833248CError"/> when the server returns an error response.</exception>

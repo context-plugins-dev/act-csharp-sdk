@@ -69,5 +69,5 @@ public sealed record NotesPut3281Df1BRequest
     /// <summary>
     /// Gets the attachment referenced by this note.
     /// </summary>
-    public ActWebApiModelsAttachmentsAttachment2? Attachment { get; init; }
+    public ActWebApiModelsAttachmentsAttachmentVariantEvjgva? Attachment { get; init; }
 }

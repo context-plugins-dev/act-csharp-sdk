@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// Describing the day-portion of the recurrence pattern.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<DayType>))]
-public sealed record DayType : OpenStringEnum<DayType>
+public sealed class DayType : OpenStringEnum<DayType>
 {
     private DayType(string value) : base(value)
     {

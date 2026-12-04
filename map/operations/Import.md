@@ -54,7 +54,7 @@ Accessor: `client.Import` · Source: `src/Act/Api/Import.cs` · 4 operations
 
 - **Signature**: `ImportPostStartImport39Edcfd5(ImportPostStartImport39Edcfd5Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ImportPostStartImport39Edcfd5Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -155,7 +156,7 @@ public record ActWebApiModelsActivitiesActivitySeries
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("attachment")]
-    public ActWebApiModelsAttachmentsAttachment2? Attachment { get; init; }
+    public ActWebApiModelsAttachmentsAttachmentVariantEvjgva? Attachment { get; init; }
 
     /// <summary>
     /// The banner color.
@@ -183,7 +184,7 @@ public record ActWebApiModelsActivitiesActivitySeries
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("recurSpec")]
-    public ActWebApiModelsActivitiesRecurSpec2? RecurSpec { get; init; }
+    public ActWebApiModelsActivitiesRecurSpecVariantVdwzqe? RecurSpec { get; init; }
 
     /// <summary>
     /// The date and time the activity was created.
@@ -285,4 +286,106 @@ public record ActWebApiModelsActivitiesActivitySeries
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsActivitiesActivitySeries? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && IsCleared.ValueEquals(other.IsCleared)
+            && IsAlarmCleared.ValueEquals(other.IsAlarmCleared)
+            && IsAlarmed.ValueEquals(other.IsAlarmed)
+            && LeadMinutes.ValueEquals(other.LeadMinutes)
+            && AlarmDue.ValueEquals(other.AlarmDue)
+            && OriginalTime.ValueEquals(other.OriginalTime)
+            && StartTime.ValueEquals(other.StartTime)
+            && EndTime.ValueEquals(other.EndTime)
+            && ExternalId.ValueEquals(other.ExternalId)
+            && CalendarUid.ValueEquals(other.CalendarUid)
+            && Duration.ValueEquals(other.Duration)
+            && DurationDisplay.ValueEquals(other.DurationDisplay)
+            && Location.ValueEquals(other.Location)
+            && IsTimeless.ValueEquals(other.IsTimeless)
+            && IsAllDay.ValueEquals(other.IsAllDay)
+            && IsPrivate.ValueEquals(other.IsPrivate)
+            && IsRecurring.ValueEquals(other.IsRecurring)
+            && ActivityPriorityId.ValueEquals(other.ActivityPriorityId)
+            && ActivityPriorityName.ValueEquals(other.ActivityPriorityName)
+            && ActivityTypeId.ValueEquals(other.ActivityTypeId)
+            && ActivityTypeName.ValueEquals(other.ActivityTypeName)
+            && Attachment.ValueEquals(other.Attachment)
+            && BannerColor.ValueEquals(other.BannerColor)
+            && Details.ValueEquals(other.Details)
+            && Subject.ValueEquals(other.Subject)
+            && RecurSpec.ValueEquals(other.RecurSpec)
+            && Created.ValueEquals(other.Created)
+            && Edited.ValueEquals(other.Edited)
+            && ScheduledById.ValueEquals(other.ScheduledById)
+            && ScheduledBy.ValueEquals(other.ScheduledBy)
+            && ScheduledForId.ValueEquals(other.ScheduledForId)
+            && ScheduledFor.ValueEquals(other.ScheduledFor)
+            && ScheduledWithCompany.ValueEquals(other.ScheduledWithCompany)
+            && ScheduledWithEmail.ValueEquals(other.ScheduledWithEmail)
+            && ScheduledWithPhone.ValueEquals(other.ScheduledWithPhone)
+            && ScheduledWithPhoneExt.ValueEquals(other.ScheduledWithPhoneExt)
+            && Companies.ValueEquals(other.Companies)
+            && Contacts.ValueEquals(other.Contacts)
+            && Groups.ValueEquals(other.Groups)
+            && Opportunities.ValueEquals(other.Opportunities)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(IsCleared);
+        hash.AddValue(IsAlarmCleared);
+        hash.AddValue(IsAlarmed);
+        hash.AddValue(LeadMinutes);
+        hash.AddValue(AlarmDue);
+        hash.AddValue(OriginalTime);
+        hash.AddValue(StartTime);
+        hash.AddValue(EndTime);
+        hash.AddValue(ExternalId);
+        hash.AddValue(CalendarUid);
+        hash.AddValue(Duration);
+        hash.AddValue(DurationDisplay);
+        hash.AddValue(Location);
+        hash.AddValue(IsTimeless);
+        hash.AddValue(IsAllDay);
+        hash.AddValue(IsPrivate);
+        hash.AddValue(IsRecurring);
+        hash.AddValue(ActivityPriorityId);
+        hash.AddValue(ActivityPriorityName);
+        hash.AddValue(ActivityTypeId);
+        hash.AddValue(ActivityTypeName);
+        hash.AddValue(Attachment);
+        hash.AddValue(BannerColor);
+        hash.AddValue(Details);
+        hash.AddValue(Subject);
+        hash.AddValue(RecurSpec);
+        hash.AddValue(Created);
+        hash.AddValue(Edited);
+        hash.AddValue(ScheduledById);
+        hash.AddValue(ScheduledBy);
+        hash.AddValue(ScheduledForId);
+        hash.AddValue(ScheduledFor);
+        hash.AddValue(ScheduledWithCompany);
+        hash.AddValue(ScheduledWithEmail);
+        hash.AddValue(ScheduledWithPhone);
+        hash.AddValue(ScheduledWithPhoneExt);
+        hash.AddValue(Companies);
+        hash.AddValue(Contacts);
+        hash.AddValue(Groups);
+        hash.AddValue(Opportunities);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

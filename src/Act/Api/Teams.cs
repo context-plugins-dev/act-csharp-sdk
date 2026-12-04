@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class Teams
     /// Delete an existing team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TeamsDelete271736CaError"/> when the server returns an error response.</exception>
-    public Task<object> TeamsDelete271736Ca(TeamsDelete271736CaRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> TeamsDelete271736Ca(TeamsDelete271736CaRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class Teams
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             TeamsDelete271736CaError.Response,
             AuthScheme.None,
             requestOptions,
@@ -54,7 +55,7 @@ public sealed class Teams
     /// Get a team roster
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsUsersUserInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TeamsGetTeamRoster7201F6F3Error"/> when the server returns an error response.</exception>
@@ -78,7 +79,7 @@ public sealed class Teams
     /// Get a specific team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsTeamsTeam"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TeamsGet0D2F7Cc7Error"/> when the server returns an error response.</exception>
@@ -101,7 +102,7 @@ public sealed class Teams
     /// <summary>
     /// Get all teams
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsTeamsTeam"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TeamsGet97F70E6AError"/> when the server returns an error response.</exception>
@@ -124,7 +125,7 @@ public sealed class Teams
     /// Partially update an already existing team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsTeamsTeam"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TeamsPatch90233207Error"/> when the server returns an error response.</exception>
@@ -152,7 +153,7 @@ public sealed class Teams
     /// Create a new team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsTeamsTeam"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TeamsPost80B0D373Error"/> when the server returns an error response.</exception>
@@ -180,7 +181,7 @@ public sealed class Teams
     /// Update an already existing team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsTeamsTeam"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TeamsPutDe1E6972Error"/> when the server returns an error response.</exception>

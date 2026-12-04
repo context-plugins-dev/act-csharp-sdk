@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Act.Core.Extensions;
 using Act.Core.Models;
 
 namespace Act.Models;
@@ -60,4 +62,38 @@ public record ActWebApiModelsCompaniesSubCompany
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ActWebApiModelsCompaniesSubCompany? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && RootParentId.ValueEquals(other.RootParentId)
+            && ParentId.ValueEquals(other.ParentId)
+            && HasDivisions.ValueEquals(other.HasDivisions)
+            && HierarchyLevel.ValueEquals(other.HierarchyLevel)
+            && Divisions.ValueEquals(other.Divisions)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(RootParentId);
+        hash.AddValue(ParentId);
+        hash.AddValue(HasDivisions);
+        hash.AddValue(HierarchyLevel);
+        hash.AddValue(Divisions);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

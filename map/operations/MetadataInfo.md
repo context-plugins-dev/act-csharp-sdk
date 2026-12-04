@@ -10,7 +10,7 @@ Accessor: `client.MetadataInfo` · Source: `src/Act/Api/MetadataInfo.cs` · 22 o
 
 - **Signature**: `MetadataInfoDeleteDropDownList796D9B2D(MetadataInfoDeleteDropDownList796D9B2DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<MetadataInfoDeleteDropDownList796D9B2DError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -23,7 +23,7 @@ Accessor: `client.MetadataInfo` · Source: `src/Act/Api/MetadataInfo.cs` · 22 o
 
 - **Signature**: `MetadataInfoDeleteField96Acdbd0(MetadataInfoDeleteField96Acdbd0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RecordType`, `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<MetadataInfoDeleteField96Acdbd0Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -36,7 +36,7 @@ Accessor: `client.MetadataInfo` · Source: `src/Act/Api/MetadataInfo.cs` · 22 o
 
 - **Signature**: `MetadataInfoDeleteTable98A5268E(MetadataInfoDeleteTable98A5268ERequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RecordType`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<MetadataInfoDeleteTable98A5268EError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -261,9 +261,9 @@ Accessor: `client.MetadataInfo` · Source: `src/Act/Api/MetadataInfo.cs` · 22 o
 | Type | Source |
 | --- | --- |
 | `MetadataInfoPostFieldAd1Fa9C5Request` | `src/Act/Requests/MetadataInfo/MetadataInfoPostFieldAd1Fa9C5Request.cs` |
-| `Type1ActWebApiMetadataInfoApi` | `src/Act/Models/Enums/Type1ActWebApiMetadataInfoApi.cs` |
-| `ActWebApiModelsMetaDataSchemaAssignPicklist1` | `src/Act/Models/ActWebApiModelsMetaDataSchemaAssignPicklist1.cs` |
-| `ActWebApiModelsMetaDataSchemaFieldBehavior2` | `src/Act/Models/ActWebApiModelsMetaDataSchemaFieldBehavior2.cs` |
+| `TypeYesNo` | `src/Act/Models/Enums/TypeYesNo.cs` |
+| `ActWebApiModelsMetaDataSchemaAssignPicklistVariantAtrbdf` | `src/Act/Models/ActWebApiModelsMetaDataSchemaAssignPicklistVariantAtrbdf.cs` |
+| `ActWebApiModelsMetaDataSchemaFieldBehaviorVariantQglvkw` | `src/Act/Models/ActWebApiModelsMetaDataSchemaFieldBehaviorVariantQglvkw.cs` |
 | `ActWebApiModelsMetaDataSchemaNewColumn` | `src/Act/Models/ActWebApiModelsMetaDataSchemaNewColumn.cs` |
 | `MetadataInfoPostFieldAd1Fa9C5Error` | `src/Act/Errors/MetadataInfoPostFieldAd1Fa9C5Error.cs` |
 

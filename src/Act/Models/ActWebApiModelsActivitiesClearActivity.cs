@@ -14,7 +14,7 @@ public record ActWebApiModelsActivitiesClearActivity
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("historyType")]
-    public ActWebApiModelsHistoriesHistoryType1? HistoryType { get; init; }
+    public ActWebApiModelsHistoriesHistoryTypeActWebApiModelsActivitiesClearActivity? HistoryType { get; init; }
 
     /// <summary>
     /// The time the activity is to begin.
@@ -61,7 +61,7 @@ public record ActWebApiModelsActivitiesClearActivity
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("attachment")]
-    public ActWebApiModelsAttachmentsAttachment1ActWebApiTasksApi? Attachment { get; init; }
+    public ActWebApiModelsAttachmentsAttachmentVariantEvjgva? Attachment { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

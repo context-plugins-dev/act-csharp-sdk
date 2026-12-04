@@ -9,7 +9,7 @@ Accessor: `client.Configurations` · Source: `src/Act/Api/Configurations.cs` · 
 ### ConfigurationsDeleteAnalyticConfigurationInsightViewDefinitions49Fef34F
 
 - **Signature**: `ConfigurationsDeleteAnalyticConfigurationInsightViewDefinitions49Fef34F(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ConfigurationsDeleteAnalyticConfigurationInsightViewDefinitions49Fef34FError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -20,7 +20,7 @@ Accessor: `client.Configurations` · Source: `src/Act/Api/Configurations.cs` · 
 ### ConfigurationsDeleteAnalyticConfigurationMyActViewDefinitions09B0834E
 
 - **Signature**: `ConfigurationsDeleteAnalyticConfigurationMyActViewDefinitions09B0834E(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ConfigurationsDeleteAnalyticConfigurationMyActViewDefinitions09B0834EError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -81,7 +81,7 @@ Accessor: `client.Configurations` · Source: `src/Act/Api/Configurations.cs` · 
 ### ConfigurationsPutAnalyticConfigurationInsightViewDefinitionsD6450485
 
 - **Signature**: `ConfigurationsPutAnalyticConfigurationInsightViewDefinitionsD6450485(ConfigurationsPutAnalyticConfigurationInsightViewDefinitionsD6450485Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ConfigurationsPutAnalyticConfigurationInsightViewDefinitionsD6450485Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -94,7 +94,7 @@ Accessor: `client.Configurations` · Source: `src/Act/Api/Configurations.cs` · 
 
 - **Signature**: `ConfigurationsPutAnalyticConfigurationKpiViewDefinitions7F2F92D8(ConfigurationsPutAnalyticConfigurationKpiViewDefinitions7F2F92D8Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ConfigurationsPutAnalyticConfigurationKpiViewDefinitions7F2F92D8Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -106,7 +106,7 @@ Accessor: `client.Configurations` · Source: `src/Act/Api/Configurations.cs` · 
 ### ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63Cd19Dc
 
 - **Signature**: `ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63Cd19Dc(ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63Cd19DcRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ConfigurationsPutAnalyticConfigurationMyActViewDefinitions63Cd19DcError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -118,7 +118,7 @@ Accessor: `client.Configurations` · Source: `src/Act/Api/Configurations.cs` · 
 ### ConfigurationsPutAnalyticConfigurationOpportunityPipelineViewSettings6B0Fe79A
 
 - **Signature**: `ConfigurationsPutAnalyticConfigurationOpportunityPipelineViewSettings6B0Fe79A(ConfigurationsPutAnalyticConfigurationOpportunityPipelineViewSettings6B0Fe79ARequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ConfigurationsPutAnalyticConfigurationOpportunityPipelineViewSettings6B0Fe79AError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

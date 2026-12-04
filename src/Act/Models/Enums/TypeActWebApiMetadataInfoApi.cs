@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// The picklist data type.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TypeActWebApiMetadataInfoApi>))]
-public sealed record TypeActWebApiMetadataInfoApi : OpenStringEnum<TypeActWebApiMetadataInfoApi>
+public sealed class TypeActWebApiMetadataInfoApi : OpenStringEnum<TypeActWebApiMetadataInfoApi>
 {
     private TypeActWebApiMetadataInfoApi(string value) : base(value)
     {

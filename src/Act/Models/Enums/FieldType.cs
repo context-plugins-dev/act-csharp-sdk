@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// The datatype of the fields being used in the calculated field (Currency, Decimal, Number).
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<FieldType>))]
-public sealed record FieldType : OpenStringEnum<FieldType>
+public sealed class FieldType : OpenStringEnum<FieldType>
 {
     private FieldType(string value) : base(value)
     {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 
 namespace Act.Requests.Opportunities;
 
@@ -93,7 +94,7 @@ public sealed record OpportunitiesPatchOpportunityProduct647E55BbRequest
     /// </summary>
     public bool? IsQuickbooksProduct { get; init; }
 
-    public IReadOnlyDictionary<string, object>? CustomFields { get; init; }
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, JsonElement>>? CustomFields { get; init; }
 
     public DateTimeOffset? Created { get; init; }
 

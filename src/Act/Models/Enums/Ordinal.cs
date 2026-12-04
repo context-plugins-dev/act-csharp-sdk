@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// Describes recurrence in relative terms for certain recurrence patterns (i.e. First, Third, Last) .
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Ordinal>))]
-public sealed record Ordinal : OpenStringEnum<Ordinal>
+public sealed class Ordinal : OpenStringEnum<Ordinal>
 {
     private Ordinal(string value) : base(value)
     {

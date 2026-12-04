@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// Represents a unit of time used to separate recurences (i.e. Daily, Weekly, Monthly, Yearly).
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<RecurType>))]
-public sealed record RecurType : OpenStringEnum<RecurType>
+public sealed class RecurType : OpenStringEnum<RecurType>
 {
     private RecurType(string value) : base(value)
     {

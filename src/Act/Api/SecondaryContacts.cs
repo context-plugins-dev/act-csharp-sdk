@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class SecondaryContacts
     /// Delete an existing secondary contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SecondaryContactsDelete33369209Error"/> when the server returns an error response.</exception>
-    public Task<object> SecondaryContactsDelete33369209(SecondaryContactsDelete33369209Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> SecondaryContactsDelete33369209(SecondaryContactsDelete33369209Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class SecondaryContacts
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             SecondaryContactsDelete33369209Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -54,11 +55,11 @@ public sealed class SecondaryContacts
     /// Get a specific secondary contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsContactActWebApiSecondaryContactsApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SecondaryContactsGet5Ae7C09DError"/> when the server returns an error response.</exception>
-    public Task<ActWebApiModelsContactsContactActWebApiSecondaryContactsApi> SecondaryContactsGet5Ae7C09D(SecondaryContactsGet5Ae7C09DRequest request,
+    public Task<ActWebApiModelsContactsContactActWebApiContactsApi> SecondaryContactsGet5Ae7C09D(SecondaryContactsGet5Ae7C09DRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -68,7 +69,7 @@ public sealed class SecondaryContacts
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ActWebApiModelsContactsContactActWebApiSecondaryContactsApi>(),
+            JsonResponse.Create<ActWebApiModelsContactsContactActWebApiContactsApi>(),
             SecondaryContactsGet5Ae7C09DError.Response,
             AuthScheme.None,
             requestOptions,
@@ -78,11 +79,11 @@ public sealed class SecondaryContacts
     /// Get all secondary contacts matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiSecondaryContactsApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SecondaryContactsGetCd9Bb980Error"/> when the server returns an error response.</exception>
-    public Task<IReadOnlyList<ActWebApiModelsContactsContactActWebApiSecondaryContactsApi>> SecondaryContactsGetCd9Bb980(SecondaryContactsGetCd9Bb980Request request,
+    public Task<IReadOnlyList<ActWebApiModelsContactsContactActWebApiContactsApi>> SecondaryContactsGetCd9Bb980(SecondaryContactsGetCd9Bb980Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -92,7 +93,7 @@ public sealed class SecondaryContacts
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<ActWebApiModelsContactsContactActWebApiSecondaryContactsApi>>(),
+            JsonResponse.Create<IReadOnlyList<ActWebApiModelsContactsContactActWebApiContactsApi>>(),
             SecondaryContactsGetCd9Bb980Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -102,11 +103,11 @@ public sealed class SecondaryContacts
     /// Update (partially) an already existing secondary contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsContactActWebApiSecondaryContactsApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SecondaryContactsPatch29Cc2E85Error"/> when the server returns an error response.</exception>
-    public Task<ActWebApiModelsContactsContactActWebApiSecondaryContactsApi> SecondaryContactsPatch29Cc2E85(SecondaryContactsPatch29Cc2E85Request request,
+    public Task<ActWebApiModelsContactsContactActWebApiContactsApi> SecondaryContactsPatch29Cc2E85(SecondaryContactsPatch29Cc2E85Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -186,7 +187,7 @@ public sealed class SecondaryContacts
                 new Param("edited", request.Edited),
                 new Param("editedBy", request.EditedBy),
                 new Param("recordManager", request.RecordManager)),
-            JsonResponse.Create<ActWebApiModelsContactsContactActWebApiSecondaryContactsApi>(),
+            JsonResponse.Create<ActWebApiModelsContactsContactActWebApiContactsApi>(),
             SecondaryContactsPatch29Cc2E85Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -196,11 +197,11 @@ public sealed class SecondaryContacts
     /// Create a new secondary contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsContactActWebApiSecondaryContactsApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SecondaryContactsPostC7Cbe102Error"/> when the server returns an error response.</exception>
-    public Task<ActWebApiModelsContactsContactActWebApiSecondaryContactsApi> SecondaryContactsPostC7Cbe102(SecondaryContactsPostC7Cbe102Request request,
+    public Task<ActWebApiModelsContactsContactActWebApiContactsApi> SecondaryContactsPostC7Cbe102(SecondaryContactsPostC7Cbe102Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -280,7 +281,7 @@ public sealed class SecondaryContacts
                 new Param("edited", request.Edited),
                 new Param("editedBy", request.EditedBy),
                 new Param("recordManager", request.RecordManager)),
-            JsonResponse.Create<ActWebApiModelsContactsContactActWebApiSecondaryContactsApi>(),
+            JsonResponse.Create<ActWebApiModelsContactsContactActWebApiContactsApi>(),
             SecondaryContactsPostC7Cbe102Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -290,11 +291,11 @@ public sealed class SecondaryContacts
     /// Promote secondary contact to primary
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SecondaryContactsPutPromoteBaf24408Error"/> when the server returns an error response.</exception>
-    public Task<object> SecondaryContactsPutPromoteBaf24408(SecondaryContactsPutPromoteBaf24408Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> SecondaryContactsPutPromoteBaf24408(SecondaryContactsPutPromoteBaf24408Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -304,7 +305,7 @@ public sealed class SecondaryContacts
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             SecondaryContactsPutPromoteBaf24408Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -314,11 +315,11 @@ public sealed class SecondaryContacts
     /// Update an already existing secondary contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsContactActWebApiSecondaryContactsApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsContactActWebApiContactsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SecondaryContactsPut5975Aaf3Error"/> when the server returns an error response.</exception>
-    public Task<ActWebApiModelsContactsContactActWebApiSecondaryContactsApi> SecondaryContactsPut5975Aaf3(SecondaryContactsPut5975Aaf3Request request,
+    public Task<ActWebApiModelsContactsContactActWebApiContactsApi> SecondaryContactsPut5975Aaf3(SecondaryContactsPut5975Aaf3Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -398,7 +399,7 @@ public sealed class SecondaryContacts
                 new Param("edited", request.Edited),
                 new Param("editedBy", request.EditedBy),
                 new Param("recordManager", request.RecordManager)),
-            JsonResponse.Create<ActWebApiModelsContactsContactActWebApiSecondaryContactsApi>(),
+            JsonResponse.Create<ActWebApiModelsContactsContactActWebApiContactsApi>(),
             SecondaryContactsPut5975Aaf3Error.Response,
             AuthScheme.None,
             requestOptions,

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -31,11 +32,11 @@ public sealed class Opportunities
     /// Dissociate a list of opportunities from a specific company
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2Error"/> when the server returns an error response.</exception>
-    public Task<object> OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2(OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2(OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -45,7 +46,7 @@ public sealed class Opportunities
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             FormUrlEncodedRequest.Create(new Param("opportunities", request.Opportunities)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -55,11 +56,11 @@ public sealed class Opportunities
     /// Dissociate an opportunity from a specific company
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28FError"/> when the server returns an error response.</exception>
-    public Task<object> OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28F(OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28FRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28F(OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28FRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -72,7 +73,7 @@ public sealed class Opportunities
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28FError.Response,
             AuthScheme.None,
             requestOptions,
@@ -82,11 +83,11 @@ public sealed class Opportunities
     /// Dissociate an opportunity from a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219CError"/> when the server returns an error response.</exception>
-    public Task<object> OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219C(OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219CRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219C(OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219CRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -99,7 +100,7 @@ public sealed class Opportunities
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219CError.Response,
             AuthScheme.None,
             requestOptions,
@@ -109,11 +110,11 @@ public sealed class Opportunities
     /// Dissociate a list of opportunities from a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205Error"/> when the server returns an error response.</exception>
-    public Task<object> OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205(OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205(OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -123,7 +124,7 @@ public sealed class Opportunities
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             FormUrlEncodedRequest.Create(new Param("opportunities", request.Opportunities)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -133,7 +134,7 @@ public sealed class Opportunities
     /// Dissociate a list of opportunities from a specific group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesDeleteAssociatedOpportunitiesFromGroup83F48409Error"/> when the server returns an error response.</exception>
@@ -157,7 +158,7 @@ public sealed class Opportunities
     /// Dissociate an opportunity from a specific group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesDeleteAssociatedOpportunitiesFromGroupFdc315EaError"/> when the server returns an error response.</exception>
@@ -181,11 +182,11 @@ public sealed class Opportunities
     /// Delete a specific opportunity process
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesDeleteOpportunityProcess97684F2CError"/> when the server returns an error response.</exception>
-    public Task<object> OpportunitiesDeleteOpportunityProcess97684F2C(OpportunitiesDeleteOpportunityProcess97684F2CRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> OpportunitiesDeleteOpportunityProcess97684F2C(OpportunitiesDeleteOpportunityProcess97684F2CRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -195,7 +196,7 @@ public sealed class Opportunities
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             OpportunitiesDeleteOpportunityProcess97684F2CError.Response,
             AuthScheme.None,
             requestOptions,
@@ -205,11 +206,11 @@ public sealed class Opportunities
     /// Delete a specific opportunity product
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesDeleteOpportunityProduct82B0765DError"/> when the server returns an error response.</exception>
-    public Task<object> OpportunitiesDeleteOpportunityProduct82B0765D(OpportunitiesDeleteOpportunityProduct82B0765DRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> OpportunitiesDeleteOpportunityProduct82B0765D(OpportunitiesDeleteOpportunityProduct82B0765DRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -222,7 +223,7 @@ public sealed class Opportunities
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             OpportunitiesDeleteOpportunityProduct82B0765DError.Response,
             AuthScheme.None,
             requestOptions,
@@ -232,11 +233,11 @@ public sealed class Opportunities
     /// Delete a specific opportunity stage
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesDeleteOpportunityStageFbc359AeError"/> when the server returns an error response.</exception>
-    public Task<object> OpportunitiesDeleteOpportunityStageFbc359Ae(OpportunitiesDeleteOpportunityStageFbc359AeRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> OpportunitiesDeleteOpportunityStageFbc359Ae(OpportunitiesDeleteOpportunityStageFbc359AeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -246,7 +247,7 @@ public sealed class Opportunities
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             OpportunitiesDeleteOpportunityStageFbc359AeError.Response,
             AuthScheme.None,
             requestOptions,
@@ -256,11 +257,11 @@ public sealed class Opportunities
     /// Delete a specific opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesDeleteOpportunityC205C3A0Error"/> when the server returns an error response.</exception>
-    public Task<object> OpportunitiesDeleteOpportunityC205C3A0(OpportunitiesDeleteOpportunityC205C3A0Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> OpportunitiesDeleteOpportunityC205C3A0(OpportunitiesDeleteOpportunityC205C3A0Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -270,7 +271,7 @@ public sealed class Opportunities
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             OpportunitiesDeleteOpportunityC205C3A0Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -280,7 +281,7 @@ public sealed class Opportunities
     /// List of opportunities from a specific company and matching an (optional) OData…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetAssociatedOpportunitiesFromCompanyD898E4CfError"/> when the server returns an error response.</exception>
@@ -304,7 +305,7 @@ public sealed class Opportunities
     /// List of opportunities from a specific contact and matching an (optional) OData…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetAssociatedOpportunitiesFromContactDfc33EaeError"/> when the server returns an error response.</exception>
@@ -328,7 +329,7 @@ public sealed class Opportunities
     /// List of opportunities from a specific custom entity and matching an (optional)…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetAssociatedOpportunitiesFromCustomEntityCaf7B8D5Error"/> when the server returns an error response.</exception>
@@ -352,7 +353,7 @@ public sealed class Opportunities
     /// List of opportunities from a specific group and matching an (optional) OData…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetAssociatedOpportunitiesFromGroupFdd26Ab8Error"/> when the server returns an error response.</exception>
@@ -375,11 +376,11 @@ public sealed class Opportunities
     /// <summary>
     /// Converts an OData filter query into criteria JSON for use with dynamic list…
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
-    public Task<object> OpportunitiesGetLookupBee648B9(RequestOptions? requestOptions = null,
+    public Task<IReadOnlyDictionary<string, JsonElement>> OpportunitiesGetLookupBee648B9(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/api/opportunities/lookup"),
@@ -388,7 +389,7 @@ public sealed class Opportunities
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             AuthScheme.None,
             requestOptions,
@@ -397,7 +398,7 @@ public sealed class Opportunities
     /// <summary>
     /// Get all opportunity matching an (optional) OData query
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetOpportunitiesDc941A41Error"/> when the server returns an error response.</exception>
@@ -420,7 +421,7 @@ public sealed class Opportunities
     /// Get all opportunity access levels matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsAccessLevel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetOpportunityAccessLevel8D67555DError"/> when the server returns an error response.</exception>
@@ -444,7 +445,7 @@ public sealed class Opportunities
     /// Get a list of opportunities matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetOpportunityListCda0Cd53Error"/> when the server returns an error response.</exception>
@@ -468,7 +469,7 @@ public sealed class Opportunities
     /// Get a opportunity process
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesProcessActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetOpportunityProcessD2Caf9EeError"/> when the server returns an error response.</exception>
@@ -491,7 +492,7 @@ public sealed class Opportunities
     /// <summary>
     /// Get all processes matching an (optional) OData query
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesProcessActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetOpportunityProcesses5865E751Error"/> when the server returns an error response.</exception>
@@ -514,7 +515,7 @@ public sealed class Opportunities
     /// Get all product(s) that are associated with a given opportunity and matching an…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityProduct"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetOpportunityProductB07Eb976Error"/> when the server returns an error response.</exception>
@@ -541,7 +542,7 @@ public sealed class Opportunities
     /// Get all product(s) that are associated with a given opportunity and matching an…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityProduct"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetOpportunityProducts8E133CeeError"/> when the server returns an error response.</exception>
@@ -565,7 +566,7 @@ public sealed class Opportunities
     /// Gets a stage
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesStageActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetOpportunityStageAcc53B3AError"/> when the server returns an error response.</exception>
@@ -589,7 +590,7 @@ public sealed class Opportunities
     /// Get all stages for a given process and matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesStageActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetOpportunityStagesByProcessB86A73FeError"/> when the server returns an error response.</exception>
@@ -612,7 +613,7 @@ public sealed class Opportunities
     /// <summary>
     /// Get all stages matching an (optional) OData query
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesStageActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetOpportunityStages6D9C2133Error"/> when the server returns an error response.</exception>
@@ -635,7 +636,7 @@ public sealed class Opportunities
     /// Get a specific opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesGetOpportunityE0756909Error"/> when the server returns an error response.</exception>
@@ -659,7 +660,7 @@ public sealed class Opportunities
     /// Partially update an already existing process
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesProcessActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPatchOpportunityProcess06A5Ec19Error"/> when the server returns an error response.</exception>
@@ -689,7 +690,7 @@ public sealed class Opportunities
     /// Partially update an already existing opportunity product
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityProduct"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPatchOpportunityProduct647E55BbError"/> when the server returns an error response.</exception>
@@ -736,7 +737,7 @@ public sealed class Opportunities
     /// Partially update an already existing stage
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesStageActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPatchOpportunityStage33Fd1F55Error"/> when the server returns an error response.</exception>
@@ -766,7 +767,7 @@ public sealed class Opportunities
     /// Partially update an already existing opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPatchOpportunity254E3997Error"/> when the server returns an error response.</exception>
@@ -829,7 +830,7 @@ public sealed class Opportunities
     /// Create a new process
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesProcessRequest"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPostOpportunityProcess4F592A0CError"/> when the server returns an error response.</exception>
@@ -857,7 +858,7 @@ public sealed class Opportunities
     /// Create a new Opportunity Product
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityProduct"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPostOpportunityProduct128Dc173Error"/> when the server returns an error response.</exception>
@@ -901,7 +902,7 @@ public sealed class Opportunities
     /// Create a new Stage
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesStageActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPostOpportunityStageB14F6438Error"/> when the server returns an error response.</exception>
@@ -929,7 +930,7 @@ public sealed class Opportunities
     /// Create a new Opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPostOpportunityA5Efcd6EError"/> when the server returns an error response.</exception>
@@ -992,7 +993,7 @@ public sealed class Opportunities
     /// Associate a list of opportunities to a specific company
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPutAssociatedOpportunitiesToCompany9E6C3979Error"/> when the server returns an error response.</exception>
@@ -1016,7 +1017,7 @@ public sealed class Opportunities
     /// Associate an opportunity to a specific company
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPutAssociatedOpportunitiesToCompanyB42852B2Error"/> when the server returns an error response.</exception>
@@ -1043,7 +1044,7 @@ public sealed class Opportunities
     /// Associate an opportunity to a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPutAssociatedOpportunitiesToContact11F1253CError"/> when the server returns an error response.</exception>
@@ -1070,7 +1071,7 @@ public sealed class Opportunities
     /// Associate a list of opportunities to a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPutAssociatedOpportunitiesToContactA692E128Error"/> when the server returns an error response.</exception>
@@ -1094,7 +1095,7 @@ public sealed class Opportunities
     /// Associate a list of opportunities to a specific group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPutAssociatedOpportunitiesToGroup1Af6F015Error"/> when the server returns an error response.</exception>
@@ -1118,7 +1119,7 @@ public sealed class Opportunities
     /// Associate an opportunity to a specific group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPutAssociatedOpportunitiesToGroup5Bc8251DError"/> when the server returns an error response.</exception>
@@ -1142,7 +1143,7 @@ public sealed class Opportunities
     /// Update an already existing opportunity access levels accessors
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsAccessLevel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPutOpportunityAccessors9206D7E6Error"/> when the server returns an error response.</exception>
@@ -1166,7 +1167,7 @@ public sealed class Opportunities
     /// Update an already existing process
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesProcessActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPutOpportunityProcess2391CbffError"/> when the server returns an error response.</exception>
@@ -1196,7 +1197,7 @@ public sealed class Opportunities
     /// Update an already existing opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityProduct"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPutOpportunityProduct9E7Ea7C6Error"/> when the server returns an error response.</exception>
@@ -1243,7 +1244,7 @@ public sealed class Opportunities
     /// Update an already existing stage
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesStageActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPutOpportunityStageC1A3196DError"/> when the server returns an error response.</exception>
@@ -1273,7 +1274,7 @@ public sealed class Opportunities
     /// Update an already existing opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="OpportunitiesPutOpportunityA7A0Ec30Error"/> when the server returns an error response.</exception>

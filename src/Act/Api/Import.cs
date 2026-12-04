@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -29,7 +31,7 @@ public sealed class Import
     /// Get import results
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsImportImportResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ImportGetImportResult0Bf82A0AError"/> when the server returns an error response.</exception>
@@ -53,7 +55,7 @@ public sealed class Import
     /// Get list of target fields for mapping
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsImportMappingData"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ImportPostImportMappingC381049DError"/> when the server returns an error response.</exception>
@@ -77,7 +79,7 @@ public sealed class Import
     /// Start import flow
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsImportGenerateImport"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ImportPostImportFf1F73F5Error"/> when the server returns an error response.</exception>
@@ -106,11 +108,11 @@ public sealed class Import
     /// Imports contact records from .csv file
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ImportPostStartImport39Edcfd5Error"/> when the server returns an error response.</exception>
-    public Task<object> ImportPostStartImport39Edcfd5(ImportPostStartImport39Edcfd5Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> ImportPostStartImport39Edcfd5(ImportPostStartImport39Edcfd5Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -120,7 +122,7 @@ public sealed class Import
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             ImportPostStartImport39Edcfd5Error.Response,
             AuthScheme.None,
             requestOptions,

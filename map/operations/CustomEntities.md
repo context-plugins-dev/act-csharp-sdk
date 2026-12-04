@@ -10,7 +10,7 @@ Accessor: `client.CustomEntities` · Source: `src/Act/Api/CustomEntities.cs` · 
 
 - **Signature**: `CustomEntitiesDeleteB426Ab4B(CustomEntitiesDeleteB426Ab4BRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EntityName`, `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<CustomEntitiesDeleteB426Ab4BError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

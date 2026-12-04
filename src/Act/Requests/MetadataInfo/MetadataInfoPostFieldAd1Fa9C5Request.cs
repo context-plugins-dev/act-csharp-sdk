@@ -21,7 +21,7 @@ public sealed record MetadataInfoPostFieldAd1Fa9C5Request
     /// <summary>
     /// The Act! field data type.
     /// </summary>
-    public required Type1ActWebApiMetadataInfoApi Type { get; init; }
+    public required TypeYesNo Type { get; init; }
 
     /// <summary>
     /// The size of the data type
@@ -81,10 +81,10 @@ public sealed record MetadataInfoPostFieldAd1Fa9C5Request
     /// <summary>
     /// Provides a drop-down list of the items avaiable for this column
     /// </summary>
-    public ActWebApiModelsMetaDataSchemaAssignPicklist1? Picklist { get; init; }
+    public ActWebApiModelsMetaDataSchemaAssignPicklistVariantAtrbdf? Picklist { get; init; }
 
     /// <summary>
     /// Calculated Field
     /// </summary>
-    public ActWebApiModelsMetaDataSchemaFieldBehavior2? Calculated { get; init; }
+    public ActWebApiModelsMetaDataSchemaFieldBehaviorVariantQglvkw? Calculated { get; init; }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class Preferences
     /// Delete an existing user
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreferencesDeletePreferencesDac20CcdError"/> when the server returns an error response.</exception>
-    public Task<object> PreferencesDeletePreferencesDac20Ccd(PreferencesDeletePreferencesDac20CcdRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> PreferencesDeletePreferencesDac20Ccd(PreferencesDeletePreferencesDac20CcdRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class Preferences
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             PreferencesDeletePreferencesDac20CcdError.Response,
             AuthScheme.None,
             requestOptions,
@@ -53,7 +54,7 @@ public sealed class Preferences
     /// <summary>
     /// Gets all task types
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsPreferencesCalendarColorPalette"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreferencesGetColorPaletteCd5A7DacError"/> when the server returns an error response.</exception>
@@ -75,7 +76,7 @@ public sealed class Preferences
     /// <summary>
     /// Get salutation and name affixes settings
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsPreferencesSalutationNamePreferences"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreferencesGetContactSalutationPreferences2C8E9C92Error"/> when the server returns an error response.</exception>
@@ -98,7 +99,7 @@ public sealed class Preferences
     /// Get selected dup-checking options for selected record type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsPreferencesDuplicatesPreferences"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreferencesGetContactsDuplicatesSettings35C0Db85Error"/> when the server returns an error response.</exception>
@@ -122,7 +123,7 @@ public sealed class Preferences
     /// Get list of fields for selected record type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsPreferencesDuplicatesField"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreferencesGetDuplicateFieldsD08C6E56Error"/> when the server returns an error response.</exception>
@@ -146,7 +147,7 @@ public sealed class Preferences
     /// Get the current user's preferences
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsUsersPreference"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreferencesGetPreferences1Be4A240Error"/> when the server returns an error response.</exception>
@@ -169,7 +170,7 @@ public sealed class Preferences
     /// <summary>
     /// Get task preferences
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsPreferencesTaskPreferences"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreferencesGetTasksPreferences0D5D4992Error"/> when the server returns an error response.</exception>
@@ -192,7 +193,7 @@ public sealed class Preferences
     /// Create or modify user preferences
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsUsersPreference"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreferencesPostPreferencesAc8Ae5E2Error"/> when the server returns an error response.</exception>
@@ -220,7 +221,7 @@ public sealed class Preferences
     /// Update salutations and name affixes preferences
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsPreferencesSalutationNamePreferences"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreferencesPutContactSalutationPreferences610E1A3FError"/> when the server returns an error response.</exception>
@@ -247,7 +248,7 @@ public sealed class Preferences
     /// Update or create indexes info for selected record type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsPreferencesDuplicatesPreferences"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreferencesPutContactsDuplicatesSettings331Ae30FError"/> when the server returns an error response.</exception>
@@ -271,7 +272,7 @@ public sealed class Preferences
     /// Create or modify user preferences
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsUsersPreference"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreferencesPutPreferences6Dbb04E0Error"/> when the server returns an error response.</exception>
@@ -299,7 +300,7 @@ public sealed class Preferences
     /// Update task preferences
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsPreferencesTaskPreferences"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreferencesPutTasksPreferences33Bb4F54Error"/> when the server returns an error response.</exception>

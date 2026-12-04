@@ -10,7 +10,7 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 
 - **Signature**: `OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2(OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CompanyId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromCompany041429A2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -23,7 +23,7 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 
 - **Signature**: `OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28F(OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28FRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CompanyId`, `OpportunityId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromCompanyDbeae28FError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -36,7 +36,7 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 
 - **Signature**: `OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219C(OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219CRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`, `OpportunityId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromContact5C2F219CError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,7 +49,7 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 
 - **Signature**: `OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205(OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ContactId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<OpportunitiesDeleteAssociatedOpportunitiesFromContact73Bca205Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -90,7 +90,7 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 
 - **Signature**: `OpportunitiesDeleteOpportunityC205C3A0(OpportunitiesDeleteOpportunityC205C3A0Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `OpportunityId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<OpportunitiesDeleteOpportunityC205C3A0Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -103,7 +103,7 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 
 - **Signature**: `OpportunitiesDeleteOpportunityProcess97684F2C(OpportunitiesDeleteOpportunityProcess97684F2CRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProcessId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<OpportunitiesDeleteOpportunityProcess97684F2CError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -116,7 +116,7 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 
 - **Signature**: `OpportunitiesDeleteOpportunityProduct82B0765D(OpportunitiesDeleteOpportunityProduct82B0765DRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `OpportunityId`, `ProductId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<OpportunitiesDeleteOpportunityProduct82B0765DError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -129,7 +129,7 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 
 - **Signature**: `OpportunitiesDeleteOpportunityStageFbc359Ae(OpportunitiesDeleteOpportunityStageFbc359AeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `StageId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<OpportunitiesDeleteOpportunityStageFbc359AeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -197,7 +197,7 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 ### OpportunitiesGetLookupBee648B9
 
 - **Signature**: `OpportunitiesGetLookupBee648B9(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 ### OpportunitiesGetOpportunitiesDc941A41
@@ -363,8 +363,8 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 | `ActWebApiModelsCompaniesEmbeddedCompany` | `src/Act/Models/ActWebApiModelsCompaniesEmbeddedCompany.cs` |
 | `ActWebApiModelsContactsEmbeddedContact` | `src/Act/Models/ActWebApiModelsContactsEmbeddedContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
-| `ActWebApiModelsOpportunitiesStage1` | `src/Act/Models/ActWebApiModelsOpportunitiesStage1.cs` |
-| `Status1` | `src/Act/Models/Enums/Status1.cs` |
+| `ActWebApiModelsOpportunitiesStageVariantVthvwc` | `src/Act/Models/ActWebApiModelsOpportunitiesStageVariantVthvwc.cs` |
+| `StatusOpen` | `src/Act/Models/Enums/StatusOpen.cs` |
 | `ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi` | `src/Act/Models/ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi.cs` |
 | `OpportunitiesPatchOpportunity254E3997Error` | `src/Act/Errors/OpportunitiesPatchOpportunity254E3997Error.cs` |
 
@@ -409,7 +409,7 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 | Type | Source |
 | --- | --- |
 | `OpportunitiesPatchOpportunityStage33Fd1F55Request` | `src/Act/Requests/Opportunities/OpportunitiesPatchOpportunityStage33Fd1F55Request.cs` |
-| `ActWebApiModelsOpportunitiesProcess1` | `src/Act/Models/ActWebApiModelsOpportunitiesProcess1.cs` |
+| `ActWebApiModelsOpportunitiesProcessVariantAziqqt` | `src/Act/Models/ActWebApiModelsOpportunitiesProcessVariantAziqqt.cs` |
 | `ActWebApiModelsOpportunitiesStageActWebApiOpportunitiesApi` | `src/Act/Models/ActWebApiModelsOpportunitiesStageActWebApiOpportunitiesApi.cs` |
 | `OpportunitiesPatchOpportunityStage33Fd1F55Error` | `src/Act/Errors/OpportunitiesPatchOpportunityStage33Fd1F55Error.cs` |
 
@@ -426,8 +426,8 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 | `ActWebApiModelsCompaniesEmbeddedCompany` | `src/Act/Models/ActWebApiModelsCompaniesEmbeddedCompany.cs` |
 | `ActWebApiModelsContactsEmbeddedContact` | `src/Act/Models/ActWebApiModelsContactsEmbeddedContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
-| `ActWebApiModelsOpportunitiesStage1` | `src/Act/Models/ActWebApiModelsOpportunitiesStage1.cs` |
-| `Status1` | `src/Act/Models/Enums/Status1.cs` |
+| `ActWebApiModelsOpportunitiesStageVariantVthvwc` | `src/Act/Models/ActWebApiModelsOpportunitiesStageVariantVthvwc.cs` |
+| `StatusOpen` | `src/Act/Models/Enums/StatusOpen.cs` |
 | `ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi` | `src/Act/Models/ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi.cs` |
 | `OpportunitiesPostOpportunityA5Efcd6EError` | `src/Act/Errors/OpportunitiesPostOpportunityA5Efcd6EError.cs` |
 
@@ -441,7 +441,7 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 | Type | Source |
 | --- | --- |
 | `OpportunitiesPostOpportunityProcess4F592A0CRequest` | `src/Act/Requests/Opportunities/OpportunitiesPostOpportunityProcess4F592A0CRequest.cs` |
-| `Status1ActWebApiOpportunitiesApi` | `src/Act/Models/Enums/Status1ActWebApiOpportunitiesApi.cs` |
+| `StatusVariantHzilgy` | `src/Act/Models/Enums/StatusVariantHzilgy.cs` |
 | `ActWebApiModelsOpportunitiesStageInfo` | `src/Act/Models/ActWebApiModelsOpportunitiesStageInfo.cs` |
 | `ActWebApiModelsOpportunitiesProcessRequest` | `src/Act/Models/ActWebApiModelsOpportunitiesProcessRequest.cs` |
 | `OpportunitiesPostOpportunityProcess4F592A0CError` | `src/Act/Errors/OpportunitiesPostOpportunityProcess4F592A0CError.cs` |
@@ -576,8 +576,8 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 | `ActWebApiModelsCompaniesEmbeddedCompany` | `src/Act/Models/ActWebApiModelsCompaniesEmbeddedCompany.cs` |
 | `ActWebApiModelsContactsEmbeddedContact` | `src/Act/Models/ActWebApiModelsContactsEmbeddedContact.cs` |
 | `ActWebApiModelsGroupsEmbeddedGroup` | `src/Act/Models/ActWebApiModelsGroupsEmbeddedGroup.cs` |
-| `ActWebApiModelsOpportunitiesStage1` | `src/Act/Models/ActWebApiModelsOpportunitiesStage1.cs` |
-| `Status1` | `src/Act/Models/Enums/Status1.cs` |
+| `ActWebApiModelsOpportunitiesStageVariantVthvwc` | `src/Act/Models/ActWebApiModelsOpportunitiesStageVariantVthvwc.cs` |
+| `StatusOpen` | `src/Act/Models/Enums/StatusOpen.cs` |
 | `ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi` | `src/Act/Models/ActWebApiModelsOpportunitiesOpportunityActWebApiOpportunitiesApi.cs` |
 | `OpportunitiesPutOpportunityA7A0Ec30Error` | `src/Act/Errors/OpportunitiesPutOpportunityA7A0Ec30Error.cs` |
 
@@ -638,7 +638,7 @@ Accessor: `client.Opportunities` · Source: `src/Act/Api/Opportunities.cs` · 45
 | Type | Source |
 | --- | --- |
 | `OpportunitiesPutOpportunityStageC1A3196DRequest` | `src/Act/Requests/Opportunities/OpportunitiesPutOpportunityStageC1A3196DRequest.cs` |
-| `ActWebApiModelsOpportunitiesProcess1` | `src/Act/Models/ActWebApiModelsOpportunitiesProcess1.cs` |
+| `ActWebApiModelsOpportunitiesProcessVariantAziqqt` | `src/Act/Models/ActWebApiModelsOpportunitiesProcessVariantAziqqt.cs` |
 | `ActWebApiModelsOpportunitiesStageActWebApiOpportunitiesApi` | `src/Act/Models/ActWebApiModelsOpportunitiesStageActWebApiOpportunitiesApi.cs` |
 | `OpportunitiesPutOpportunityStageC1A3196DError` | `src/Act/Errors/OpportunitiesPutOpportunityStageC1A3196DError.cs` |
 

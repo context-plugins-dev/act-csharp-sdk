@@ -8,7 +8,7 @@ namespace Act.Models.Enums;
 /// An identifier for the reason of the lock being applied.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ReasonId>))]
-public sealed record ReasonId : OpenStringEnum<ReasonId>
+public sealed class ReasonId : OpenStringEnum<ReasonId>
 {
     private ReasonId(string value) : base(value)
     {

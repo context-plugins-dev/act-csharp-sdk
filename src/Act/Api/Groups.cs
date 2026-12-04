@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class Groups
     /// Dissociate a list of groups from a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsDeleteAssociatedGroupsFromContactCfef8EdfError"/> when the server returns an error response.</exception>
-    public Task<object> GroupsDeleteAssociatedGroupsFromContactCfef8Edf(GroupsDeleteAssociatedGroupsFromContactCfef8EdfRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GroupsDeleteAssociatedGroupsFromContactCfef8Edf(GroupsDeleteAssociatedGroupsFromContactCfef8EdfRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class Groups
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             FormUrlEncodedRequest.Create(new Param("groups", request.Groups)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GroupsDeleteAssociatedGroupsFromContactCfef8EdfError.Response,
             AuthScheme.None,
             requestOptions,
@@ -54,11 +55,11 @@ public sealed class Groups
     /// Dissociate a group from a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsDeleteAssociatedGroupsFromContactD64A54E1Error"/> when the server returns an error response.</exception>
-    public Task<object> GroupsDeleteAssociatedGroupsFromContactD64A54E1(GroupsDeleteAssociatedGroupsFromContactD64A54E1Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GroupsDeleteAssociatedGroupsFromContactD64A54E1(GroupsDeleteAssociatedGroupsFromContactD64A54E1Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -68,7 +69,7 @@ public sealed class Groups
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GroupsDeleteAssociatedGroupsFromContactD64A54E1Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -78,11 +79,11 @@ public sealed class Groups
     /// Dissociate a list of groups from a specific opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsDeleteAssociatedGroupsFromOpportunity4A000B6EError"/> when the server returns an error response.</exception>
-    public Task<object> GroupsDeleteAssociatedGroupsFromOpportunity4A000B6E(GroupsDeleteAssociatedGroupsFromOpportunity4A000B6ERequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GroupsDeleteAssociatedGroupsFromOpportunity4A000B6E(GroupsDeleteAssociatedGroupsFromOpportunity4A000B6ERequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -92,7 +93,7 @@ public sealed class Groups
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             FormUrlEncodedRequest.Create(new Param("groups", request.Groups)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GroupsDeleteAssociatedGroupsFromOpportunity4A000B6EError.Response,
             AuthScheme.None,
             requestOptions,
@@ -102,11 +103,11 @@ public sealed class Groups
     /// Dissociate a list of groups from a specific opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsDeleteAssociatedGroupsFromOpportunity678469A3Error"/> when the server returns an error response.</exception>
-    public Task<object> GroupsDeleteAssociatedGroupsFromOpportunity678469A3(GroupsDeleteAssociatedGroupsFromOpportunity678469A3Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GroupsDeleteAssociatedGroupsFromOpportunity678469A3(GroupsDeleteAssociatedGroupsFromOpportunity678469A3Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -116,7 +117,7 @@ public sealed class Groups
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GroupsDeleteAssociatedGroupsFromOpportunity678469A3Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -126,11 +127,11 @@ public sealed class Groups
     /// Delete an existing group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsDeleteGroup26D17601Error"/> when the server returns an error response.</exception>
-    public Task<object> GroupsDeleteGroup26D17601(GroupsDeleteGroup26D17601Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GroupsDeleteGroup26D17601(GroupsDeleteGroup26D17601Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -140,7 +141,7 @@ public sealed class Groups
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GroupsDeleteGroup26D17601Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -150,7 +151,7 @@ public sealed class Groups
     /// List of groups from a specific contact and matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsGroupsGroup"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsGetAssociatedGroupsFromContact584D5498Error"/> when the server returns an error response.</exception>
@@ -174,7 +175,7 @@ public sealed class Groups
     /// List of groups from a specific custom entity and matching an (optional) OData…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsGroupsGroup"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsGetAssociatedGroupsFromCustomEntity2B27D8F3Error"/> when the server returns an error response.</exception>
@@ -198,7 +199,7 @@ public sealed class Groups
     /// List of groups from a specific group and matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsGroupsGroup"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsGetAssociatedGroupsFromGroup163D567EError"/> when the server returns an error response.</exception>
@@ -222,7 +223,7 @@ public sealed class Groups
     /// List of groups from a specific opportunity and matching an (optional) OData…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsGroupsGroup"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsGetAssociatedGroupsFromOpportunityB7851Ae9Error"/> when the server returns an error response.</exception>
@@ -245,7 +246,7 @@ public sealed class Groups
     /// <summary>
     /// Get the dynamic list metadata matching an (optional) OData query
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsListsDynamicListMetadata"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsGetDynamicListCriteriaMetadata5F31C879Error"/> when the server returns an error response.</exception>
@@ -267,11 +268,11 @@ public sealed class Groups
     /// <summary>
     /// Get the dynamic list operators for a given datatype
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsGetDynamicListCriteriaOperators199Db107Error"/> when the server returns an error response.</exception>
-    public Task<IReadOnlyList<object>> GroupsGetDynamicListCriteriaOperators199Db107(RequestOptions? requestOptions = null,
+    public Task<IReadOnlyList<IReadOnlyDictionary<string, JsonElement>>> GroupsGetDynamicListCriteriaOperators199Db107(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/api/dynamic-list/operators"),
@@ -280,7 +281,7 @@ public sealed class Groups
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<object>>(),
+            JsonResponse.Create<IReadOnlyList<IReadOnlyDictionary<string, JsonElement>>>(),
             GroupsGetDynamicListCriteriaOperators199Db107Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -290,7 +291,7 @@ public sealed class Groups
     /// Get the criteria for a dynamic list matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsListsCriteria"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsGetDynamicListCriteria02B7B98DError"/> when the server returns an error response.</exception>
@@ -314,7 +315,7 @@ public sealed class Groups
     /// Get all group access levels matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsAccessLevel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsGetGroupAccessLevel907B2362Error"/> when the server returns an error response.</exception>
@@ -338,7 +339,7 @@ public sealed class Groups
     /// Get a specific Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsGroupsGroup"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsGetGroups99Bf0A48Error"/> when the server returns an error response.</exception>
@@ -361,7 +362,7 @@ public sealed class Groups
     /// <summary>
     /// Get all groups matching an (optional) OData query
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsGroupsGroup"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsGetGroupsDd9B20F4Error"/> when the server returns an error response.</exception>
@@ -384,7 +385,7 @@ public sealed class Groups
     /// Update (partially) an already existing group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsGroupsGroup"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsPatchGroupF19E7730Error"/> when the server returns an error response.</exception>
@@ -425,7 +426,7 @@ public sealed class Groups
     /// Get the dynamic list criteria preview
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsCompaniesCompanyActWebApiGroupsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsPostDynamicListCriteriaCompanyPreview192Bfb76Error"/> when the server returns an error response.</exception>
@@ -449,7 +450,7 @@ public sealed class Groups
     /// Get the dynamic list criteria preview
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiGroupsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsPostDynamicListCriteriaContactPreview04388Db5Error"/> when the server returns an error response.</exception>
@@ -477,7 +478,7 @@ public sealed class Groups
     /// Get the dynamic list criteria preview
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsGroupsGroup"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsPostDynamicListCriteriaGroupPreviewC2843Be4Error"/> when the server returns an error response.</exception>
@@ -501,7 +502,7 @@ public sealed class Groups
     /// Get the dynamic list criteria preview
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsOpportunitiesOpportunity"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsPostDynamicListCriteriaOpportunityPreview29303F6DError"/> when the server returns an error response.</exception>
@@ -525,7 +526,7 @@ public sealed class Groups
     /// Get the dynamic list criteria preview
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiGroupsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsPostDynamicListCriteriaPreviewC5992D65Error"/> when the server returns an error response.</exception>
@@ -553,7 +554,7 @@ public sealed class Groups
     /// Create a new group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsGroupsGroup"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsPostGroup22C1Ba27Error"/> when the server returns an error response.</exception>
@@ -594,7 +595,7 @@ public sealed class Groups
     /// Associate a list of groups to a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiGroupsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsPutAssociatedGroupsToContactA219AdddError"/> when the server returns an error response.</exception>
@@ -618,7 +619,7 @@ public sealed class Groups
     /// Associate a group to a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiGroupsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsPutAssociatedGroupsToContactF74551DaError"/> when the server returns an error response.</exception>
@@ -642,7 +643,7 @@ public sealed class Groups
     /// Associate a group to a specific opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiGroupsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsPutAssociatedGroupsToOpportunity4Ad8Aa6AError"/> when the server returns an error response.</exception>
@@ -666,7 +667,7 @@ public sealed class Groups
     /// Associate a list of groups to a specific opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContactActWebApiGroupsApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsPutAssociatedGroupsToOpportunity7Bca2FdeError"/> when the server returns an error response.</exception>
@@ -690,7 +691,7 @@ public sealed class Groups
     /// Edit the criteria for a dynamic list
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsListsCriteria"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsPutDynamicListCriteria1D93BfebError"/> when the server returns an error response.</exception>
@@ -714,7 +715,7 @@ public sealed class Groups
     /// Update an already existing group access levels accessors
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsAccessLevel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsPutGroupAccessors2D0Dd7FeError"/> when the server returns an error response.</exception>
@@ -738,7 +739,7 @@ public sealed class Groups
     /// Update an already existing group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsGroupsGroup"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GroupsPutGroupFeb23D37Error"/> when the server returns an error response.</exception>

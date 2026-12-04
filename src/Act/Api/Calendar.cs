@@ -28,7 +28,7 @@ public sealed class Calendar
     /// <summary>
     /// Get user's calendar preferences
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsCalendarCalendarPreferences"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CalendarGetPreferencesAd38D5BeError"/> when the server returns an error response.</exception>
@@ -50,7 +50,7 @@ public sealed class Calendar
     /// <summary>
     /// Get calendar schedule for the current user matching an (optional) OData query
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsCalendarSchedule"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CalendarGet4342D274Error"/> when the server returns an error response.</exception>
@@ -73,7 +73,7 @@ public sealed class Calendar
     /// Create the user's calendar preferences
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsCalendarCalendarPreferences"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CalendarPostPreference4E44150AError"/> when the server returns an error response.</exception>
@@ -110,7 +110,7 @@ public sealed class Calendar
     /// Update the user's calendar preferences
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsCalendarCalendarPreferences"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CalendarPutPreferenceDe71004CError"/> when the server returns an error response.</exception>

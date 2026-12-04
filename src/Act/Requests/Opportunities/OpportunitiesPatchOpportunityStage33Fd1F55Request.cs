@@ -40,5 +40,5 @@ public sealed record OpportunitiesPatchOpportunityStage33Fd1F55Request
     /// <summary>
     /// Represents the current process for a given opportunity
     /// </summary>
-    public ActWebApiModelsOpportunitiesProcess1? Process { get; init; }
+    public ActWebApiModelsOpportunitiesProcessVariantAziqqt? Process { get; init; }
 }

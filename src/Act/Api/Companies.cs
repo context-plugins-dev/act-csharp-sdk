@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class Companies
     /// Dissociate a list of companies from a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesDeleteAssociatedCompaniesFromContactE46F5427Error"/> when the server returns an error response.</exception>
-    public Task<object> CompaniesDeleteAssociatedCompaniesFromContactE46F5427(CompaniesDeleteAssociatedCompaniesFromContactE46F5427Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> CompaniesDeleteAssociatedCompaniesFromContactE46F5427(CompaniesDeleteAssociatedCompaniesFromContactE46F5427Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class Companies
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             FormUrlEncodedRequest.Create(new Param("companies", request.Companies)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             CompaniesDeleteAssociatedCompaniesFromContactE46F5427Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -54,11 +55,11 @@ public sealed class Companies
     /// Dissociate a company from a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesDeleteAssociatedCompaniesFromContactF2Baec23Error"/> when the server returns an error response.</exception>
-    public Task<object> CompaniesDeleteAssociatedCompaniesFromContactF2Baec23(CompaniesDeleteAssociatedCompaniesFromContactF2Baec23Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> CompaniesDeleteAssociatedCompaniesFromContactF2Baec23(CompaniesDeleteAssociatedCompaniesFromContactF2Baec23Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -68,7 +69,7 @@ public sealed class Companies
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             CompaniesDeleteAssociatedCompaniesFromContactF2Baec23Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -78,11 +79,11 @@ public sealed class Companies
     /// Dissociate a company from a specific opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037Error"/> when the server returns an error response.</exception>
-    public Task<object> CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037(CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037(CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -95,7 +96,7 @@ public sealed class Companies
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             CompaniesDeleteAssociatedCompaniesFromOpportunity5A36C037Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -105,11 +106,11 @@ public sealed class Companies
     /// Dissociate a list of companies from a specific opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000Error"/> when the server returns an error response.</exception>
-    public Task<object> CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000(CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000(CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -119,7 +120,7 @@ public sealed class Companies
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             FormUrlEncodedRequest.Create(new Param("companies", request.Companies)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             CompaniesDeleteAssociatedCompaniesFromOpportunityC7536000Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -129,11 +130,11 @@ public sealed class Companies
     /// Delete an existing company
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesDeleteCompanyB5D7C6B0Error"/> when the server returns an error response.</exception>
-    public Task<object> CompaniesDeleteCompanyB5D7C6B0(CompaniesDeleteCompanyB5D7C6B0Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> CompaniesDeleteCompanyB5D7C6B0(CompaniesDeleteCompanyB5D7C6B0Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -143,7 +144,7 @@ public sealed class Companies
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             CompaniesDeleteCompanyB5D7C6B0Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -153,7 +154,7 @@ public sealed class Companies
     /// List of companies from a specific contact and matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsCompaniesCompany"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesGetAssociatedCompaniesByContact87388C7AError"/> when the server returns an error response.</exception>
@@ -177,7 +178,7 @@ public sealed class Companies
     /// List of companies from a specific activity and matching an (optional) OData…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsCompaniesCompany"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesGetAssociatedCompaniesFromActivity67Cdae40Error"/> when the server returns an error response.</exception>
@@ -201,7 +202,7 @@ public sealed class Companies
     /// List of companies from a specific custom entity and matching an (optional)…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsCompaniesCompany"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesGetAssociatedCompaniesFromCustomEntity86Bb9475Error"/> when the server returns an error response.</exception>
@@ -225,7 +226,7 @@ public sealed class Companies
     /// List of companies from a specific opportunity and matching an (optional) OData…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsCompaniesCompany"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesGetAssociatedCompaniesFromOpportunity2E5B3F85Error"/> when the server returns an error response.</exception>
@@ -248,7 +249,7 @@ public sealed class Companies
     /// <summary>
     /// Get all companies matching an (optional) OData query
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsCompaniesCompany"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesGetCompaniesBf3259E6Error"/> when the server returns an error response.</exception>
@@ -271,7 +272,7 @@ public sealed class Companies
     /// Get a company access levels
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsAccessLevel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesGetCompanyAccessLevelBbd21BbeError"/> when the server returns an error response.</exception>
@@ -295,7 +296,7 @@ public sealed class Companies
     /// Companies get company divisions E369 E41 D
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsCompaniesSubCompany"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesGetCompanyDivisionsE369E41DError"/> when the server returns an error response.</exception>
@@ -318,7 +319,7 @@ public sealed class Companies
     /// <summary>
     /// Get company web information hyperlinks matching an (optional) OData query
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsUsersWebInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesGetCompanyWebInfo45513234Error"/> when the server returns an error response.</exception>
@@ -341,7 +342,7 @@ public sealed class Companies
     /// Get a specific company
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsCompaniesCompany"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesGetCompanyAc884Df5Error"/> when the server returns an error response.</exception>
@@ -365,7 +366,7 @@ public sealed class Companies
     /// Update (partially) an already existing company
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsCompaniesCompany"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesPatchCompany316D8304Error"/> when the server returns an error response.</exception>
@@ -425,7 +426,7 @@ public sealed class Companies
     /// Create a new company
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsCompaniesCompany"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesPostCompany6941Acd1Error"/> when the server returns an error response.</exception>
@@ -485,7 +486,7 @@ public sealed class Companies
     /// Associate a company to a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContact"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesPutAssociatedCompaniesToContact49B35Db0Error"/> when the server returns an error response.</exception>
@@ -509,7 +510,7 @@ public sealed class Companies
     /// Associate a list of companies to a specific contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContact"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesPutAssociatedCompaniesToContactB13F22EfError"/> when the server returns an error response.</exception>
@@ -533,7 +534,7 @@ public sealed class Companies
     /// Associate a list of companies to a specific opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContact"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesPutAssociatedCompaniesToOpportunityD1Eda1D2Error"/> when the server returns an error response.</exception>
@@ -557,7 +558,7 @@ public sealed class Companies
     /// Associate a company to a specific opportunity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsContactsContact"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesPutAssociatedCompaniesToOpportunityD9F284C2Error"/> when the server returns an error response.</exception>
@@ -584,7 +585,7 @@ public sealed class Companies
     /// Update an already existing company access levels accessors
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsAccessLevel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesPutCompanyAccessorsF48F95CaError"/> when the server returns an error response.</exception>
@@ -608,7 +609,7 @@ public sealed class Companies
     /// Companies put company web info 3631 ACF6
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsContactsAccessLevel"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesPutCompanyWebInfo3631Acf6Error"/> when the server returns an error response.</exception>
@@ -635,7 +636,7 @@ public sealed class Companies
     /// Update an already existing company
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsCompaniesCompany"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompaniesPutCompanyA1350C65Error"/> when the server returns an error response.</exception>

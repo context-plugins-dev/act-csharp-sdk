@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using Act.Core.Models;
@@ -14,19 +15,31 @@ public record ActWebApiModelsDatabaseNewDatabaseRequest
     /// </summary>
     [JsonPropertyName("databaseName")]
     [StringLength(32, MinimumLength = 0)]
-    public required string DatabaseName { get; init; }
+    public required string DatabaseName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The database administrator
     /// </summary>
     [JsonPropertyName("username")]
-    public required string Username { get; init; }
+    public required string Username
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The database administrator's password.
     /// </summary>
     [JsonPropertyName("password")]
-    public required string Password { get; init; }
+    public required string Password
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Database will be a shared

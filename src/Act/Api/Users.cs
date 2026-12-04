@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class Users
     /// Deprecated (Please use Configurations: '/api/analytics/definitions/insight-views…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07Error"/> when the server returns an error response.</exception>
-    public Task<object> UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07(UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07(UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class Users
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             UsersDeleteAnalyticConfigurationViewDefinitionsBde9Ad07Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -54,11 +55,11 @@ public sealed class Users
     /// Deprecated: Delete an existing user
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersDeleteAndContact6643F4AaError"/> when the server returns an error response.</exception>
-    public Task<object> UsersDeleteAndContact6643F4Aa(UsersDeleteAndContact6643F4AaRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UsersDeleteAndContact6643F4Aa(UsersDeleteAndContact6643F4AaRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -68,7 +69,7 @@ public sealed class Users
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             UsersDeleteAndContact6643F4AaError.Response,
             AuthScheme.None,
             requestOptions,
@@ -78,11 +79,11 @@ public sealed class Users
     /// Delete an existing user
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersDelete3C7F08EdError"/> when the server returns an error response.</exception>
-    public Task<object> UsersDelete3C7F08Ed(UsersDelete3C7F08EdRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UsersDelete3C7F08Ed(UsersDelete3C7F08EdRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -92,7 +93,7 @@ public sealed class Users
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             UsersDelete3C7F08EdError.Response,
             AuthScheme.None,
             requestOptions,
@@ -101,7 +102,7 @@ public sealed class Users
     /// <summary>
     /// Get all accessors matching an (optional) OData query
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsUsersAccessor"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersGetAccessors17298Fe5Error"/> when the server returns an error response.</exception>
@@ -123,7 +124,7 @@ public sealed class Users
     /// <summary>
     /// Deprecated (Please use Configurations: '/api/analytics/definitions/insight-views…
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsConfigurationConfigurationDefinition"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersGetAnalyticConfigurationViewDefinitions3800Da22Error"/> when the server returns an error response.</exception>
@@ -145,7 +146,7 @@ public sealed class Users
     /// <summary>
     /// Get a specific permission
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsUsersPermission"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersGetAvailablePermissions784083AfError"/> when the server returns an error response.</exception>
@@ -167,7 +168,7 @@ public sealed class Users
     /// <summary>
     /// Deprecated (Please use Configurations: '/api/analytics/settings/opportunity-pipe…
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsUsersOpportunityPipelineViewSettings"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersGetOpportunityPipelineViewSettingsC69F11A7Error"/> when the server returns an error response.</exception>
@@ -190,7 +191,7 @@ public sealed class Users
     /// Get a specific permission
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsUsersFeature"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersGetPermissionsB71A17B9Error"/> when the server returns an error response.</exception>
@@ -214,7 +215,7 @@ public sealed class Users
     /// Gets all user's permissions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsUsersFeature"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersGetPermissionsBb6D4D6BError"/> when the server returns an error response.</exception>
@@ -237,7 +238,7 @@ public sealed class Users
     /// <summary>
     /// Get all permissions
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsUsersFeature"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersGetPermissionsDd385B36Error"/> when the server returns an error response.</exception>
@@ -260,7 +261,7 @@ public sealed class Users
     /// Get a specific user permission
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsUsersFeature"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersGetPermissionsFae9Ef9CError"/> when the server returns an error response.</exception>
@@ -284,7 +285,7 @@ public sealed class Users
     /// Get a specific user
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsUsersUserInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersGet8564C547Error"/> when the server returns an error response.</exception>
@@ -307,7 +308,7 @@ public sealed class Users
     /// <summary>
     /// Get all users
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsUsersUserInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersGetBf8BffdaError"/> when the server returns an error response.</exception>
@@ -330,7 +331,7 @@ public sealed class Users
     /// Create a new user
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsUsersUserInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersPost0F04839DError"/> when the server returns an error response.</exception>
@@ -369,7 +370,7 @@ public sealed class Users
     /// Convert an existing contact to a user
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsUsersUserInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersPost3Cf6457EError"/> when the server returns an error response.</exception>
@@ -401,11 +402,11 @@ public sealed class Users
     /// Deprecated (Please use Configurations: '/api/analytics/definitions/insight-views…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersPutAnalyticConfigurationViewDefinitions676A59FaError"/> when the server returns an error response.</exception>
-    public Task<object> UsersPutAnalyticConfigurationViewDefinitions676A59Fa(UsersPutAnalyticConfigurationViewDefinitions676A59FaRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UsersPutAnalyticConfigurationViewDefinitions676A59Fa(UsersPutAnalyticConfigurationViewDefinitions676A59FaRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -417,7 +418,7 @@ public sealed class Users
             FormUrlEncodedRequest.Create(
                 new Param("userId", request.UserId),
                 new Param("definition", request.Definition)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             UsersPutAnalyticConfigurationViewDefinitions676A59FaError.Response,
             AuthScheme.None,
             requestOptions,
@@ -427,11 +428,11 @@ public sealed class Users
     /// Deprecated (Please use Configurations: '/api/analytics/settings/opportunity-pipe…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UsersPutOpportunityPipelineViewSettingsCb26E079Error"/> when the server returns an error response.</exception>
-    public Task<object> UsersPutOpportunityPipelineViewSettingsCb26E079(UsersPutOpportunityPipelineViewSettingsCb26E079Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UsersPutOpportunityPipelineViewSettingsCb26E079(UsersPutOpportunityPipelineViewSettingsCb26E079Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -443,7 +444,7 @@ public sealed class Users
             FormUrlEncodedRequest.Create(
                 new Param("userId", request.UserId),
                 new Param("settingsDefinition", request.SettingsDefinition)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             UsersPutOpportunityPipelineViewSettingsCb26E079Error.Response,
             AuthScheme.None,
             requestOptions,

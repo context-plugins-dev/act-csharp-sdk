@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Act.Core;
@@ -30,11 +31,11 @@ public sealed class History
     /// Disassociate a contact (if it is present) from history item
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryDeleteContact20F52D44Error"/> when the server returns an error response.</exception>
-    public Task<object> HistoryDeleteContact20F52D44(HistoryDeleteContact20F52D44Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> HistoryDeleteContact20F52D44(HistoryDeleteContact20F52D44Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,7 +45,7 @@ public sealed class History
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             HistoryDeleteContact20F52D44Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -54,11 +55,11 @@ public sealed class History
     /// Delete an existing history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryDeleteBd3B55A2Error"/> when the server returns an error response.</exception>
-    public Task<object> HistoryDeleteBd3B55A2(HistoryDeleteBd3B55A2Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> HistoryDeleteBd3B55A2(HistoryDeleteBd3B55A2Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -68,7 +69,7 @@ public sealed class History
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             HistoryDeleteBd3B55A2Error.Response,
             AuthScheme.None,
             requestOptions,
@@ -78,7 +79,7 @@ public sealed class History
     /// Get all history items that are associated with a given activity and matching an…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsHistoriesHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryGetByActivity18775420Error"/> when the server returns an error response.</exception>
@@ -102,7 +103,7 @@ public sealed class History
     /// Get all history items for a given company and matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsHistoriesHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryGetByCompanyD8603D38Error"/> when the server returns an error response.</exception>
@@ -126,7 +127,7 @@ public sealed class History
     /// Get all history items for a given contact and matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsHistoriesHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryGetByContact6664D670Error"/> when the server returns an error response.</exception>
@@ -150,7 +151,7 @@ public sealed class History
     /// Get all history items for a given group and matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsHistoriesHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryGetByGroupB093613FError"/> when the server returns an error response.</exception>
@@ -174,7 +175,7 @@ public sealed class History
     /// Get all history items for a given opportunity and matching an (optional) OData…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsHistoriesHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryGetByOpportunityBc00064DError"/> when the server returns an error response.</exception>
@@ -198,7 +199,7 @@ public sealed class History
     /// Get a specific history entry
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsHistoriesHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryGetE89Efec9Error"/> when the server returns an error response.</exception>
@@ -222,7 +223,7 @@ public sealed class History
     /// Get all history items matching an (optional) OData query
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ActWebApiModelsHistoriesHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryGetF9Fa0741Error"/> when the server returns an error response.</exception>
@@ -246,7 +247,7 @@ public sealed class History
     /// Partially update an already existing history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsHistoriesHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryPatchB2B2Dd81Error"/> when the server returns an error response.</exception>
@@ -297,7 +298,7 @@ public sealed class History
     /// Create a new history item
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsHistoriesHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryPostE2B6CabdError"/> when the server returns an error response.</exception>
@@ -348,7 +349,7 @@ public sealed class History
     /// Associate the contact (if it is not already present) to history item
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsHistoriesHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryPutContactInHistory59F6F097Error"/> when the server returns an error response.</exception>
@@ -372,7 +373,7 @@ public sealed class History
     /// Update an already existing history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ActWebApiModelsHistoriesHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="HistoryPut5Ef99B3DError"/> when the server returns an error response.</exception>

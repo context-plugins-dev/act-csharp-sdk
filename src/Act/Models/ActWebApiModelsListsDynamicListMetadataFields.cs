@@ -39,7 +39,7 @@ public record ActWebApiModelsListsDynamicListMetadataFields
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("list")]
-    public ActWebApiModelsListsDynamicListDropdown2? List { get; init; }
+    public ActWebApiModelsListsDynamicListDropdownActWebApiModelsListsDynamicListMetadataFields? List { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
